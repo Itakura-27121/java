@@ -23,6 +23,7 @@ import jp.co.toho.util.WrapedPreparedStatement;
  * @version Rev 14.8.28 ソート変更の為、SQL_INSERT_WORK_TABLE_FROM_TMP_RECIPE_EXPAND、SQL_SELECT_FDB_FOOD_INFOを修正。 by 吉村
  * @version Rev 15.4.20 カロリー計算の修正 by 末永
  * @version Rev 15.8.3 業態検索追加 by 末永
+ * @version Rev 19.3.8  No.18_058 食の安心の改善要件（FDB関連）(s-902) アレルギー項目への後日登録「＊」追加によるロジック影響部分修正 by 藤本
  */
 public class MenuCommodityDao extends BatchFdbDao {
 
@@ -1804,9 +1805,10 @@ public class MenuCommodityDao extends BatchFdbDao {
 				}
 			}
 			// ●アレルゲン
-			if ((allergenSearch.equals(MenuCommodityProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_CONTAIN) == true)
+			if ((allergenSearch.equals(MenuCommodityProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_ALL) == false)
+					&& (allergenSearch.equals(MenuCommodityProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_NOT_CONTAIN) == false)
 					&& (UtilityCompare.isEmpty(allergenCheckList) == false)) {
-				// 『含む』選択かつ、一つ以上チェック有の場合パラメータをセット
+				// 『全て』、『含まない』選択ではないかつ、アレルゲン項目のチェックが1つ以上ある場合パラメータをセット
 				for (int i = 0; i < allergenCheckList.size(); i++) {
 					wrapedStmt.setString(parameterIndex++, allergenSearch);
 				}
@@ -1982,7 +1984,8 @@ public class MenuCommodityDao extends BatchFdbDao {
 					isNarrowed = true;
 					sb.append(SQL_WHERE_COUNTRY_INPUT);
 					// 検索キーワードリストを取得し、ある場合取得分検索条件に追加
-					countrySearchWordList = selectSearchKeywordList(menuCommodityArguments, menuCommodityProductInfoSearchParameter.getCountryInput());
+					countrySearchWordList = selectSearchKeywordList(menuCommodityArguments,
+							menuCommodityProductInfoSearchParameter.getCountryInput());
 					for (int i = 0; i < countrySearchWordList.size(); i++) {
 						sb.append(SQL_WHERE_COUNTRY_INPUT_WORD);
 					}
@@ -2026,7 +2029,8 @@ public class MenuCommodityDao extends BatchFdbDao {
 					isNarrowed = true;
 					sb.append(SQL_WHERE_COUNTRY_INPUT);
 					// 検索キーワードリストを取得し、ある場合取得分検索条件に追加
-					countrySearchWordList = selectSearchKeywordList(menuCommodityArguments, menuCommodityProductInfoSearchParameter.getCountryInput());
+					countrySearchWordList = selectSearchKeywordList(menuCommodityArguments,
+							menuCommodityProductInfoSearchParameter.getCountryInput());
 					for (int i = 0; i < countrySearchWordList.size(); i++) {
 						sb.append(SQL_WHERE_COUNTRY_INPUT_WORD);
 					}

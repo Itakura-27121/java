@@ -21,6 +21,7 @@ import jp.co.toho.util.WrapedPreparedStatement;
  * @version Rev ??.??.?? 新規作成 by y.ikematsu
  * @version Rev 14.7.18 No.14_004 食の安心情報 アレルゲンにカシューナッツとごまを追加・カロリー表記を修正・登録情報を追加 by 吉村
  * @version Rev 15.4.20 カロリー計算の修正 by 末永
+ * @version Rev 19.3.8  No.18_058 食の安心の改善要件（FDB関連）(s-902) アレルギー項目への後日登録「＊」追加によるロジック影響部分修正 by 藤本
  */
 public class MenuCommodityCSVDao extends BatchFdbDao {
 
@@ -2155,9 +2156,10 @@ public class MenuCommodityCSVDao extends BatchFdbDao {
 				}
 			}
 			// ●アレルゲン
-			if ((allergenSearch.equals(MenuCommodityCSVProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_CONTAIN) == true)
+			if ((allergenSearch.equals(MenuCommodityCSVProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_ALL) == false)
+					&& (allergenSearch.equals(MenuCommodityCSVProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_NOT_CONTAIN) == false)
 					&& (UtilityCompare.isEmpty(allergenCheckList) == false)) {
-				// 『含む』選択かつ、一つ以上チェック有の場合パラメータをセット
+				// 『全て』、『含まない』選択ではないかつ、一つ以上チェック有の場合パラメータをセット
 				for (int i = 0; i < allergenCheckList.size(); i++) {
 					wrapedStmt.setString(parameterIndex++, allergenSearch);
 				}

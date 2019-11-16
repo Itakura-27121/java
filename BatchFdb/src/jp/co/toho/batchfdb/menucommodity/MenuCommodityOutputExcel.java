@@ -54,6 +54,7 @@ class ExcelCellPoint extends Point {
  * 
  * @author suzuki, 吉村
  * @version Rev 14.7.18 No.14_004 食の安心情報 アレルゲンにカシューナッツとごまを追加・カロリー表記を修正・登録情報を追加 by 吉村
+ * @version Rev 19.3.8  No.18_058 食の安心の改善要件（FDB関連）(s-902) ヘッダコメント文字列の修正("＊：後日登録"を追加) by 藤本
  */
 public class MenuCommodityOutputExcel extends BaseOutputExcel {
 
@@ -74,11 +75,11 @@ public class MenuCommodityOutputExcel extends BaseOutputExcel {
 
 	/** ヘッダコメント：アレルゲンコンタミチェック時 */
 	private final String SETTING_HEADER_COMMENT_CONTAMI_IN =
-			"○：含む、△：コンタミ注意喚起、空白：含まない、非：非公開、-：未入力";
+			"○：含む、△：コンタミ注意喚起、空白：含まない、非：非公開、-：未入力、＊：後日登録";
 
 	/** ヘッダコメント：アレルゲンコンタミ非チェック時 */
 	private final String SETTING_HEADER_COMMENT_NOT_CONTAMI_IN =
-			"○：含む、空白：含まない、非：非公開、-：未入力";
+			"○：含む、空白：含まない、非：非公開、-：未入力、＊：後日登録";
 
 	/** 表示単位:業態 */
 	static final String HYOJITANI_GYOTAI = "1";
