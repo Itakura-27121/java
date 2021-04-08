@@ -24,6 +24,7 @@ import jp.co.toho.util.WrapedPreparedStatement;
  * @version Rev 15.4.20 カロリー計算の修正 by 末永
  * @version Rev 15.8.3 業態検索追加 by 末永
  * @version Rev 19.3.8  No.18_058 食の安心の改善要件（FDB関連）(s-902) アレルギー項目への後日登録「＊」追加によるロジック影響部分修正 by 藤本
+ * @version Rev 21.3.31  Rev 21.3.31 【保守対応】No.237 食の安心メニュー別商品情報新メニュー部門対応(help-6571) by 西野
  */
 public class MenuCommodityDao extends BatchFdbDao {
 
@@ -714,8 +715,8 @@ public class MenuCommodityDao extends BatchFdbDao {
 			+ "SELECT DISTINCT"
 			+ "       WM_FDBﾒﾆｭｰ別商品情報対象食材.ﾒﾆｭｰCD"
 			+ "     , CASE WHEN WM_FDBﾒﾆｭｰ別商品情報対象食材.業店区分 = 0 "
-			+ "            THEN M_ﾒﾆｭｰ.ﾒﾆｭｰ名称"
-			+ "            ELSE M_店舗ﾒﾆｭｰ.ﾒﾆｭｰ名称"
+			+ "            THEN THEN CASE WHEN ISNULL(M_ﾒﾆｭｰ.新予約日,9999/99/99) <= ? THEN M_ﾒﾆｭｰ.新ﾒﾆｭｰ名称 ELSE M_ﾒﾆｭｰ.ﾒﾆｭｰ名称 END"
+			+ "            ELSE CASE WHEN ISNULL(M_店舗ﾒﾆｭｰ.新予約日,9999/99/99) <= ? THEN M_店舗ﾒﾆｭｰ.新ﾒﾆｭｰ名称 ELSE M_店舗ﾒﾆｭｰ.ﾒﾆｭｰ名称 END"
 			+ "        END ﾒﾆｭｰ名称"
 			+ "  FROM WM_FDBﾒﾆｭｰ別商品情報対象食材  WITH(NOLOCK)"
 			+ "  LEFT JOIN"
@@ -1783,6 +1784,8 @@ public class MenuCommodityDao extends BatchFdbDao {
 			stmt = this.conn.prepareStatement(strSql);
 			wrapedStmt = new WrapedPreparedStatement(stmt, strSql);
 			// ◆◆◆SQLにパラメータセット
+			wrapedStmt.setString(parameterIndex++, menuArg.getBaseDate()); // 基準日
+			wrapedStmt.setString(parameterIndex++, menuArg.getBaseDate()); // 基準日
 			wrapedStmt.setString(parameterIndex++, menuArg.getSessionid()); // SESSIONID
 			wrapedStmt.setString(parameterIndex++, menuArg.getCreateDate()); // 作成日時
 			// ●商品名称検索条件
