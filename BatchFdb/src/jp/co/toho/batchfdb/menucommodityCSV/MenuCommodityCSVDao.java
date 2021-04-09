@@ -900,8 +900,8 @@ public class MenuCommodityCSVDao extends BatchFdbDao {
 			"SELECT DISTINCT" +
 					"       WM_FDBﾒﾆｭｰ別商品情報対象食材CSV.ﾒﾆｭｰCD" +
 					"     , CASE WHEN WM_FDBﾒﾆｭｰ別商品情報対象食材CSV.業店区分 = 0 " +
-					"            THEN M_ﾒﾆｭｰ.ﾒﾆｭｰ名称" +
-					"            ELSE M_店舗ﾒﾆｭｰ.ﾒﾆｭｰ名称" +
+					"            THEN CASE WHEN ISNULL(M_ﾒﾆｭｰ.新予約日,9999/99/99) <= ? THEN M_ﾒﾆｭｰ.新ﾒﾆｭｰ名称 ELSE M_ﾒﾆｭｰ.ﾒﾆｭｰ名称 END" +
+					"            ELSE CASE WHEN ISNULL(M_店舗ﾒﾆｭｰ.新予約日,9999/99/99) <= ? THEN M_店舗ﾒﾆｭｰ.新ﾒﾆｭｰ名称 ELSE M_店舗ﾒﾆｭｰ.ﾒﾆｭｰ名称 END" +
 					"        END ﾒﾆｭｰ名称" +
 					"  FROM WM_FDBﾒﾆｭｰ別商品情報対象食材CSV" +
 					"  LEFT JOIN" +
@@ -2443,6 +2443,8 @@ public class MenuCommodityCSVDao extends BatchFdbDao {
 			stmt = this.conn.prepareStatement(strSql);
 			wrapedStmt = new WrapedPreparedStatement(stmt, strSql);
 			// ◆◆◆SQLにパラメータセット
+			wrapedStmt.setString(parameterIndex++, menuArg.getBaseDate()); // 基準日
+			wrapedStmt.setString(parameterIndex++, menuArg.getBaseDate()); // 基準日									
 			wrapedStmt.setString(parameterIndex++, menuArg.getSessionid());  // SESSIONID
 			wrapedStmt.setString(parameterIndex++, menuArg.getCreateDate()); // 作成日時
 			// ●アレルゲン
