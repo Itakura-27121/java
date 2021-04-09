@@ -715,7 +715,7 @@ public class MenuCommodityDao extends BatchFdbDao {
 			+ "SELECT DISTINCT"
 			+ "       WM_FDBﾒﾆｭｰ別商品情報対象食材.ﾒﾆｭｰCD"
 			+ "     , CASE WHEN WM_FDBﾒﾆｭｰ別商品情報対象食材.業店区分 = 0 "
-			+ "            THEN THEN CASE WHEN ISNULL(M_ﾒﾆｭｰ.新予約日,9999/99/99) <= ? THEN M_ﾒﾆｭｰ.新ﾒﾆｭｰ名称 ELSE M_ﾒﾆｭｰ.ﾒﾆｭｰ名称 END"
+			+ "            THEN CASE WHEN ISNULL(M_ﾒﾆｭｰ.新予約日,9999/99/99) <= ? THEN M_ﾒﾆｭｰ.新ﾒﾆｭｰ名称 ELSE M_ﾒﾆｭｰ.ﾒﾆｭｰ名称 END"
 			+ "            ELSE CASE WHEN ISNULL(M_店舗ﾒﾆｭｰ.新予約日,9999/99/99) <= ? THEN M_店舗ﾒﾆｭｰ.新ﾒﾆｭｰ名称 ELSE M_店舗ﾒﾆｭｰ.ﾒﾆｭｰ名称 END"
 			+ "        END ﾒﾆｭｰ名称"
 			+ "  FROM WM_FDBﾒﾆｭｰ別商品情報対象食材  WITH(NOLOCK)"
