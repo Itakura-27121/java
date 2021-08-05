@@ -1,0 +1,34 @@
+<configuration>
+
+  <!-- 標準出力用設定 -->
+  <appender name="Root-STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder>
+      <pattern>
+        %d{HH:mm:ss.SSS} %-5level [%thread] %logger{36} - %msg%n
+      </pattern>
+    </encoder>
+  </appender>
+
+  <!-- ファイル出力用設定 -->
+  <appender name="BatchFcm-FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+    <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+      <!-- 日毎にログファイルを切り替える -->
+      <fileNamePattern>BatchFcm-%d{yyyy-MM-dd}.log</fileNamePattern>
+      <!-- 保持しておくログアーカイブファイルの最大数 -->
+      <maxHistory>30</maxHistory>
+    </rollingPolicy>
+    <encoder>
+      <pattern>%date %-5level [%thread] %logger{10} [%file : %line] %msg%n</pattern>
+    </encoder>
+  </appender>
+
+  <!-- ルートロガー -->
+  <!-- DEBUG, INFO, WARN, ERROR レベルのログを出力 -->
+  <root level="DEBUG">
+    <!-- 定義した Root-STDOUT アペンダーに出力 -->
+    <appender-ref ref="Root-STDOUT"/>
+    <!-- 定義した BatchFcm-FILE アペンダーに出力 -->
+    <appender-ref ref="BatchFcm-FILE"/>
+  </root>
+
+</configuration>
