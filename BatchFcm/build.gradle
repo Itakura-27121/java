@@ -24,6 +24,8 @@ dependencies {
     // Logback を使う
     implementation 'ch.qos.logback:logback-core:1.2.5'
     implementation 'ch.qos.logback:logback-classic:1.2.5'
+    // SQL Server のJDBCドライバ
+    implementation 'com.microsoft.sqlserver:mssql-jdbc:9.2.1.jre8'
     // FCMのPUSH通知に使う
     compile 'com.google.auth:google-auth-library-oauth2-http:0.26.0'
 }

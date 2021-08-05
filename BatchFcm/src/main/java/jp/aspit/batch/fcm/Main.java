@@ -20,15 +20,15 @@ public class Main {
 	public static void main(String[] args) {
 		Logger logger = LoggerFactory.getLogger(Main.class);
 
-	    logger.debug("START : {}", Arrays.toString(args));
-	    for (String arg : args) {
-		    try {
+		logger.debug("START : {}", Arrays.toString(args));
+		for (String arg : args) {
+			try {
 				(new Notifier(Integer.parseInt(arg))).execute();
 			} catch (NumberFormatException e) {
 				logger.warn("Invalid Argument", e);
 			}
-	    }
-	    logger.debug("END : {}", Arrays.toString(args));
+		}
+		logger.debug("END : {}", Arrays.toString(args));
 	}
 
 }
