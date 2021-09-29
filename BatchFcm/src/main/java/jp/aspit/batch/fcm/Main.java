@@ -95,10 +95,11 @@ public class Main {
 			List<Message> list = dao.selectMessageList(this.key, beginTime);
 
 			String projectId = prop.getProperty("firebase.project.name");
+			String accessToken = this.getAccessToken();
 			for (Message message : list) {
 				try {
 					// FCMメッセージ送信
-					if (this.sendMessage(projectId, message)) {
+					if (this.sendMessage(projectId, accessToken, message)) {
 						// 送信済みメッセージの削除
 						dao.deleteZFcmSendMessage(message.getId());
 					} else {
@@ -120,12 +121,13 @@ public class Main {
 	/**
 	 * メッセージ送信処理。
 	 *
-	 * @param projectId FirebaseプロジェクトID
-	 * @param message   送信メッセージ
+	 * @param projectId   FirebaseプロジェクトID
+	 * @param accessToken アクセストークン
+	 * @param message     送信メッセージ
 	 * @return 送信結果
 	 * @throws IOException
 	 */
-	private boolean sendMessage(String projectId, Message message) {
+	private boolean sendMessage(String projectId, String accessToken, Message message) {
 		errorMessage = "";
 		for (int i = 0; i <= 3; i++) {
 			if (i > 0) {
@@ -134,7 +136,7 @@ public class Main {
 			try {
 				URL url = new URL(String.format(BASE_URL, projectId));
 				HttpURLConnection urlConn = (HttpURLConnection) url.openConnection();
-				urlConn.setRequestProperty("Authorization", "Bearer " + this.getAccessToken());
+				urlConn.setRequestProperty("Authorization", "Bearer " + accessToken);
 				urlConn.setRequestProperty("Content-Type", "application/json; UTF-8");
 				urlConn.setDoOutput(true);
 				OutputStreamWriter writer = new OutputStreamWriter(urlConn.getOutputStream(), "UTF-8");
