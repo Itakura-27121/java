@@ -20,18 +20,19 @@ public class Message {
 	/** 送信用のJsonObject */
 	private JsonObject notificationMessage;
 
-	/** プロジェクトID */
-	private String projectId;
+	/** 通知処理ID */
+	private long id;
 
 	/**
 	 * コンストラクタ。
-	 *
 	 * @param title     タイトル
 	 * @param body      メッセージボディ
 	 * @param token     FCMトークン
-	 * @param projectId プロジェクトID
+	 * @param projectId 通知処理ID
 	 */
-	public Message(String title, String body, String token, String projectId) {
+	public Message(long id, String title, String body, String token) {
+		this.id = id;
+
 		JsonObject jNotification = new JsonObject();
 		jNotification.addProperty(KEY_TITLE, title);
 		jNotification.addProperty(KEY_BODY, body);
@@ -42,8 +43,6 @@ public class Message {
 
 		this.notificationMessage = new JsonObject();
 		notificationMessage.add(KEY_MESSAGE, jMessage);
-
-		this.projectId = projectId;
 	}
 
 	/**
@@ -56,12 +55,12 @@ public class Message {
 	}
 
 	/**
-	 * プロジェクトIDを返却する。
+	 * 通知処理IDを返却する。
 	 *
-	 * @return プロジェクトID
+	 * @return 通知処理ID
 	 */
-	public String getProjectId() {
-		return this.projectId;
+	public long getId() {
+		return this.id;
 	}
 
 	@Override
