@@ -22,7 +22,8 @@ import jp.co.toho.util.WrapedPreparedStatement;
  * @version Rev 14.7.18 No.14_004 食の安心情報 アレルゲンにカシューナッツとごまを追加・カロリー表記を修正・登録情報を追加 by 吉村
  * @version Rev 15.4.20 カロリー計算の修正 by 末永
  * @version Rev 19.3.8  No.18_058 食の安心の改善要件（FDB関連）(s-902) アレルギー項目への後日登録「＊」追加によるロジック影響部分修正 by 藤本
- * @version Rev 21.3.31  Rev 21.3.31 【保守対応】No.237 食の安心メニュー別商品情報新メニュー部門対応(help-6571) by 西野
+ * @version Rev 21.3.31【保守対応】No.237 食の安心メニュー別商品情報新メニュー部門対応(help-6571) by 西野
+ * @version Rev 21.11.22【保守対応】No.305 メニュー別商品情報 アレルゲン情報未入力検索時のエラー対応(help-7226) by 西野
  */
 public class MenuCommodityCSVDao extends BatchFdbDao {
 
@@ -1096,18 +1097,6 @@ public class MenuCommodityCSVDao extends BatchFdbDao {
 					" 	  	M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_企業.[アレルギー物質：" + SQL_REPLACE_COLUMN_NAME_ALLERGEN + "] " +
 					"     END " +
 					"     <> ? " +
-					"  OR CASE WHEN WM_FDBﾒﾆｭｰ別商品情報対象食材CSV.企業登録フラグ = 0 THEN " +
-					"     	M_FDB商品情報_ｱﾚﾙｹﾞﾝ他.[アレルギー物質：" + SQL_REPLACE_COLUMN_NAME_ALLERGEN + "] " +
-					"     ELSE " +
-					"       M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_企業.[アレルギー物質：" + SQL_REPLACE_COLUMN_NAME_ALLERGEN + "] " +
-					"     END " +
-					"     = '' " +
-					"  OR CASE WHEN WM_FDBﾒﾆｭｰ別商品情報対象食材CSV.企業登録フラグ = 0 THEN " +
-					"     	M_FDB商品情報_ｱﾚﾙｹﾞﾝ他.[アレルギー物質：" + SQL_REPLACE_COLUMN_NAME_ALLERGEN + "] " +
-					"     ELSE " +
-					"       M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_企業.[アレルギー物質：" + SQL_REPLACE_COLUMN_NAME_ALLERGEN + "] " +
-					"     END " +
-					"     IS NULL) " +
 					"";
 
 	/** アレルゲンのWhere文(未入力) */
@@ -2161,6 +2150,7 @@ public class MenuCommodityCSVDao extends BatchFdbDao {
 			// ●アレルゲン
 			if ((allergenSearch.equals(MenuCommodityCSVProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_ALL) == false)
 					&& (allergenSearch.equals(MenuCommodityCSVProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_NOT_CONTAIN) == false)
+				    && (allergenSearch.equals(MenuCommodityProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_NOINPUT) == false)
 					&& (UtilityCompare.isEmpty(allergenCheckList) == false)) {
 				// 『全て』、『含まない』選択ではないかつ、一つ以上チェック有の場合パラメータをセット
 				for (int i = 0; i < allergenCheckList.size(); i++) {
