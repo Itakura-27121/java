@@ -6,574 +6,574 @@ import jp.co.toho.fdbFoodInfo.FdbItfData;
 import jp.co.toho.fdbFoodInfo.FdbShohinData;
 
 /**
- * ‹KŠi‘ì¬—p’è”ƒNƒ‰ƒX(ƒCƒ“ƒgƒ‰ê—p)
+ * è¦æ ¼æ›¸ä½œæˆç”¨å®šæ•°ã‚¯ãƒ©ã‚¹(ã‚¤ãƒ³ãƒˆãƒ©å°‚ç”¨)
  *
- * @version 10.9.9 V‹Kì¬ By —é–Ø
- * @version 14.7.8 ƒAƒŒƒ‹ƒQƒ“€–Ú’Ç‰Á By —é–Ø
- * @version 15.7.13 ¤•i“Á’¥(ƒtƒ‹)€–Ú’Ç‰Á By Xì
+ * @version 10.9.9 æ–°è¦ä½œæˆ By éˆ´æœ¨
+ * @version 14.7.8 ã‚¢ãƒ¬ãƒ«ã‚²ãƒ³é …ç›®è¿½åŠ  By éˆ´æœ¨
+ * @version 15.7.13 å•†å“ç‰¹å¾´(ãƒ•ãƒ«)é …ç›®è¿½åŠ  By æ£®å·
+ * @version 21.5.10 No.244 é£Ÿã®å®‰å¿ƒã§è¦æ ¼æ›¸ã®DLãŒã§ããªã„ by tamura
  */
 public class IntraKikakuReportConst {
-
 	/**********************************************************************
-	 ‹KŠi‘‚Ìƒf[ƒ^”Ô†
+	 è¦æ ¼æ›¸ã®ãƒ‡ãƒ¼ã‚¿ç•ªå·
 	***********************************************************************/
-	// ¤•iî•ñ
-	public static final int cSHN_SEQ_MKCD_KBN                 = 3;	// ƒ[ƒJ[ƒR[ƒh‹æ•ª
-	public static final int cSHN_SEQ_SHNCD_SHBT               = 15;	// ¤•iƒR[ƒhí•Ê
-	public static final int cSHN_SEQ_SRC_FLG                  = 16;	// ƒ\[ƒXƒ}[ƒLƒ“ƒO‚Ì—L–³
-	public static final int cSHN_SEQ_HTSKBT_KBN               = 17;	// •W€E’Zk¯•Ê‹æ•ª
-	public static final int cSHN_SEQ_HSSKBT_KBN               = 18;	// ’P•iiŒÂ‘•jEW‡•ï‘•¯•Ê‹æ•ª
-	public static final int cSHN_SEQ_UCWKRC_KBN               = 19;	// “à–óƒŒƒR[ƒh‚Ì—L–³‹æ•ª
-	public static final int cSHN_SEQ_UCWKRC_FLG               = 20;	// “à–óƒŒƒR[ƒh“o˜^Š®—¹ƒtƒ‰ƒO
-	public static final int cSHN_SEQ_SHBTSKBT_KBN             = 21;	// ¤•ií•Ê¯•Ê‹æ•ª
-	public static final int cSHN_SEQ_HZNONDKBN                = 27;	// •Û‘¶‰·“x‘Ñ‹æ•ª
-	public static final int cSHN_SEQ_SHMSHH_KBN               = 30;	// Ü–¡EÁ”ï‹æ•ª
-	public static final int cSHN_SEQ_HSHSHKKNTNI              = 32;	// •i¿•ÛØŠúŠÔ’PˆÊ
-	public static final int cSHN_SEQ_SHNTKCHFULL = 42;	// ¤•i“Á’¥(ƒtƒ‹)
-	public static final int cSHN_SEQ_YNY_KBN                  = 45;	// —A“ü‘Y‹æ•ª
-	public static final int cSHN_SEQ_TRKNIY_KBN               = 46;	// “o˜^“à—e‹æ•ª
-	public static final int cSHN_SEQ_KNRN_KBN                 = 47;	// ŠÖ˜A¤•i‹æ•ª
-	public static final int cSHN_SEQ_PBNB_BNRI                = 50;	// PB/NB •ª—ŞƒR[ƒh
-	public static final int cSHN_SEQ_HNBICHNL                 = 52;	// ”Ì”„ƒ`ƒƒƒ“ƒlƒ‹
-	public static final int cSHN_SEQ_MKSHKTNI                 = 56;	// ƒ[ƒJ[o‰×’PˆÊ
-	public static final int cSHN_SEQ_TNTHBTNI_FLG             = 57;	// “X“ª”Ì”„’PˆÊƒtƒ‰ƒO
-	public static final int cSHN_SEQ_BTRYTNI_FLG              = 58;	// •¨—¬’PˆÊƒtƒ‰ƒO
-	public static final int cSHN_SEQ_KSITNI_FLG               = 59;	// ŒˆÏ’PˆÊƒtƒ‰ƒO
-	public static final int cSHN_SEQ_FTIKN_KBN                = 60;	// ’èŠÑ/•s’èŠÑƒtƒ‰ƒO
-	public static final int cSHN_SEQ_TRATKCHI_KBN             = 62;	// æ‚èˆµ‚¢’ˆÓiŠëŒ¯•¨“™j‹æ•ª
-	public static final int cSHN_SEQ_SHN_KNJ_L                = 79;  // ¤•i–¼E’·
-	public static final int cSHN_SEQ_UPDNIY                   = 88;	// •ÏX“à—e
-	public static final int cSHN_SEQ_IFDBKYK_KBN              = 89;	// “o˜^‹–‰Â‹æ•ª
-	public static final int cSHN_SEQ_SHHZKBN                  = 94;	// Á”ïÅ‹æ•ª
-	public static final int cSHN_SEQ_KBOKURPRC_KBN            = 97;	// ƒ[ƒJ[Šó–]¬”„‰¿Ši‹æ•ª
-	public static final int cSHN_SEQ_KBOKURPRCTTL_KBN         = 98;	// ƒ[ƒJ[Šó–]¬”„‰¿Ši–{‘Ì‘Šz‹æ•ª
-	public static final int cSHN_SEQ_JKNTNI                   = 112;	// ğŒ’PˆÊ
-	public static final int cSHN_SEQ_SHRISKBT_KBN             = 114;	// ğ—Ş¯•Ê‹æ•ª
-	public static final int cSHN_SEQ_WINECOL                  = 118;	// ƒƒCƒ“ƒJƒ‰[
-	public static final int cSHN_SEQ_WINEBRI                  = 120;	// ƒƒCƒ“•ª—Ş
-	public static final int cSHN_SEQ_SHRIAJBRI                = 127;	// ğ—Ş–¡•ª—Ş
-	public static final int cSHN_SEQ_SSHNTNDKBN               = 132;	// ´ğ”Z’W“x‹æ•ª
-	public static final int cSHN_SEQ_YSHBRI                   = 133;	// —mğ•ª—Ş
-	public static final int cSHN_SEQ_CHRHH_KBN                = 134;	// ’²—•û–@—L–³‹æ•ª
-	public static final int cSHN_SEQ_CHR_FRY                  = 135;	// —g‚°‚é
-	public static final int cSHN_SEQ_CHR_MICROWAVE            = 136;	// “dqƒŒƒ“ƒW
-	public static final int cSHN_SEQ_CHR_FRYPAN               = 137;	// ƒtƒ‰ƒCƒpƒ“
-	public static final int cSHN_SEQ_CHR_CNV_OVEN             = 138;	// ƒRƒ“ƒxƒNƒVƒ‡ƒ“ƒI[ƒuƒ“
-	public static final int cSHN_SEQ_CHR_YSN                  = 139;	// “’÷
-	public static final int cSHN_SEQ_CHR_MS                   = 140;	// ö‚·
-	public static final int cSHN_SEQ_CHR_NR                   = 141;	// Ï‚é
-	public static final int cSHN_SEQ_CHR_OVEN_TST             = 142;	// ƒI[ƒuƒ“ƒg[ƒXƒ^[
-	public static final int cSHN_SEQ_CHR_SZN_THAW             = 143;	// ©‘R‰ğ“€
-	public static final int cSHN_SEQ_CHR_RYSI_THAW            = 144;	// —¬…‰ğ“€
-	public static final int cSHN_SEQ_CHR_RIZK_THAW            = 145;	// —â‘ ŒÉ‰ğ“€
-	public static final int cSHN_SEQ_CHR_KSHK                 = 146;	// Šóß
-	public static final int cSHN_SEQ_BRJRY_KTI                = 148;	// Œ´Œ`ƒoƒ‰’PˆÊ‚Ìd—Ê‹K’è
-	public static final int cSHN_SEQ_HNST_HJZI_FLG            = 168;	// •i¿•ÛÜ‚Ì—L–³
-	public static final int cSHN_SEQ_YK_TKTI_SIBI_HYJ         = 169;	// —L‹@E“Á’èÍ”|•\¦
-	public static final int cSHN_SEQ_BYSH_FOOD                = 171;	// •aÒ—pH•i
-	public static final int cSHN_SEQ_JNYP_MILK                = 172;	// ”DY•wAö“û•w—p’²»•²“û
-	public static final int cSHN_SEQ_NYYJ_MILK                = 173;	// “û—c™—p’²»•²“û
-	public static final int cSHN_SEQ_KRSH_FOOD                = 174;	// ‚—îÒ—pH•i
-	public static final int cSHN_SEQ_TKTI_HKN_FOOD            = 175;	// “Á’è•ÛŒ’—pH•i
-	public static final int cSHN_SEQ_EIY_KN_FOOD = 176;	// ‰h—{‹@”\H•i
-	public static final int cSHN_SEQ_JSH_KNSST_FLG            = 185;	// ©ĞŒŸ¸º‚Ì—L–³
-	public static final int cSHN_SEQ_ALRGN_01_WHEAT           = 187;	// ƒAƒŒƒ‹ƒM[•¨¿F¬”
-	public static final int cSHN_SEQ_ALRGN_02_BUCKWHEAT       = 188;	// ƒAƒŒƒ‹ƒM[•¨¿F‚»‚Î
-	public static final int cSHN_SEQ_ALRGN_03_EGG             = 189;	// ƒAƒŒƒ‹ƒM[•¨¿F—‘
-	public static final int cSHN_SEQ_ALRGN_04_MILK            = 190;	// ƒAƒŒƒ‹ƒM[•¨¿F“û
-	public static final int cSHN_SEQ_ALRGN_05_PEANUT          = 191;	// ƒAƒŒƒ‹ƒM[•¨¿F—‰Ô¶
-	public static final int cSHN_SEQ_SISHIK_ALRGN_KKN         = 192;	// „§ˆÈ‰º‚ÌƒAƒŒƒ‹ƒM[•¨¿Šm”FÀ{
-	public static final int cSHN_SEQ_ALRGN_06_ABALONE         = 193;	// ƒAƒŒƒ‹ƒM[•¨¿F‚ ‚í‚Ñ
-	public static final int cSHN_SEQ_ALRGN_07_SQUID           = 194;	// ƒAƒŒƒ‹ƒM[•¨¿F‚¢‚©
-	public static final int cSHN_SEQ_ALRGN_08_SALMONROE       = 195;	// ƒAƒŒƒ‹ƒM[•¨¿F‚¢‚­‚ç
-	public static final int cSHN_SEQ_ALRGN_09_SHRIMP          = 196;	// ƒAƒŒƒ‹ƒM[•¨¿F‚¦‚Ñ
-	public static final int cSHN_SEQ_ALRGN_10_ORANGE          = 197;	// ƒAƒŒƒ‹ƒM[•¨¿FƒIƒŒƒ“ƒW
-	public static final int cSHN_SEQ_ALRGN_11_CRAB            = 198;	// ƒAƒŒƒ‹ƒM[•¨¿F‚©‚É
-	public static final int cSHN_SEQ_ALRGN_12_KIWI            = 199;	// ƒAƒŒƒ‹ƒM[•¨¿FƒLƒEƒCƒtƒ‹[ƒc
-	public static final int cSHN_SEQ_ALRGN_13_BEEF            = 200;	// ƒAƒŒƒ‹ƒM[•¨¿F‹“÷
-	public static final int cSHN_SEQ_ALRGN_14_WALNUT          = 201;	// ƒAƒŒƒ‹ƒM[•¨¿F‚­‚é‚İ
-	public static final int cSHN_SEQ_ALRGN_15_SALMON          = 202;	// ƒAƒŒƒ‹ƒM[•¨¿F‚³‚¯
-	public static final int cSHN_SEQ_ALRGN_16_MACKEREL        = 203;	// ƒAƒŒƒ‹ƒM[•¨¿F‚³‚Î
-	public static final int cSHN_SEQ_ALRGN_17_SOYBEAN         = 204;	// ƒAƒŒƒ‹ƒM[•¨¿F‘å“¤
-	public static final int cSHN_SEQ_ALRGN_18_CHICKEN         = 205;	// ƒAƒŒƒ‹ƒM[•¨¿FŒ{“÷
-	public static final int cSHN_SEQ_ALRGN_19_PORK            = 206;	// ƒAƒŒƒ‹ƒM[•¨¿F“Ø“÷
-	public static final int cSHN_SEQ_ALRGN_20_MATSUTAKE       = 207;	// ƒAƒŒƒ‹ƒM[•¨¿F‚Ü‚Â‚½‚¯
-	public static final int cSHN_SEQ_ALRGN_21_PEACH           = 208;	// ƒAƒŒƒ‹ƒM[•¨¿F‚à‚à
-	public static final int cSHN_SEQ_ALRGN_22_YAM             = 209;	// ƒAƒŒƒ‹ƒM[•¨¿F‚â‚Ü‚¢‚à
-	public static final int cSHN_SEQ_ALRGN_23_APPLE           = 210;	// ƒAƒŒƒ‹ƒM[•¨¿F‚è‚ñ‚²
-	public static final int cSHN_SEQ_ALRGN_24_GELATIN         = 211;	// ƒAƒŒƒ‹ƒM[•¨¿Fƒ[ƒ‰ƒ`ƒ“
-	public static final int cSHN_SEQ_ALRGN_25_BANANA          = 212;	// ƒAƒŒƒ‹ƒM[•¨¿Fƒoƒiƒi
-	public static final int cSHN_SEQ_ALRGN_26_SEAFOOD         = 213;	// ƒAƒŒƒ‹ƒM[•¨¿F‹›‰î—Ş
-	public static final int cSHN_SEQ_GMO_KBN                  = 214;	// åŒ´—¿‚Ìˆâ“`q‘g‚İŠ·‚¦‹æ•ª
-	public static final int cSHN_SEQ_GMO_HYJ_FLG              = 215;	// åŒ´—¿‚Ìˆâ“`q‘g‚İŠ·‚¦•\¦‚Ì—L–³
-	public static final int cSHN_SEQ_EIYSBN_BNSK_CAL_KBN_MAIN = 218;	// •ªÍEŒvZ‹æ•ªi‰h—{•\¦Šî€‚T€–Új
-	public static final int cSHN_SEQ_EIYSBN_BNSK_CAL_KBN_SUB  = 224;	// •ªÍEŒvZ‹æ•ªi‰h—{•\¦Šî€‚T€–ÚˆÈŠOj
-	public static final int cSHN_SEQ_EIYSBN_HYJ_FLG           = 271;    // ‰h—{¬•ª•\¦‚Ì—L–³
-	public static final int cSHN_SEQ_HYJ_EIYSBN_BNSK_CAL_KBN  = 274;    // •ªÍEŒvZ‹æ•ª
-	public static final int cSHN_SEQ_YK_ZIST_HYJ_FLG	      = 326;	// —eŠíŞ¿•\¦‚Ì—L–³
-	public static final int cSHN_SEQ_USE_MATERIAL             = 327;	// g—p•”Ş–¼
-	public static final int cSHN_SEQ_USE_MATERIAL_PART_NAME   = 328;	// g—p‘Şi•”ˆÊ–¼j
-	public static final int cSHN_SEQ_USE_MATERIAL_MULTI       = 329;	// g—p‘Şi•¡‡j
-	public static final int cSHN_SEQ_SZ_YMD_HYJ_FLG           = 330;    // »‘¢”NŒ“ú‚Ì•\¦—L–³
-	public static final int cSHN_SEQ_SHM_SHH_HYJ_FLG          = 331;    // Ü–¡ŠúŒÀEÁ”ïŠúŒÀ‚Ì•\¦—L–³
-	public static final int cSHN_SEQ_IKTHYJ_FLG               = 334;    // ˆêŠ‡•\¦‚Ì—L–³
-	public static final int cSHN_SEQ_SNC_HYJ_GNZR_FLG         = 354;    // Y’n•\¦‘ÎÛŒ´Ş—¿‚Ì—L–³
-	public static final int cSHN_SEQ_RICE_TRACE_KBN           = 373;    // •ÄƒgƒŒ[ƒTƒrƒŠƒeƒB‘ÎÛ‹æ•ª
-	public static final int cSHN_SEQ_ALRGN_27_GOMA            = 377;    // ƒAƒŒƒ‹ƒM[•¨¿F‚²‚Ü
-	public static final int cSHN_SEQ_ALRGN_28_CASHEWNUT       = 378;    // ƒAƒŒƒ‹ƒM[•¨¿FƒJƒVƒ…[ƒiƒbƒc
-	// ITFî•ñ
-	public static final int cITF_SEQ_MKCD_KBN                 = 1;	// ƒ[ƒJ[ƒR[ƒh‹æ•ª
-	public static final int cITF_SEQ_ITFCDSKBT_KBN            = 7;	// ‚h‚s‚eƒR[ƒh¯•Ê‹æ•ª
-	public static final int cITF_SEQ_SRC_FLG                  = 8;	// ƒ\[ƒXƒ}[ƒLƒ“ƒO‚Ì—L–³
-	public static final int cITF_SEQ_SHRISKBT_KBN             = 9;	// ğ—Ş¯•Ê‹æ•ª
-	public static final int cITF_SEQ_PKCHS_KBN                = 28;	// ƒpƒbƒNi’†‘•j•ï‘•‹æ•ª
-	public static final int cITF_SEQ_PKCHS_MKSHKTNI           = 35;	// ƒpƒbƒNi’†‘•jƒ[ƒJ[o‰×’PˆÊ
-	public static final int cITF_SEQ_PKCHS_INJFLG             = 36;	// ƒpƒbƒNi’†‘•jˆóšƒtƒ‰ƒO
-	public static final int cITF_SEQ_CSGS_MKSHKTNI            = 49;	// ƒP[ƒXiŠO‘•jƒ[ƒJ[o‰×’PˆÊ
-	public static final int cITF_SEQ_CSGS_INJFLG              = 50;	// ƒP[ƒXiŠO‘•jˆóšƒtƒ‰ƒO
-	public static final int cITF_SEQ_KRBH_MKSHKTNI            = 63;	// «iƒoƒ“ƒhŠ|E”¼Ù•ijƒ[ƒJ[o‰×’PˆÊ
-	public static final int cITF_SEQ_KRBH_INJFLG              = 64;	// «iƒoƒ“ƒhŠ|E”¼Ù•ijˆóšƒtƒ‰ƒO
-	public static final int cITF_SEQ_KRBH_KBN                 = 65;	// ƒoƒ“ƒhŠ|E”¼Ù•i‹æ•ª
-	public static final int cITF_SEQ_PLTUSESRI                = 78;	// g—pƒpƒŒƒbƒgí—Ş
-	public static final int cITF_SEQ_PLT_MKSHKTNI             = 83;	// ƒpƒŒƒbƒgƒ[ƒJ[o‰×’PˆÊ
-	public static final int cITF_SEQ_PLT_INJFLG               = 84;	// ƒpƒŒƒbƒgˆóšƒtƒ‰ƒO
+	// å•†å“æƒ…å ±
+	public static final int cSHN_SEQ_MKCD_KBN                 = 3;	// ãƒ¡ãƒ¼ã‚«ãƒ¼ã‚³ãƒ¼ãƒ‰åŒºåˆ†
+	public static final int cSHN_SEQ_SHNCD_SHBT               = 15;	// å•†å“ã‚³ãƒ¼ãƒ‰ç¨®åˆ¥
+	public static final int cSHN_SEQ_SRC_FLG                  = 16;	// ã‚½ãƒ¼ã‚¹ãƒãƒ¼ã‚­ãƒ³ã‚°ã®æœ‰ç„¡
+	public static final int cSHN_SEQ_HTSKBT_KBN               = 17;	// æ¨™æº–ãƒ»çŸ­ç¸®è­˜åˆ¥åŒºåˆ†
+	public static final int cSHN_SEQ_HSSKBT_KBN               = 18;	// å˜å“ï¼ˆå€‹è£…ï¼‰ãƒ»é›†åˆåŒ…è£…è­˜åˆ¥åŒºåˆ†
+	public static final int cSHN_SEQ_UCWKRC_KBN               = 19;	// å†…è¨³ãƒ¬ã‚³ãƒ¼ãƒ‰ã®æœ‰ç„¡åŒºåˆ†
+	public static final int cSHN_SEQ_UCWKRC_FLG               = 20;	// å†…è¨³ãƒ¬ã‚³ãƒ¼ãƒ‰ç™»éŒ²å®Œäº†ãƒ•ãƒ©ã‚°
+	public static final int cSHN_SEQ_SHBTSKBT_KBN             = 21;	// å•†å“ç¨®åˆ¥è­˜åˆ¥åŒºåˆ†
+	public static final int cSHN_SEQ_HZNONDKBN                = 27;	// ä¿å­˜æ™‚æ¸©åº¦å¸¯åŒºåˆ†
+	public static final int cSHN_SEQ_SHMSHH_KBN               = 30;	// è³å‘³ãƒ»æ¶ˆè²»åŒºåˆ†
+	public static final int cSHN_SEQ_HSHSHKKNTNI              = 32;	// å“è³ªä¿è¨¼æœŸé–“å˜ä½
+	public static final int cSHN_SEQ_SHNTKCHFULL = 42;	// å•†å“ç‰¹å¾´(ãƒ•ãƒ«)
+	public static final int cSHN_SEQ_YNY_KBN                  = 45;	// è¼¸å…¥å›½ç”£åŒºåˆ†
+	public static final int cSHN_SEQ_TRKNIY_KBN               = 46;	// ç™»éŒ²å†…å®¹åŒºåˆ†
+	public static final int cSHN_SEQ_KNRN_KBN                 = 47;	// é–¢é€£å•†å“åŒºåˆ†
+	public static final int cSHN_SEQ_PBNB_BNRI                = 50;	// PB/NB åˆ†é¡ã‚³ãƒ¼ãƒ‰
+	public static final int cSHN_SEQ_HNBICHNL                 = 52;	// è²©å£²ãƒãƒ£ãƒ³ãƒãƒ«
+	public static final int cSHN_SEQ_MKSHKTNI                 = 56;	// ãƒ¡ãƒ¼ã‚«ãƒ¼å‡ºè·å˜ä½
+	public static final int cSHN_SEQ_TNTHBTNI_FLG             = 57;	// åº—é ­è²©å£²å˜ä½ãƒ•ãƒ©ã‚°
+	public static final int cSHN_SEQ_BTRYTNI_FLG              = 58;	// ç‰©æµå˜ä½ãƒ•ãƒ©ã‚°
+	public static final int cSHN_SEQ_KSITNI_FLG               = 59;	// æ±ºæ¸ˆå˜ä½ãƒ•ãƒ©ã‚°
+	public static final int cSHN_SEQ_FTIKN_KBN                = 60;	// å®šè²«/ä¸å®šè²«ãƒ•ãƒ©ã‚°
+	public static final int cSHN_SEQ_TRATKCHI_KBN             = 62;	// å–ã‚Šæ‰±ã„æ³¨æ„ï¼ˆå±é™ºç‰©ç­‰ï¼‰åŒºåˆ†
+	public static final int cSHN_SEQ_SHN_KNJ_L                = 79;  // å•†å“åãƒ»é•·
+	public static final int cSHN_SEQ_UPDNIY                   = 88;	// å¤‰æ›´å†…å®¹
+	public static final int cSHN_SEQ_IFDBKYK_KBN              = 89;	// ç™»éŒ²è¨±å¯åŒºåˆ†
+	public static final int cSHN_SEQ_SHHZKBN                  = 94;	// æ¶ˆè²»ç¨åŒºåˆ†
+	public static final int cSHN_SEQ_KBOKURPRC_KBN            = 97;	// ãƒ¡ãƒ¼ã‚«ãƒ¼å¸Œæœ›å°å£²ä¾¡æ ¼åŒºåˆ†
+	public static final int cSHN_SEQ_KBOKURPRCTTL_KBN         = 98;	// ãƒ¡ãƒ¼ã‚«ãƒ¼å¸Œæœ›å°å£²ä¾¡æ ¼æœ¬ä½“ç·é¡åŒºåˆ†
+	public static final int cSHN_SEQ_JKNTNI                   = 112;	// æ¡ä»¶å˜ä½
+	public static final int cSHN_SEQ_SHRISKBT_KBN             = 114;	// é…’é¡è­˜åˆ¥åŒºåˆ†
+	public static final int cSHN_SEQ_WINECOL                  = 118;	// ãƒ¯ã‚¤ãƒ³ã‚«ãƒ©ãƒ¼
+	public static final int cSHN_SEQ_WINEBRI                  = 120;	// ãƒ¯ã‚¤ãƒ³åˆ†é¡
+	public static final int cSHN_SEQ_SHRIAJBRI                = 127;	// é…’é¡å‘³åˆ†é¡
+	public static final int cSHN_SEQ_SSHNTNDKBN               = 132;	// æ¸…é…’æ¿ƒæ·¡åº¦åŒºåˆ†
+	public static final int cSHN_SEQ_YSHBRI                   = 133;	// æ´‹é…’åˆ†é¡
+	public static final int cSHN_SEQ_CHRHH_KBN                = 134;	// èª¿ç†æ–¹æ³•æœ‰ç„¡åŒºåˆ†
+	public static final int cSHN_SEQ_CHR_FRY                  = 135;	// æšã’ã‚‹
+	public static final int cSHN_SEQ_CHR_MICROWAVE            = 136;	// é›»å­ãƒ¬ãƒ³ã‚¸
+	public static final int cSHN_SEQ_CHR_FRYPAN               = 137;	// ãƒ•ãƒ©ã‚¤ãƒ‘ãƒ³
+	public static final int cSHN_SEQ_CHR_CNV_OVEN             = 138;	// ã‚³ãƒ³ãƒ™ã‚¯ã‚·ãƒ§ãƒ³ã‚ªãƒ¼ãƒ–ãƒ³
+	public static final int cSHN_SEQ_CHR_YSN                  = 139;	// æ¹¯ç…
+	public static final int cSHN_SEQ_CHR_MS                   = 140;	// è’¸ã™
+	public static final int cSHN_SEQ_CHR_NR                   = 141;	// ç…®ã‚‹
+	public static final int cSHN_SEQ_CHR_OVEN_TST             = 142;	// ã‚ªãƒ¼ãƒ–ãƒ³ãƒˆãƒ¼ã‚¹ã‚¿ãƒ¼
+	public static final int cSHN_SEQ_CHR_SZN_THAW             = 143;	// è‡ªç„¶è§£å‡
+	public static final int cSHN_SEQ_CHR_RYSI_THAW            = 144;	// æµæ°´è§£å‡
+	public static final int cSHN_SEQ_CHR_RIZK_THAW            = 145;	// å†·è”µåº«è§£å‡
+	public static final int cSHN_SEQ_CHR_KSHK                 = 146;	// å¸Œé‡ˆ
+	public static final int cSHN_SEQ_BRJRY_KTI                = 148;	// åŸå½¢ãƒãƒ©å˜ä½ã®é‡é‡è¦å®š
+	public static final int cSHN_SEQ_HNST_HJZI_FLG            = 168;	// å“è³ªä¿æŒå‰¤ã®æœ‰ç„¡
+	public static final int cSHN_SEQ_YK_TKTI_SIBI_HYJ         = 169;	// æœ‰æ©Ÿãƒ»ç‰¹å®šæ ½åŸ¹è¡¨ç¤º
+	public static final int cSHN_SEQ_BYSH_FOOD                = 171;	// ç—…è€…ç”¨é£Ÿå“
+	public static final int cSHN_SEQ_JNYP_MILK                = 172;	// å¦Šç”£å©¦ã€æˆä¹³å©¦ç”¨èª¿è£½ç²‰ä¹³
+	public static final int cSHN_SEQ_NYYJ_MILK                = 173;	// ä¹³å¹¼å…ç”¨èª¿è£½ç²‰ä¹³
+	public static final int cSHN_SEQ_KRSH_FOOD                = 174;	// é«˜é½¢è€…ç”¨é£Ÿå“
+	public static final int cSHN_SEQ_TKTI_HKN_FOOD            = 175;	// ç‰¹å®šä¿å¥ç”¨é£Ÿå“
+	public static final int cSHN_SEQ_EIY_KN_FOOD = 176;	// æ „é¤Šæ©Ÿèƒ½é£Ÿå“
+	public static final int cSHN_SEQ_JSH_KNSST_FLG            = 185;	// è‡ªç¤¾æ¤œæŸ»å®¤ã®æœ‰ç„¡
+	public static final int cSHN_SEQ_ALRGN_01_WHEAT           = 187;	// ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šå°éº¦
+	public static final int cSHN_SEQ_ALRGN_02_BUCKWHEAT       = 188;	// ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šãã°
+	public static final int cSHN_SEQ_ALRGN_03_EGG             = 189;	// ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šåµ
+	public static final int cSHN_SEQ_ALRGN_04_MILK            = 190;	// ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šä¹³
+	public static final int cSHN_SEQ_ALRGN_05_PEANUT          = 191;	// ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šè½èŠ±ç”Ÿ
+	public static final int cSHN_SEQ_SISHIK_ALRGN_KKN         = 192;	// æ¨å¥¨ä»¥ä¸‹ã®ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªç¢ºèªå®Ÿæ–½
+	public static final int cSHN_SEQ_ALRGN_06_ABALONE         = 193;	// ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šã‚ã‚ã³
+	public static final int cSHN_SEQ_ALRGN_07_SQUID           = 194;	// ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šã„ã‹
+	public static final int cSHN_SEQ_ALRGN_08_SALMONROE       = 195;	// ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šã„ãã‚‰
+	public static final int cSHN_SEQ_ALRGN_09_SHRIMP          = 196;	// ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šãˆã³
+	public static final int cSHN_SEQ_ALRGN_10_ORANGE          = 197;	// ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šã‚ªãƒ¬ãƒ³ã‚¸
+	public static final int cSHN_SEQ_ALRGN_11_CRAB            = 198;	// ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šã‹ã«
+	public static final int cSHN_SEQ_ALRGN_12_KIWI            = 199;	// ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šã‚­ã‚¦ã‚¤ãƒ•ãƒ«ãƒ¼ãƒ„
+	public static final int cSHN_SEQ_ALRGN_13_BEEF            = 200;	// ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šç‰›è‚‰
+	public static final int cSHN_SEQ_ALRGN_14_WALNUT          = 201;	// ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šãã‚‹ã¿
+	public static final int cSHN_SEQ_ALRGN_15_SALMON          = 202;	// ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šã•ã‘
+	public static final int cSHN_SEQ_ALRGN_16_MACKEREL        = 203;	// ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šã•ã°
+	public static final int cSHN_SEQ_ALRGN_17_SOYBEAN         = 204;	// ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šå¤§è±†
+	public static final int cSHN_SEQ_ALRGN_18_CHICKEN         = 205;	// ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šé¶è‚‰
+	public static final int cSHN_SEQ_ALRGN_19_PORK            = 206;	// ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šè±šè‚‰
+	public static final int cSHN_SEQ_ALRGN_20_MATSUTAKE       = 207;	// ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šã¾ã¤ãŸã‘
+	public static final int cSHN_SEQ_ALRGN_21_PEACH           = 208;	// ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šã‚‚ã‚‚
+	public static final int cSHN_SEQ_ALRGN_22_YAM             = 209;	// ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šã‚„ã¾ã„ã‚‚
+	public static final int cSHN_SEQ_ALRGN_23_APPLE           = 210;	// ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šã‚Šã‚“ã”
+	public static final int cSHN_SEQ_ALRGN_24_GELATIN         = 211;	// ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šã‚¼ãƒ©ãƒãƒ³
+	public static final int cSHN_SEQ_ALRGN_25_BANANA          = 212;	// ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šãƒãƒŠãƒŠ
+	public static final int cSHN_SEQ_ALRGN_26_SEAFOOD         = 213;	// ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šé­šä»‹é¡
+	public static final int cSHN_SEQ_GMO_KBN                  = 214;	// ä¸»åŸæ–™ã®éºä¼å­çµ„ã¿æ›ãˆåŒºåˆ†
+	public static final int cSHN_SEQ_GMO_HYJ_FLG              = 215;	// ä¸»åŸæ–™ã®éºä¼å­çµ„ã¿æ›ãˆè¡¨ç¤ºã®æœ‰ç„¡
+	public static final int cSHN_SEQ_EIYSBN_BNSK_CAL_KBN_MAIN = 218;	// åˆ†æãƒ»è¨ˆç®—åŒºåˆ†ï¼ˆæ „é¤Šè¡¨ç¤ºåŸºæº–ï¼•é …ç›®ï¼‰
+	public static final int cSHN_SEQ_EIYSBN_BNSK_CAL_KBN_SUB  = 224;	// åˆ†æãƒ»è¨ˆç®—åŒºåˆ†ï¼ˆæ „é¤Šè¡¨ç¤ºåŸºæº–ï¼•é …ç›®ä»¥å¤–ï¼‰
+	public static final int cSHN_SEQ_EIYSBN_HYJ_FLG           = 271;    // æ „é¤Šæˆåˆ†è¡¨ç¤ºã®æœ‰ç„¡
+	public static final int cSHN_SEQ_HYJ_EIYSBN_BNSK_CAL_KBN  = 274;    // åˆ†æãƒ»è¨ˆç®—åŒºåˆ†
+	public static final int cSHN_SEQ_YK_ZIST_HYJ_FLG	      = 326;	// å®¹å™¨æè³ªè¡¨ç¤ºã®æœ‰ç„¡
+	public static final int cSHN_SEQ_USE_MATERIAL             = 327;	// ä½¿ç”¨éƒ¨æå
+	public static final int cSHN_SEQ_USE_MATERIAL_PART_NAME   = 328;	// ä½¿ç”¨è³‡æï¼ˆéƒ¨ä½åï¼‰
+	public static final int cSHN_SEQ_USE_MATERIAL_MULTI       = 329;	// ä½¿ç”¨è³‡æï¼ˆè¤‡åˆï¼‰
+	public static final int cSHN_SEQ_SZ_YMD_HYJ_FLG           = 330;    // è£½é€ å¹´æœˆæ—¥ã®è¡¨ç¤ºæœ‰ç„¡
+	public static final int cSHN_SEQ_SHM_SHH_HYJ_FLG          = 331;    // è³å‘³æœŸé™ãƒ»æ¶ˆè²»æœŸé™ã®è¡¨ç¤ºæœ‰ç„¡
+	public static final int cSHN_SEQ_IKTHYJ_FLG               = 334;    // ä¸€æ‹¬è¡¨ç¤ºã®æœ‰ç„¡
+	public static final int cSHN_SEQ_SNC_HYJ_GNZR_FLG         = 354;    // ç”£åœ°è¡¨ç¤ºå¯¾è±¡åŸææ–™ã®æœ‰ç„¡
+	public static final int cSHN_SEQ_RICE_TRACE_KBN           = 373;    // ç±³ãƒˆãƒ¬ãƒ¼ã‚µãƒ“ãƒªãƒ†ã‚£å¯¾è±¡åŒºåˆ†
+	public static final int cSHN_SEQ_ALRGN_27_GOMA            = 377;    // ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šã”ã¾
+	public static final int cSHN_SEQ_ALRGN_28_CASHEWNUT       = 378;    // ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šã‚«ã‚·ãƒ¥ãƒ¼ãƒŠãƒƒãƒ„
+	// ITFæƒ…å ±
+	public static final int cITF_SEQ_MKCD_KBN                 = 1;	// ãƒ¡ãƒ¼ã‚«ãƒ¼ã‚³ãƒ¼ãƒ‰åŒºåˆ†
+	public static final int cITF_SEQ_ITFCDSKBT_KBN            = 7;	// ï¼©ï¼´ï¼¦ã‚³ãƒ¼ãƒ‰è­˜åˆ¥åŒºåˆ†
+	public static final int cITF_SEQ_SRC_FLG                  = 8;	// ã‚½ãƒ¼ã‚¹ãƒãƒ¼ã‚­ãƒ³ã‚°ã®æœ‰ç„¡
+	public static final int cITF_SEQ_SHRISKBT_KBN             = 9;	// é…’é¡è­˜åˆ¥åŒºåˆ†
+	public static final int cITF_SEQ_PKCHS_KBN                = 28;	// ãƒ‘ãƒƒã‚¯ï¼ˆä¸­è£…ï¼‰åŒ…è£…åŒºåˆ†
+	public static final int cITF_SEQ_PKCHS_MKSHKTNI           = 35;	// ãƒ‘ãƒƒã‚¯ï¼ˆä¸­è£…ï¼‰ãƒ¡ãƒ¼ã‚«ãƒ¼å‡ºè·å˜ä½
+	public static final int cITF_SEQ_PKCHS_INJFLG             = 36;	// ãƒ‘ãƒƒã‚¯ï¼ˆä¸­è£…ï¼‰å°å­—ãƒ•ãƒ©ã‚°
+	public static final int cITF_SEQ_CSGS_MKSHKTNI            = 49;	// ã‚±ãƒ¼ã‚¹ï¼ˆå¤–è£…ï¼‰ãƒ¡ãƒ¼ã‚«ãƒ¼å‡ºè·å˜ä½
+	public static final int cITF_SEQ_CSGS_INJFLG              = 50;	// ã‚±ãƒ¼ã‚¹ï¼ˆå¤–è£…ï¼‰å°å­—ãƒ•ãƒ©ã‚°
+	public static final int cITF_SEQ_KRBH_MKSHKTNI            = 63;	// æ¢±ï¼ˆãƒãƒ³ãƒ‰æ›ãƒ»åŠè£å“ï¼‰ãƒ¡ãƒ¼ã‚«ãƒ¼å‡ºè·å˜ä½
+	public static final int cITF_SEQ_KRBH_INJFLG              = 64;	// æ¢±ï¼ˆãƒãƒ³ãƒ‰æ›ãƒ»åŠè£å“ï¼‰å°å­—ãƒ•ãƒ©ã‚°
+	public static final int cITF_SEQ_KRBH_KBN                 = 65;	// ãƒãƒ³ãƒ‰æ›ãƒ»åŠè£å“åŒºåˆ†
+	public static final int cITF_SEQ_PLTUSESRI                = 78;	// ä½¿ç”¨ãƒ‘ãƒ¬ãƒƒãƒˆç¨®é¡
+	public static final int cITF_SEQ_PLT_MKSHKTNI             = 83;	// ãƒ‘ãƒ¬ãƒƒãƒˆãƒ¡ãƒ¼ã‚«ãƒ¼å‡ºè·å˜ä½
+	public static final int cITF_SEQ_PLT_INJFLG               = 84;	// ãƒ‘ãƒ¬ãƒƒãƒˆå°å­—ãƒ•ãƒ©ã‚°
 
     /**********************************************************************
-	 ¤•iî•ñ
+	 å•†å“æƒ…å ±
 	***********************************************************************/
-	// ’è”’è‹`Eƒ[ƒJ[ƒR[ƒh‹æ•ª
-	public static final String cMKCD_KBN_7  = "1";					// ƒ[ƒJ[ƒR[ƒh‹æ•ª.7Œ…‚i‚`‚mƒ[ƒJ[ƒR[ƒh
-	public static final String cMKCD_KBN_9  = "2";					// ƒ[ƒJ[ƒR[ƒh‹æ•ª.9Œ…‚i‚`‚mƒ[ƒJ[ƒR[ƒh
-	public static final String cMKCD_KBN_JAN  = "3";					// ƒ[ƒJ[ƒR[ƒh‹æ•ª.JANƒ[ƒJ[ƒR[ƒh‚È‚µ
-	public static String[] cMKCD_KBN_TXT = {"’l‚ª•s³‚Å‚·", "7Œ…‚i‚`‚mƒ[ƒJ[ƒR[ƒh", "9Œ…‚i‚`‚mƒ[ƒJ[ƒR[ƒh", "JANƒ[ƒJ[ƒR[ƒh‚È‚µ"};
+	// å®šæ•°å®šç¾©ãƒ»ãƒ¡ãƒ¼ã‚«ãƒ¼ã‚³ãƒ¼ãƒ‰åŒºåˆ†
+	public static final String cMKCD_KBN_7  = "1";					// ãƒ¡ãƒ¼ã‚«ãƒ¼ã‚³ãƒ¼ãƒ‰åŒºåˆ†.7æ¡ï¼ªï¼¡ï¼®ãƒ¡ãƒ¼ã‚«ãƒ¼ã‚³ãƒ¼ãƒ‰
+	public static final String cMKCD_KBN_9  = "2";					// ãƒ¡ãƒ¼ã‚«ãƒ¼ã‚³ãƒ¼ãƒ‰åŒºåˆ†.9æ¡ï¼ªï¼¡ï¼®ãƒ¡ãƒ¼ã‚«ãƒ¼ã‚³ãƒ¼ãƒ‰
+	public static final String cMKCD_KBN_JAN  = "3";					// ãƒ¡ãƒ¼ã‚«ãƒ¼ã‚³ãƒ¼ãƒ‰åŒºåˆ†.JANãƒ¡ãƒ¼ã‚«ãƒ¼ã‚³ãƒ¼ãƒ‰ãªã—
+	public static String[] cMKCD_KBN_TXT = {"å€¤ãŒä¸æ­£ã§ã™", "7æ¡ï¼ªï¼¡ï¼®ãƒ¡ãƒ¼ã‚«ãƒ¼ã‚³ãƒ¼ãƒ‰", "9æ¡ï¼ªï¼¡ï¼®ãƒ¡ãƒ¼ã‚«ãƒ¼ã‚³ãƒ¼ãƒ‰", "JANãƒ¡ãƒ¼ã‚«ãƒ¼ã‚³ãƒ¼ãƒ‰ãªã—"};
 	public static String[] cMKCD_KBN_VAL = {"", cMKCD_KBN_7, cMKCD_KBN_9, cMKCD_KBN_JAN};
 
-	// ’è”’è‹`E¤•iƒR[ƒhí•Ê
-	public static final String cSHNCD_SHBT_NONE = "0";					// ¤•iƒR[ƒhí•Ê.‹¤’Ê¤•iƒR[ƒh‚È‚µ
-	public static final String cSHNCD_SHBT_JAN  = "1";					// ¤•iƒR[ƒhí•Ê.‚i‚`‚m
-	public static final String cSHNCD_SHBT_EAN  = "2";					// ¤•iƒR[ƒhí•Ê.‚d‚`‚m
-	public static final String cSHNCD_SHBT_UPC  = "3";					// ¤•iƒR[ƒhí•Ê.‚t‚o‚b
-	public static String[] cSHNCD_SHBT_TXT = {"‹¤’Ê¤•iƒR[ƒh‚È‚µ", "JAN", "EAN", "UPC"};
+	// å®šæ•°å®šç¾©ãƒ»å•†å“ã‚³ãƒ¼ãƒ‰ç¨®åˆ¥
+	public static final String cSHNCD_SHBT_NONE = "0";					// å•†å“ã‚³ãƒ¼ãƒ‰ç¨®åˆ¥.å…±é€šå•†å“ã‚³ãƒ¼ãƒ‰ãªã—
+	public static final String cSHNCD_SHBT_JAN  = "1";					// å•†å“ã‚³ãƒ¼ãƒ‰ç¨®åˆ¥.ï¼ªï¼¡ï¼®
+	public static final String cSHNCD_SHBT_EAN  = "2";					// å•†å“ã‚³ãƒ¼ãƒ‰ç¨®åˆ¥.ï¼¥ï¼¡ï¼®
+	public static final String cSHNCD_SHBT_UPC  = "3";					// å•†å“ã‚³ãƒ¼ãƒ‰ç¨®åˆ¥.ï¼µï¼°ï¼£
+	public static String[] cSHNCD_SHBT_TXT = {"å…±é€šå•†å“ã‚³ãƒ¼ãƒ‰ãªã—", "JAN", "EAN", "UPC"};
 	public static String[] cSHNCD_SHBT_VAL = {cSHNCD_SHBT_NONE, cSHNCD_SHBT_JAN, cSHNCD_SHBT_EAN, cSHNCD_SHBT_UPC};
 
-	// ’è”’è‹`E•W€E’Zk¯•Ê‹æ•ª
-	public static final String cHTSKBT_KBN_HJ = "1";					// •W€E’Zk¯•Ê‹æ•ªE•W€ƒR[ƒh
-	public static final String cHTSKBT_KBN_TS = "2";					// •W€E’Zk¯•Ê‹æ•ªE’ZkƒR[ƒh
-	public static String[] cHTSKBT_KBN_TXT = {"’l‚ª•s³‚Å‚·", "•W€ƒR[ƒh", "’ZkƒR[ƒh"};
+	// å®šæ•°å®šç¾©ãƒ»æ¨™æº–ãƒ»çŸ­ç¸®è­˜åˆ¥åŒºåˆ†
+	public static final String cHTSKBT_KBN_HJ = "1";					// æ¨™æº–ãƒ»çŸ­ç¸®è­˜åˆ¥åŒºåˆ†ãƒ»æ¨™æº–ã‚³ãƒ¼ãƒ‰
+	public static final String cHTSKBT_KBN_TS = "2";					// æ¨™æº–ãƒ»çŸ­ç¸®è­˜åˆ¥åŒºåˆ†ãƒ»çŸ­ç¸®ã‚³ãƒ¼ãƒ‰
+	public static String[] cHTSKBT_KBN_TXT = {"å€¤ãŒä¸æ­£ã§ã™", "æ¨™æº–ã‚³ãƒ¼ãƒ‰", "çŸ­ç¸®ã‚³ãƒ¼ãƒ‰"};
 	public static String[] cHTSKBT_KBN_VAL = {"", cHTSKBT_KBN_HJ, cHTSKBT_KBN_TS};
 
-	// ’è”’è‹`E’P•iiŒÂ‘•jEW‡•ï‘•¯•Ê‹æ•ª
-	public static final String cHSSKBT_KBN_TP = "1";					// ’P•iiŒÂ‘•jEW‡•ï‘•¯•Ê‹æ•ª.’P•iiŒÂ‘•j
-	public static final String cHSSKBT_KBN_PK = "2";					// ’P•iiŒÂ‘•jEW‡•ï‘•¯•Ê‹æ•ª.ƒpƒbƒNi’†‘•j
-	public static final String cHSSKBT_KBN_CS = "3";					// ’P•iiŒÂ‘•jEW‡•ï‘•¯•Ê‹æ•ª.ƒP[ƒXiŠO‘•j
-	public static final String cHSSKBT_KBN_ST = "4";					// ’P•iiŒÂ‘•jEW‡•ï‘•¯•Ê‹æ•ª.ƒZƒbƒgiƒMƒtƒg¤•ij
-	public static final String cHSSKBT_KBN_KR = "5";					// ’P•iiŒÂ‘•jEW‡•ï‘•¯•Ê‹æ•ª.«iƒoƒ“ƒhŠ|E”¼Ù•ij
-	public static final String cHSSKBT_KBN_PT = "6";					// ’P•iiŒÂ‘•jEW‡•ï‘•¯•Ê‹æ•ª.ƒpƒŒƒbƒg
-	public static String[] cHSSKBT_KBN_TXT = {"’l‚ª•s³‚Å‚·", "’P•iiŒÂ‘•j", "ƒpƒbƒNi’†‘•j", "ƒP[ƒXiŠO‘•j", "ƒZƒbƒgiƒMƒtƒg¤•ij", "«iƒoƒ“ƒhŠ|E”¼Ù•ij", "ƒpƒŒƒbƒg"};
+	// å®šæ•°å®šç¾©ãƒ»å˜å“ï¼ˆå€‹è£…ï¼‰ãƒ»é›†åˆåŒ…è£…è­˜åˆ¥åŒºåˆ†
+	public static final String cHSSKBT_KBN_TP = "1";					// å˜å“ï¼ˆå€‹è£…ï¼‰ãƒ»é›†åˆåŒ…è£…è­˜åˆ¥åŒºåˆ†.å˜å“ï¼ˆå€‹è£…ï¼‰
+	public static final String cHSSKBT_KBN_PK = "2";					// å˜å“ï¼ˆå€‹è£…ï¼‰ãƒ»é›†åˆåŒ…è£…è­˜åˆ¥åŒºåˆ†.ãƒ‘ãƒƒã‚¯ï¼ˆä¸­è£…ï¼‰
+	public static final String cHSSKBT_KBN_CS = "3";					// å˜å“ï¼ˆå€‹è£…ï¼‰ãƒ»é›†åˆåŒ…è£…è­˜åˆ¥åŒºåˆ†.ã‚±ãƒ¼ã‚¹ï¼ˆå¤–è£…ï¼‰
+	public static final String cHSSKBT_KBN_ST = "4";					// å˜å“ï¼ˆå€‹è£…ï¼‰ãƒ»é›†åˆåŒ…è£…è­˜åˆ¥åŒºåˆ†.ã‚»ãƒƒãƒˆï¼ˆã‚®ãƒ•ãƒˆå•†å“ï¼‰
+	public static final String cHSSKBT_KBN_KR = "5";					// å˜å“ï¼ˆå€‹è£…ï¼‰ãƒ»é›†åˆåŒ…è£…è­˜åˆ¥åŒºåˆ†.æ¢±ï¼ˆãƒãƒ³ãƒ‰æ›ãƒ»åŠè£å“ï¼‰
+	public static final String cHSSKBT_KBN_PT = "6";					// å˜å“ï¼ˆå€‹è£…ï¼‰ãƒ»é›†åˆåŒ…è£…è­˜åˆ¥åŒºåˆ†.ãƒ‘ãƒ¬ãƒƒãƒˆ
+	public static String[] cHSSKBT_KBN_TXT = {"å€¤ãŒä¸æ­£ã§ã™", "å˜å“ï¼ˆå€‹è£…ï¼‰", "ãƒ‘ãƒƒã‚¯ï¼ˆä¸­è£…ï¼‰", "ã‚±ãƒ¼ã‚¹ï¼ˆå¤–è£…ï¼‰", "ã‚»ãƒƒãƒˆï¼ˆã‚®ãƒ•ãƒˆå•†å“ï¼‰", "æ¢±ï¼ˆãƒãƒ³ãƒ‰æ›ãƒ»åŠè£å“ï¼‰", "ãƒ‘ãƒ¬ãƒƒãƒˆ"};
 	public static String[] cHSSKBT_KBN_VAL = {"", cHSSKBT_KBN_TP, cHSSKBT_KBN_PK, cHSSKBT_KBN_CS, cHSSKBT_KBN_ST, cHSSKBT_KBN_KR, cHSSKBT_KBN_PT};
 
-	// ’è”’è‹`E“à–óƒŒƒR[ƒh‚Ì—L–³‹æ•ª
-	public static final String cUCWKRC_KBN_OFF = "1";					// “à–óƒŒƒR[ƒh‚Ì—L–³‹æ•ªE–³‚µ
-	public static final String cUCWKRC_KBN_ON  = "2";					// “à–óƒŒƒR[ƒh‚Ì—L–³‹æ•ªE—L‚è
-	public static String[] cUCWKRC_KBN_TXT = {"’l‚ª•s³‚Å‚·", "“à–ó¤•i–³‚µ", "“à–ó¤•i—L‚è"};
+	// å®šæ•°å®šç¾©ãƒ»å†…è¨³ãƒ¬ã‚³ãƒ¼ãƒ‰ã®æœ‰ç„¡åŒºåˆ†
+	public static final String cUCWKRC_KBN_OFF = "1";					// å†…è¨³ãƒ¬ã‚³ãƒ¼ãƒ‰ã®æœ‰ç„¡åŒºåˆ†ãƒ»ç„¡ã—
+	public static final String cUCWKRC_KBN_ON  = "2";					// å†…è¨³ãƒ¬ã‚³ãƒ¼ãƒ‰ã®æœ‰ç„¡åŒºåˆ†ãƒ»æœ‰ã‚Š
+	public static String[] cUCWKRC_KBN_TXT = {"å€¤ãŒä¸æ­£ã§ã™", "å†…è¨³å•†å“ç„¡ã—", "å†…è¨³å•†å“æœ‰ã‚Š"};
 	public static String[] cUCWKRC_KBN_VAL = {"", cUCWKRC_KBN_OFF, cUCWKRC_KBN_ON};
 
-	// ’è”’è‹`E“à–óƒŒƒR[ƒh“o˜^Š®—¹ƒtƒ‰ƒO
-	public static final String cUCWKRC_FLG_ON  = "1";					// “à–óƒŒƒR[ƒh“o˜^Š®—¹ƒtƒ‰ƒOE“o˜^Š®—¹
-	public static final String cUCWKRC_FLG_OFF = "2";					// “à–óƒŒƒR[ƒh“o˜^Š®—¹ƒtƒ‰ƒOE“o˜^–¢Š®—¹
-	public static String[] cUCWKRC_FLG_TXT = {"’l‚ª•s³‚Å‚·", "“o˜^Š®—¹", "“o˜^–¢Š®—¹"};
+	// å®šæ•°å®šç¾©ãƒ»å†…è¨³ãƒ¬ã‚³ãƒ¼ãƒ‰ç™»éŒ²å®Œäº†ãƒ•ãƒ©ã‚°
+	public static final String cUCWKRC_FLG_ON  = "1";					// å†…è¨³ãƒ¬ã‚³ãƒ¼ãƒ‰ç™»éŒ²å®Œäº†ãƒ•ãƒ©ã‚°ãƒ»ç™»éŒ²å®Œäº†
+	public static final String cUCWKRC_FLG_OFF = "2";					// å†…è¨³ãƒ¬ã‚³ãƒ¼ãƒ‰ç™»éŒ²å®Œäº†ãƒ•ãƒ©ã‚°ãƒ»ç™»éŒ²æœªå®Œäº†
+	public static String[] cUCWKRC_FLG_TXT = {"å€¤ãŒä¸æ­£ã§ã™", "ç™»éŒ²å®Œäº†", "ç™»éŒ²æœªå®Œäº†"};
 	public static String[] cUCWKRC_FLG_VAL = {"", cUCWKRC_FLG_ON, cUCWKRC_FLG_OFF};
 
-	// ’è”’è‹`E¤•ií•Ê¯•Ê‹æ•ª
-	public static final String cSHBTSKBT_KBN_TJS = "1";				// ¤•ií•Ê¯•Ê‹æ•ª.’Êí¤•i
-	public static final String cSHBTSKBT_KBN_GTS = "2";				// ¤•ií•Ê¯•Ê‹æ•ª.ƒMƒtƒg¤•i
-	public static final String cSHBTSKBT_KBN_GTK = "3";				// ¤•ií•Ê¯•Ê‹æ•ª.ƒMƒtƒgŒ”
-	public static final String cSHBTSKBT_KBN_GYS = "4";				// ¤•ií•Ê¯•Ê‹æ•ª.‹Æ–±—p¤•i
-	public static final String cSHBTSKBT_KBN_KRY = "5";				// ¤•ií•Ê¯•Ê‹æ•ª.‹ó—eŠí
-	public static final String cSHBTSKBT_KBN_SNT = "9";				// ¤•ií•Ê¯•Ê‹æ•ª.‚»‚Ì‘¼
-	public static String[] cSHBTSKBT_KBN_TXT = {"’l‚ª•s³‚Å‚·", "’Êí¤•i", "ƒMƒtƒg¤•i", "ƒMƒtƒgŒ”", "‹Æ–±—p¤•i", "‹ó—eŠí", "’l‚ª•s³‚Å‚·", "’l‚ª•s³‚Å‚·", "’l‚ª•s³‚Å‚·", "‚»‚Ì‘¼"};
+	// å®šæ•°å®šç¾©ãƒ»å•†å“ç¨®åˆ¥è­˜åˆ¥åŒºåˆ†
+	public static final String cSHBTSKBT_KBN_TJS = "1";				// å•†å“ç¨®åˆ¥è­˜åˆ¥åŒºåˆ†.é€šå¸¸å•†å“
+	public static final String cSHBTSKBT_KBN_GTS = "2";				// å•†å“ç¨®åˆ¥è­˜åˆ¥åŒºåˆ†.ã‚®ãƒ•ãƒˆå•†å“
+	public static final String cSHBTSKBT_KBN_GTK = "3";				// å•†å“ç¨®åˆ¥è­˜åˆ¥åŒºåˆ†.ã‚®ãƒ•ãƒˆåˆ¸
+	public static final String cSHBTSKBT_KBN_GYS = "4";				// å•†å“ç¨®åˆ¥è­˜åˆ¥åŒºåˆ†.æ¥­å‹™ç”¨å•†å“
+	public static final String cSHBTSKBT_KBN_KRY = "5";				// å•†å“ç¨®åˆ¥è­˜åˆ¥åŒºåˆ†.ç©ºå®¹å™¨
+	public static final String cSHBTSKBT_KBN_SNT = "9";				// å•†å“ç¨®åˆ¥è­˜åˆ¥åŒºåˆ†.ãã®ä»–
+	public static String[] cSHBTSKBT_KBN_TXT = {"å€¤ãŒä¸æ­£ã§ã™", "é€šå¸¸å•†å“", "ã‚®ãƒ•ãƒˆå•†å“", "ã‚®ãƒ•ãƒˆåˆ¸", "æ¥­å‹™ç”¨å•†å“", "ç©ºå®¹å™¨", "å€¤ãŒä¸æ­£ã§ã™", "å€¤ãŒä¸æ­£ã§ã™", "å€¤ãŒä¸æ­£ã§ã™", "ãã®ä»–"};
 	public static String[] cSHBTSKBT_KBN_VAL_DDL = {"", cSHBTSKBT_KBN_TJS, cSHBTSKBT_KBN_GTS, cSHBTSKBT_KBN_GTK, cSHBTSKBT_KBN_GYS, cSHBTSKBT_KBN_KRY, cSHBTSKBT_KBN_SNT};
-	public static String[] cSHBTSKBT_KBN_TXT_DDL = {"", "’Êí¤•i", "ƒMƒtƒg¤•i", "ƒMƒtƒgŒ”", "‹Æ–±—p¤•i", "‹ó—eŠí", "‚»‚Ì‘¼"};
+	public static String[] cSHBTSKBT_KBN_TXT_DDL = {"", "é€šå¸¸å•†å“", "ã‚®ãƒ•ãƒˆå•†å“", "ã‚®ãƒ•ãƒˆåˆ¸", "æ¥­å‹™ç”¨å•†å“", "ç©ºå®¹å™¨", "ãã®ä»–"};
 
-	// ’è”’è‹`E•Û‘¶‰·“x‘Ñ‹æ•ª
-	public static final String cHZNONDKBN_JO = "1";				// •Û‘¶‰·“x‘Ñ‹æ•ª.í‰·
-	public static final String cHZNONDKBN_RZ = "2";				// •Û‘¶‰·“x‘Ñ‹æ•ª.—â‘ 
-	public static final String cHZNONDKBN_RT = "3";				// •Û‘¶‰·“x‘Ñ‹æ•ª.—â“€
-	public static final String cHZNONDKBN_CH = "4";				// •Û‘¶‰·“x‘Ñ‹æ•ª.ƒ`ƒ‹ƒh
-	public static final String cHZNONDKBN_CR = "5";				// •Û‘¶‰·“x‘Ñ‹æ•ª.’´—â“€
-	public static final String cHZNONDKBN_RA = "6";				// •Û‘¶‰·“x‘Ñ‹æ•ª.—âˆÃŠ
-	public static final String cHZNONDKBN_ST = "9";				// •Û‘¶‰·“x‘Ñ‹æ•ª.‚»‚Ì‘¼
-	public static String[] cHZNONDKBN_TXT     = {"’l‚ª•s³‚Å‚·", "í‰·", "—â‘ ", "—â“€", "ƒ`ƒ‹ƒh", "’´—â“€", "—âˆÃŠ", "’l‚ª•s³‚Å‚·", "’l‚ª•s³‚Å‚·", "‚»‚Ì‘¼"};
+	// å®šæ•°å®šç¾©ãƒ»ä¿å­˜æ™‚æ¸©åº¦å¸¯åŒºåˆ†
+	public static final String cHZNONDKBN_JO = "1";				// ä¿å­˜æ™‚æ¸©åº¦å¸¯åŒºåˆ†.å¸¸æ¸©
+	public static final String cHZNONDKBN_RZ = "2";				// ä¿å­˜æ™‚æ¸©åº¦å¸¯åŒºåˆ†.å†·è”µ
+	public static final String cHZNONDKBN_RT = "3";				// ä¿å­˜æ™‚æ¸©åº¦å¸¯åŒºåˆ†.å†·å‡
+	public static final String cHZNONDKBN_CH = "4";				// ä¿å­˜æ™‚æ¸©åº¦å¸¯åŒºåˆ†.ãƒãƒ«ãƒ‰
+	public static final String cHZNONDKBN_CR = "5";				// ä¿å­˜æ™‚æ¸©åº¦å¸¯åŒºåˆ†.è¶…å†·å‡
+	public static final String cHZNONDKBN_RA = "6";				// ä¿å­˜æ™‚æ¸©åº¦å¸¯åŒºåˆ†.å†·æš—æ‰€
+	public static final String cHZNONDKBN_ST = "9";				// ä¿å­˜æ™‚æ¸©åº¦å¸¯åŒºåˆ†.ãã®ä»–
+	public static String[] cHZNONDKBN_TXT     = {"å€¤ãŒä¸æ­£ã§ã™", "å¸¸æ¸©", "å†·è”µ", "å†·å‡", "ãƒãƒ«ãƒ‰", "è¶…å†·å‡", "å†·æš—æ‰€", "å€¤ãŒä¸æ­£ã§ã™", "å€¤ãŒä¸æ­£ã§ã™", "ãã®ä»–"};
 	public static String[] cHZNONDKBN_VAL_DDL = {"", cHZNONDKBN_JO, cHZNONDKBN_RZ, cHZNONDKBN_RT, cHZNONDKBN_CH, cHZNONDKBN_CR, cHZNONDKBN_RA, cHZNONDKBN_ST};
-	public static String[] cHZNONDKBN_TXT_DDL = {"", "í‰·", "—â‘ ", "—â“€", "ƒ`ƒ‹ƒh", "’´—â“€", "—âˆÃŠ", "‚»‚Ì‘¼"};
+	public static String[] cHZNONDKBN_TXT_DDL = {"", "å¸¸æ¸©", "å†·è”µ", "å†·å‡", "ãƒãƒ«ãƒ‰", "è¶…å†·å‡", "å†·æš—æ‰€", "ãã®ä»–"};
 
-	// ’è”’è‹`EÜ–¡EÁ”ï‹æ•ª
-	public static final String cSHMSHH_KBN_SHM = "1"; // Ü–¡EÁ”ï‹æ•ª.Ü–¡ŠúŒÀ‘ÎÛ
-	public static final String cSHMSHH_KBN_SHH = "2"; // Ü–¡EÁ”ï‹æ•ª.Á”ïŠúŒÀ‘ÎÛ
-	public static final String cSHMSHH_KBN_SIY = "3"; // Ü–¡EÁ”ï‹æ•ª.g—pŠúŒÀE•i¿•ÛØŠúŒÀ‘ÎÛ
-	public static String[] cSHMSHH_KBN_TXT = { "’l‚ª•s³‚Å‚·", "Ü–¡ŠúŒÀ‘ÎÛ", "Á”ïŠúŒÀ‘ÎÛ", "g—pŠúŒÀE•i¿•ÛØŠúŒÀ‘ÎÛ" };
+	// å®šæ•°å®šç¾©ãƒ»è³å‘³ãƒ»æ¶ˆè²»åŒºåˆ†
+	public static final String cSHMSHH_KBN_SHM = "1"; // è³å‘³ãƒ»æ¶ˆè²»åŒºåˆ†.è³å‘³æœŸé™å¯¾è±¡
+	public static final String cSHMSHH_KBN_SHH = "2"; // è³å‘³ãƒ»æ¶ˆè²»åŒºåˆ†.æ¶ˆè²»æœŸé™å¯¾è±¡
+	public static final String cSHMSHH_KBN_SIY = "3"; // è³å‘³ãƒ»æ¶ˆè²»åŒºåˆ†.ä½¿ç”¨æœŸé™ãƒ»å“è³ªä¿è¨¼æœŸé™å¯¾è±¡
+	public static String[] cSHMSHH_KBN_TXT = { "å€¤ãŒä¸æ­£ã§ã™", "è³å‘³æœŸé™å¯¾è±¡", "æ¶ˆè²»æœŸé™å¯¾è±¡", "ä½¿ç”¨æœŸé™ãƒ»å“è³ªä¿è¨¼æœŸé™å¯¾è±¡" };
 	public static String[] cSHMSHH_KBN_VAL = { "", cSHMSHH_KBN_SHM, cSHMSHH_KBN_SHH, cSHMSHH_KBN_SIY };
 
-	// ’è”’è‹`E•i¿•ÛØŠúŠÔ’PˆÊ
-	public static final String cHSHSHKKNTNI_YE = "YE";				// •i¿•ÛØŠúŠÔ’PˆÊ.”N
-	public static final String cHSHSHKKNTNI_MT = "MT";				// •i¿•ÛØŠúŠÔ’PˆÊ.Œ
-	public static final String cHSHSHKKNTNI_DA = "DA";				// •i¿•ÛØŠúŠÔ’PˆÊ.“ú
-	public static final String cHSHSHKKNTNI_HR = "HR";				// •i¿•ÛØŠúŠÔ’PˆÊ.
+	// å®šæ•°å®šç¾©ãƒ»å“è³ªä¿è¨¼æœŸé–“å˜ä½
+	public static final String cHSHSHKKNTNI_YE = "YE";				// å“è³ªä¿è¨¼æœŸé–“å˜ä½.å¹´
+	public static final String cHSHSHKKNTNI_MT = "MT";				// å“è³ªä¿è¨¼æœŸé–“å˜ä½.æœˆ
+	public static final String cHSHSHKKNTNI_DA = "DA";				// å“è³ªä¿è¨¼æœŸé–“å˜ä½.æ—¥
+	public static final String cHSHSHKKNTNI_HR = "HR";				// å“è³ªä¿è¨¼æœŸé–“å˜ä½.æ™‚
 	public static String[] cHSHSHKKNTNI_VAL_DDL = {"", cHSHSHKKNTNI_YE, cHSHSHKKNTNI_MT, cHSHSHKKNTNI_DA, cHSHSHKKNTNI_HR};
-	public static String[] cHSHSHKKNTNI_TXT_DDL = {"", "”N", "Œ", "“ú", ""};
+	public static String[] cHSHSHKKNTNI_TXT_DDL = {"", "å¹´", "æœˆ", "æ—¥", "æ™‚"};
 
-	// ’è”’è‹`E—A“ü‘Y‹æ•ª
-	public static final String cYNY_KBN_YNY = "1";				// —A“ü‘Y‹æ•ªE—A“ü
-	public static final String cYNY_KBN_KKS = "2";				// —A“ü‘Y‹æ•ªE‘Y
-	public static String[] cYNY_KBN_TXT = {"’l‚ª•s³‚Å‚·", "—A“ü", "‘Y"};
+	// å®šæ•°å®šç¾©ãƒ»è¼¸å…¥å›½ç”£åŒºåˆ†
+	public static final String cYNY_KBN_YNY = "1";				// è¼¸å…¥å›½ç”£åŒºåˆ†ãƒ»è¼¸å…¥
+	public static final String cYNY_KBN_KKS = "2";				// è¼¸å…¥å›½ç”£åŒºåˆ†ãƒ»å›½ç”£
+	public static String[] cYNY_KBN_TXT = {"å€¤ãŒä¸æ­£ã§ã™", "è¼¸å…¥", "å›½ç”£"};
 	public static String[] cYNY_KBN_VAL = {"", cYNY_KBN_YNY, cYNY_KBN_KKS};
 
-	// ’è”’è‹`E“o˜^“à—e‹æ•ª
-	public static final String cTRKNIY_KBN_NEW    = "1";				// “o˜^“à—e‹æ•ª.V»•i
-	public static final String cTRKNIY_KBN_RENEW  = "2";				// “o˜^“à—e‹æ•ª.ƒŠƒjƒ…[ƒAƒ‹
-	public static final String cTRKNIY_KBN_TKTI   = "3";				// “o˜^“à—e‹æ•ª.“Á’è–Ú“I¤•i
-	public static final String cTRKNIY_KBN_KSN = "4"; // “o˜^“à—e‹æ•ª.Šù‘¶»•i
-	public static String[] cTRKNIY_KBN_TXT = { "’l‚ª•s³‚Å‚·", "V»•i", "ƒŠƒjƒ…[ƒAƒ‹", "“Á’è–Ú“I¤•i", "Šù‘¶»•i" };
+	// å®šæ•°å®šç¾©ãƒ»ç™»éŒ²å†…å®¹åŒºåˆ†
+	public static final String cTRKNIY_KBN_NEW    = "1";				// ç™»éŒ²å†…å®¹åŒºåˆ†.æ–°è£½å“
+	public static final String cTRKNIY_KBN_RENEW  = "2";				// ç™»éŒ²å†…å®¹åŒºåˆ†.ãƒªãƒ‹ãƒ¥ãƒ¼ã‚¢ãƒ«
+	public static final String cTRKNIY_KBN_TKTI   = "3";				// ç™»éŒ²å†…å®¹åŒºåˆ†.ç‰¹å®šç›®çš„å•†å“
+	public static final String cTRKNIY_KBN_KSN = "4"; // ç™»éŒ²å†…å®¹åŒºåˆ†.æ—¢å­˜è£½å“
+	public static String[] cTRKNIY_KBN_TXT = { "å€¤ãŒä¸æ­£ã§ã™", "æ–°è£½å“", "ãƒªãƒ‹ãƒ¥ãƒ¼ã‚¢ãƒ«", "ç‰¹å®šç›®çš„å•†å“", "æ—¢å­˜è£½å“" };
 	public static String[] cTRKNIY_KBN_VAL = { "", cTRKNIY_KBN_NEW, cTRKNIY_KBN_RENEW, cTRKNIY_KBN_TKTI, cTRKNIY_KBN_KSN };
 
-	// ’è”’è‹`EŠÖ˜A¤•i‹æ•ª
-	public static final String cKNRN_KBN_NONE = "1";				// ŠÖ˜A¤•i‹æ•ª.–³‚µ
-	public static final String cKNRN_KBN_HEI  = "2";				// ŠÖ˜A¤•i‹æ•ª.•¹”„
-	public static final String cKNRN_KBN_SHU  = "3";				// ŠÖ˜A¤•i‹æ•ª.I”„
-	public static String[] cKNRN_KBN_TXT = {"’l‚ª•s³‚Å‚·", "–³‚µ", "•¹”„", "I”„"};
+	// å®šæ•°å®šç¾©ãƒ»é–¢é€£å•†å“åŒºåˆ†
+	public static final String cKNRN_KBN_NONE = "1";				// é–¢é€£å•†å“åŒºåˆ†.ç„¡ã—
+	public static final String cKNRN_KBN_HEI  = "2";				// é–¢é€£å•†å“åŒºåˆ†.ä½µå£²
+	public static final String cKNRN_KBN_SHU  = "3";				// é–¢é€£å•†å“åŒºåˆ†.çµ‚å£²
+	public static String[] cKNRN_KBN_TXT = {"å€¤ãŒä¸æ­£ã§ã™", "ç„¡ã—", "ä½µå£²", "çµ‚å£²"};
 	public static String[] cKNRN_KBN_VAL = {"", cKNRN_KBN_NONE, cKNRN_KBN_HEI, cKNRN_KBN_SHU};
 
-	// ’è”’è‹`EPB/NB •ª—ŞƒR[ƒh
-	public static final String cPBNB_BNRI_NB = "1";				// PB/NB •ª—ŞƒR[ƒh.NB
-	public static final String cPBNB_BNRI_PB = "2";				// PB/NB •ª—ŞƒR[ƒh.PB
-	public static String[] cPBNB_BNRI_TXT = {"’l‚ª•s³‚Å‚·", "NB", "PB"};
+	// å®šæ•°å®šç¾©ãƒ»PB/NB åˆ†é¡ã‚³ãƒ¼ãƒ‰
+	public static final String cPBNB_BNRI_NB = "1";				// PB/NB åˆ†é¡ã‚³ãƒ¼ãƒ‰.NB
+	public static final String cPBNB_BNRI_PB = "2";				// PB/NB åˆ†é¡ã‚³ãƒ¼ãƒ‰.PB
+	public static String[] cPBNB_BNRI_TXT = {"å€¤ãŒä¸æ­£ã§ã™", "NB", "PB"};
 	public static String[] cPBNB_BNRI_VAL = {"", cPBNB_BNRI_NB, cPBNB_BNRI_PB};
 
-	// ’è”’è‹`E”Ì”„ƒ`ƒƒƒ“ƒlƒ‹
-	public static final String cHNBICHNL_A = "01";				// ”Ì”„ƒ`ƒƒƒ“ƒlƒ‹.‘S”Ê
-	public static final String cHNBICHNL_C = "02";				// ”Ì”„ƒ`ƒƒƒ“ƒlƒ‹.CVS
-	public static final String cHNBICHNL_V = "03";				// ”Ì”„ƒ`ƒƒƒ“ƒlƒ‹.©”Ì‹@—p
-	public static String[] cHNBICHNL_TXT = {"’l‚ª•s³‚Å‚·", "‘S”Ê", "CVS", "©”Ì‹@—p"};
+	// å®šæ•°å®šç¾©ãƒ»è²©å£²ãƒãƒ£ãƒ³ãƒãƒ«
+	public static final String cHNBICHNL_A = "01";				// è²©å£²ãƒãƒ£ãƒ³ãƒãƒ«.å…¨èˆ¬
+	public static final String cHNBICHNL_C = "02";				// è²©å£²ãƒãƒ£ãƒ³ãƒãƒ«.CVS
+	public static final String cHNBICHNL_V = "03";				// è²©å£²ãƒãƒ£ãƒ³ãƒãƒ«.è‡ªè²©æ©Ÿç”¨
+	public static String[] cHNBICHNL_TXT = {"å€¤ãŒä¸æ­£ã§ã™", "å…¨èˆ¬", "CVS", "è‡ªè²©æ©Ÿç”¨"};
 	public static String[] cHNBICHNL_VAL = {"", cHNBICHNL_A, cHNBICHNL_C, cHNBICHNL_V};
 
-	// ’è”’è‹`E“X“ª”Ì”„’PˆÊƒtƒ‰ƒO
-	public static final String cTNTHBTNI_FLG_ON  = "1";				// “X“ª”Ì”„’PˆÊƒtƒ‰ƒO.“X“ª”Ì”„’PˆÊ‚Å‚ ‚é
-	public static final String cTNTHBTNI_FLG_OFF = "2";				// “X“ª”Ì”„’PˆÊƒtƒ‰ƒO.“X“ª”Ì”„’PˆÊ‚Å‚Í‚È‚¢
-	public static String[] cTNTHBTNI_FLG_TXT = {"’l‚ª•s³‚Å‚·", "“X“ª”Ì”„’PˆÊ‚Å‚ ‚é", "“X“ª”Ì”„’PˆÊ‚Å‚Í‚È‚¢"};
+	// å®šæ•°å®šç¾©ãƒ»åº—é ­è²©å£²å˜ä½ãƒ•ãƒ©ã‚°
+	public static final String cTNTHBTNI_FLG_ON  = "1";				// åº—é ­è²©å£²å˜ä½ãƒ•ãƒ©ã‚°.åº—é ­è²©å£²å˜ä½ã§ã‚ã‚‹
+	public static final String cTNTHBTNI_FLG_OFF = "2";				// åº—é ­è²©å£²å˜ä½ãƒ•ãƒ©ã‚°.åº—é ­è²©å£²å˜ä½ã§ã¯ãªã„
+	public static String[] cTNTHBTNI_FLG_TXT = {"å€¤ãŒä¸æ­£ã§ã™", "åº—é ­è²©å£²å˜ä½ã§ã‚ã‚‹", "åº—é ­è²©å£²å˜ä½ã§ã¯ãªã„"};
 	public static String[] cTNTHBTNI_FLG_VAL = {"", cTNTHBTNI_FLG_ON, cTNTHBTNI_FLG_OFF};
 
-	// ’è”’è‹`E•¨—¬’PˆÊƒtƒ‰ƒO
-	public static final String cBTRYTNI_FLG_ON  = "1";				// •¨—¬’PˆÊƒtƒ‰ƒO.•¨—¬’PˆÊ‚Å‚ ‚é
-	public static final String cBTRYTNI_FLG_OFF = "2";				// •¨—¬’PˆÊƒtƒ‰ƒO.•¨—¬’PˆÊ‚Å‚Í‚È‚¢
-	public static String[] cBTRYTNI_FLG_TXT = {"’l‚ª•s³‚Å‚·", "•¨—¬’PˆÊ‚Å‚ ‚é", "•¨—¬’PˆÊ‚Å‚Í‚È‚¢"};
+	// å®šæ•°å®šç¾©ãƒ»ç‰©æµå˜ä½ãƒ•ãƒ©ã‚°
+	public static final String cBTRYTNI_FLG_ON  = "1";				// ç‰©æµå˜ä½ãƒ•ãƒ©ã‚°.ç‰©æµå˜ä½ã§ã‚ã‚‹
+	public static final String cBTRYTNI_FLG_OFF = "2";				// ç‰©æµå˜ä½ãƒ•ãƒ©ã‚°.ç‰©æµå˜ä½ã§ã¯ãªã„
+	public static String[] cBTRYTNI_FLG_TXT = {"å€¤ãŒä¸æ­£ã§ã™", "ç‰©æµå˜ä½ã§ã‚ã‚‹", "ç‰©æµå˜ä½ã§ã¯ãªã„"};
 	public static String[] cBTRYTNI_FLG_VAL = {"", cBTRYTNI_FLG_ON, cBTRYTNI_FLG_OFF};
 
-	// ’è”’è‹`EŒˆÏ’PˆÊƒtƒ‰ƒO
-	public static final String cKSITNI_FLG_ON  = "1";				// ŒˆÏ’PˆÊƒtƒ‰ƒO.ŒˆÏ’PˆÊ‚Å‚ ‚é
-	public static final String cKSITNI_FLG_OFF = "2";				// ŒˆÏ’PˆÊƒtƒ‰ƒO.ŒˆÏ’PˆÊ‚Å‚Í‚È‚¢
-	public static String[] cKSITNI_FLG_TXT = {"’l‚ª•s³‚Å‚·", "ŒˆÏ’PˆÊ‚Å‚ ‚é", "ŒˆÏ’PˆÊ‚Å‚Í‚È‚¢"};
+	// å®šæ•°å®šç¾©ãƒ»æ±ºæ¸ˆå˜ä½ãƒ•ãƒ©ã‚°
+	public static final String cKSITNI_FLG_ON  = "1";				// æ±ºæ¸ˆå˜ä½ãƒ•ãƒ©ã‚°.æ±ºæ¸ˆå˜ä½ã§ã‚ã‚‹
+	public static final String cKSITNI_FLG_OFF = "2";				// æ±ºæ¸ˆå˜ä½ãƒ•ãƒ©ã‚°.æ±ºæ¸ˆå˜ä½ã§ã¯ãªã„
+	public static String[] cKSITNI_FLG_TXT = {"å€¤ãŒä¸æ­£ã§ã™", "æ±ºæ¸ˆå˜ä½ã§ã‚ã‚‹", "æ±ºæ¸ˆå˜ä½ã§ã¯ãªã„"};
 	public static String[] cKSITNI_FLG_VAL = {"", cKSITNI_FLG_ON, cKSITNI_FLG_OFF};
 
-	// ’è”’è‹`E’èŠÑ/•s’èŠÑƒtƒ‰ƒO
-	public static final String cFTIKN_KBN_ON  = "1";				// ’èŠÑ/•s’èŠÑƒtƒ‰ƒO.’èŠÑ
-	public static final String cFTIKN_KBN_OFF = "2";				// ’èŠÑ/•s’èŠÑƒtƒ‰ƒO.•s’èŠÑ
-	public static String[] cFTIKN_KBN_TXT = {"’l‚ª•s³‚Å‚·", "’èŠÑ", "•s’èŠÑ"};
+	// å®šæ•°å®šç¾©ãƒ»å®šè²«/ä¸å®šè²«ãƒ•ãƒ©ã‚°
+	public static final String cFTIKN_KBN_ON  = "1";				// å®šè²«/ä¸å®šè²«ãƒ•ãƒ©ã‚°.å®šè²«
+	public static final String cFTIKN_KBN_OFF = "2";				// å®šè²«/ä¸å®šè²«ãƒ•ãƒ©ã‚°.ä¸å®šè²«
+	public static String[] cFTIKN_KBN_TXT = {"å€¤ãŒä¸æ­£ã§ã™", "å®šè²«", "ä¸å®šè²«"};
 	public static String[] cFTIKN_KBN_VAL = {"", cFTIKN_KBN_ON, cFTIKN_KBN_OFF};
 
-	// ’è”’è‹`Eæ‚èˆµ‚¢’ˆÓiŠëŒ¯•¨“™j‹æ•ª
-	public static final String cTRATKCHI_KBN_ON  = "Y";				// æ‚èˆµ‚¢’ˆÓiŠëŒ¯•¨“™j‹æ•ª.æ‚èˆµ‚¢‚É’ˆÓ—v
-	public static final String cTRATKCHI_KBN_OFF = "N";				// æ‚èˆµ‚¢’ˆÓiŠëŒ¯•¨“™j‹æ•ª.æ‚èˆµ‚¢‚É’ˆÓ•s—v
+	// å®šæ•°å®šç¾©ãƒ»å–ã‚Šæ‰±ã„æ³¨æ„ï¼ˆå±é™ºç‰©ç­‰ï¼‰åŒºåˆ†
+	public static final String cTRATKCHI_KBN_ON  = "Y";				// å–ã‚Šæ‰±ã„æ³¨æ„ï¼ˆå±é™ºç‰©ç­‰ï¼‰åŒºåˆ†.å–ã‚Šæ‰±ã„ã«æ³¨æ„è¦
+	public static final String cTRATKCHI_KBN_OFF = "N";				// å–ã‚Šæ‰±ã„æ³¨æ„ï¼ˆå±é™ºç‰©ç­‰ï¼‰åŒºåˆ†.å–ã‚Šæ‰±ã„ã«æ³¨æ„ä¸è¦
 	public static String[] cTRATKCHI_KBN_VAL_DDL = {"", cTRATKCHI_KBN_OFF, cTRATKCHI_KBN_ON};
-	public static String[] cTRATKCHI_KBN_TXT_DDL = {"", "æ‚èˆµ‚¢‚É’ˆÓ•s—v", "æ‚èˆµ‚¢‚É’ˆÓ—v"};
+	public static String[] cTRATKCHI_KBN_TXT_DDL = {"", "å–ã‚Šæ‰±ã„ã«æ³¨æ„ä¸è¦", "å–ã‚Šæ‰±ã„ã«æ³¨æ„è¦"};
 
-	// ’è”’è‹`EÁ”ïÅ‹æ•ª
-	public static final String cSHHZKBN_TS = "1";				// Á”ïÅ‹æ•ª.‰ÛÅ‘ÎÛ
-	public static final String cSHHZKBN_MN = "2";				// Á”ïÅ‹æ•ª.–ÆÅ
-	public static final String cSHHZKBN_HK = "8";				// Á”ïÅ‹æ•ª.”ñ‰ÛÅ
-	public static final String cSHHZKBN_FK = "9";				// Á”ïÅ‹æ•ª.•s‰ÛÅ
-	public static String[] cSHHZKBN_TXT     = {"’l‚ª•s³‚Å‚·", "‰ÛÅ‘ÎÛ", "–ÆÅ", "’l‚ª•s³‚Å‚·", "’l‚ª•s³‚Å‚·", "’l‚ª•s³‚Å‚·", "’l‚ª•s³‚Å‚·", "’l‚ª•s³‚Å‚·", "”ñ‰ÛÅ", "•s‰ÛÅ"};
+	// å®šæ•°å®šç¾©ãƒ»æ¶ˆè²»ç¨åŒºåˆ†
+	public static final String cSHHZKBN_TS = "1";				// æ¶ˆè²»ç¨åŒºåˆ†.èª²ç¨å¯¾è±¡
+	public static final String cSHHZKBN_MN = "2";				// æ¶ˆè²»ç¨åŒºåˆ†.å…ç¨
+	public static final String cSHHZKBN_HK = "8";				// æ¶ˆè²»ç¨åŒºåˆ†.éèª²ç¨
+	public static final String cSHHZKBN_FK = "9";				// æ¶ˆè²»ç¨åŒºåˆ†.ä¸èª²ç¨
+	public static String[] cSHHZKBN_TXT     = {"å€¤ãŒä¸æ­£ã§ã™", "èª²ç¨å¯¾è±¡", "å…ç¨", "å€¤ãŒä¸æ­£ã§ã™", "å€¤ãŒä¸æ­£ã§ã™", "å€¤ãŒä¸æ­£ã§ã™", "å€¤ãŒä¸æ­£ã§ã™", "å€¤ãŒä¸æ­£ã§ã™", "éèª²ç¨", "ä¸èª²ç¨"};
 	public static String[] cSHHZKBN_VAL_DDL = {"", cSHHZKBN_TS, cSHHZKBN_MN, cSHHZKBN_HK, cSHHZKBN_FK};
-	public static String[] cSHHZKBN_TXT_DDL = {"", "‰ÛÅ‘ÎÛ", "–ÆÅ", "”ñ‰ÛÅ", "•s‰ÛÅ"};
+	public static String[] cSHHZKBN_TXT_DDL = {"", "èª²ç¨å¯¾è±¡", "å…ç¨", "éèª²ç¨", "ä¸èª²ç¨"};
 
-	// ’è”’è‹`EÁ”ïÅ—¦
-	//public static final decimal cSHHZRT_VAL = (decimal)5.0;	// Á”ïÅ—¦
+	// å®šæ•°å®šç¾©ãƒ»æ¶ˆè²»ç¨ç‡
+	//public static final decimal cSHHZRT_VAL = (decimal)5.0;	// æ¶ˆè²»ç¨ç‡
 
-	// ’è”’è‹`Etax agency code
+	// å®šæ•°å®šç¾©ãƒ»tax agency code
 	public static final String cTAX_CD = "J01";				// tax agency code
 
-	// ’è”’è‹`Eƒ[ƒJ[Šó–]¬”„‰¿Ši‹æ•ª
-	public static final String cKBOKURPRC_KBN_OP = "00";				// ƒ[ƒJ[Šó–]¬”„‰¿Ši‹æ•ª.ƒI[ƒvƒ“
-	public static final String cKBOKURPRC_KBN_KB = "01";				// ƒ[ƒJ[Šó–]¬”„‰¿Ši‹æ•ª.ƒ[ƒJ[Šó–]¬”„‰¿Ši
-	public static String[] cKBOKURPRC_KBN_TXT     = {"ƒI[ƒvƒ“", "ƒ[ƒJ[Šó–]¬”„‰¿Ši"};
+	// å®šæ•°å®šç¾©ãƒ»ãƒ¡ãƒ¼ã‚«ãƒ¼å¸Œæœ›å°å£²ä¾¡æ ¼åŒºåˆ†
+	public static final String cKBOKURPRC_KBN_OP = "00";				// ãƒ¡ãƒ¼ã‚«ãƒ¼å¸Œæœ›å°å£²ä¾¡æ ¼åŒºåˆ†.ã‚ªãƒ¼ãƒ—ãƒ³
+	public static final String cKBOKURPRC_KBN_KB = "01";				// ãƒ¡ãƒ¼ã‚«ãƒ¼å¸Œæœ›å°å£²ä¾¡æ ¼åŒºåˆ†.ãƒ¡ãƒ¼ã‚«ãƒ¼å¸Œæœ›å°å£²ä¾¡æ ¼
+	public static String[] cKBOKURPRC_KBN_TXT     = {"ã‚ªãƒ¼ãƒ—ãƒ³", "ãƒ¡ãƒ¼ã‚«ãƒ¼å¸Œæœ›å°å£²ä¾¡æ ¼"};
 	public static String[] cKBOKURPRC_KBN_VAL     = {cKBOKURPRC_KBN_OP, cKBOKURPRC_KBN_KB};
-	public static String[] cKBOKURPRC_KBN_TXT_DDL = {"", "ƒI[ƒvƒ“", "ƒ[ƒJ[Šó–]¬”„‰¿Ši"};
+	public static String[] cKBOKURPRC_KBN_TXT_DDL = {"", "ã‚ªãƒ¼ãƒ—ãƒ³", "ãƒ¡ãƒ¼ã‚«ãƒ¼å¸Œæœ›å°å£²ä¾¡æ ¼"};
 	public static String[] cKBOKURPRC_KBN_VAL_DDL = {"", cKBOKURPRC_KBN_OP, cKBOKURPRC_KBN_KB};
 
-	// ’è”’è‹`Eƒ[ƒJ[Šó–]¬”„‰¿Ši–{‘Ì‘Šz‹æ•ª
-	public static final String cKBOKURPRCTTL_KBN_SG = "1";				// ƒ[ƒJ[Šó–]¬”„‰¿Ši–{‘Ì‘Šz‹æ•ª.‘Šz
-	public static final String cKBOKURPRCTTL_KBN_HT = "2";				// ƒ[ƒJ[Šó–]¬”„‰¿Ši–{‘Ì‘Šz‹æ•ª.–{‘Ì
-	public static String[] cKBOKURPRCTTL_KBN_TXT = {"’l‚ª•s³‚Å‚·", "‘Šz", "–{‘Ì"};
+	// å®šæ•°å®šç¾©ãƒ»ãƒ¡ãƒ¼ã‚«ãƒ¼å¸Œæœ›å°å£²ä¾¡æ ¼æœ¬ä½“ç·é¡åŒºåˆ†
+	public static final String cKBOKURPRCTTL_KBN_SG = "1";				// ãƒ¡ãƒ¼ã‚«ãƒ¼å¸Œæœ›å°å£²ä¾¡æ ¼æœ¬ä½“ç·é¡åŒºåˆ†.ç·é¡
+	public static final String cKBOKURPRCTTL_KBN_HT = "2";				// ãƒ¡ãƒ¼ã‚«ãƒ¼å¸Œæœ›å°å£²ä¾¡æ ¼æœ¬ä½“ç·é¡åŒºåˆ†.æœ¬ä½“
+	public static String[] cKBOKURPRCTTL_KBN_TXT = {"å€¤ãŒä¸æ­£ã§ã™", "ç·é¡", "æœ¬ä½“"};
 	public static String[] cKBOKURPRCTTL_KBN_VAL = {"", cKBOKURPRCTTL_KBN_SG, cKBOKURPRCTTL_KBN_HT};
 
-	// ’è”’è‹`EƒƒCƒ“ƒJƒ‰[
-	public static final String cWINECOL_RED   = "1";				// ƒƒCƒ“ƒJƒ‰[.Ô
-	public static final String cWINECOL_WHITE = "2";				// ƒƒCƒ“ƒJƒ‰[.”’
-	public static final String cWINECOL_ROSE  = "3";				// ƒƒCƒ“ƒJƒ‰[.ƒƒ[
-	public static String[] cWINECOL_TXT = {"’l‚ª•s³‚Å‚·", "Ô", "”’", "ƒƒ["};
+	// å®šæ•°å®šç¾©ãƒ»ãƒ¯ã‚¤ãƒ³ã‚«ãƒ©ãƒ¼
+	public static final String cWINECOL_RED   = "1";				// ãƒ¯ã‚¤ãƒ³ã‚«ãƒ©ãƒ¼.èµ¤
+	public static final String cWINECOL_WHITE = "2";				// ãƒ¯ã‚¤ãƒ³ã‚«ãƒ©ãƒ¼.ç™½
+	public static final String cWINECOL_ROSE  = "3";				// ãƒ¯ã‚¤ãƒ³ã‚«ãƒ©ãƒ¼.ãƒ­ã‚¼
+	public static String[] cWINECOL_TXT = {"å€¤ãŒä¸æ­£ã§ã™", "èµ¤", "ç™½", "ãƒ­ã‚¼"};
 	public static String[] cWINECOL_VAL = {"", cWINECOL_RED, cWINECOL_WHITE, cWINECOL_ROSE};
 
-	// ’è”’è‹`EƒƒCƒ“•ª—Ş
-	public static final String cWINEBRI_F = "01";				// ƒƒCƒ“•ª—Ş.ƒtƒ‹ƒ{ƒfƒB
-	public static final String cWINEBRI_M = "02";				// ƒƒCƒ“•ª—Ş.ƒ~ƒfƒBƒAƒ€ƒ{ƒfƒB
-	public static final String cWINEBRI_L = "03";				// ƒƒCƒ“•ª—Ş.ƒ‰ƒCƒgƒ{ƒfƒB
-	public static String[] cWINEBRI_TXT = {"’l‚ª•s³‚Å‚·", "ƒtƒ‹ƒ{ƒfƒB", "ƒ~ƒfƒBƒAƒ€ƒ{ƒfƒB", "ƒ‰ƒCƒgƒ{ƒfƒB"};
+	// å®šæ•°å®šç¾©ãƒ»ãƒ¯ã‚¤ãƒ³åˆ†é¡
+	public static final String cWINEBRI_F = "01";				// ãƒ¯ã‚¤ãƒ³åˆ†é¡.ãƒ•ãƒ«ãƒœãƒ‡ã‚£
+	public static final String cWINEBRI_M = "02";				// ãƒ¯ã‚¤ãƒ³åˆ†é¡.ãƒŸãƒ‡ã‚£ã‚¢ãƒ ãƒœãƒ‡ã‚£
+	public static final String cWINEBRI_L = "03";				// ãƒ¯ã‚¤ãƒ³åˆ†é¡.ãƒ©ã‚¤ãƒˆãƒœãƒ‡ã‚£
+	public static String[] cWINEBRI_TXT = {"å€¤ãŒä¸æ­£ã§ã™", "ãƒ•ãƒ«ãƒœãƒ‡ã‚£", "ãƒŸãƒ‡ã‚£ã‚¢ãƒ ãƒœãƒ‡ã‚£", "ãƒ©ã‚¤ãƒˆãƒœãƒ‡ã‚£"};
 	public static String[] cWINEBRI_VAL = {"", cWINEBRI_F, cWINEBRI_M, cWINEBRI_L};
 
-	// ’è”’è‹`Eğ—Ş–¡•ª—Ş
-	public static final String cSHRIAJBRI_A  = "01";				// ğ—Ş–¡•ª—Ş.ŠÃŒû
-	public static final String cSHRIAJBRI_YA = "02";				// ğ—Ş–¡•ª—Ş.‚â‚âŠÃŒû
-	public static final String cSHRIAJBRI_C  = "03";				// ğ—Ş–¡•ª—Ş.’†Œû
-	public static final String cSHRIAJBRI_YK = "04";				// ğ—Ş–¡•ª—Ş.‚â‚âhŒû
-	public static final String cSHRIAJBRI_K  = "05";				// ğ—Ş–¡•ª—Ş.hŒû
-	public static String[] cSHRIAJBRI_TXT = {"’l‚ª•s³‚Å‚·", "ŠÃŒû", "‚â‚âŠÃŒû", "’†Œû", "‚â‚âhŒû", "hŒû"};
+	// å®šæ•°å®šç¾©ãƒ»é…’é¡å‘³åˆ†é¡
+	public static final String cSHRIAJBRI_A  = "01";				// é…’é¡å‘³åˆ†é¡.ç”˜å£
+	public static final String cSHRIAJBRI_YA = "02";				// é…’é¡å‘³åˆ†é¡.ã‚„ã‚„ç”˜å£
+	public static final String cSHRIAJBRI_C  = "03";				// é…’é¡å‘³åˆ†é¡.ä¸­å£
+	public static final String cSHRIAJBRI_YK = "04";				// é…’é¡å‘³åˆ†é¡.ã‚„ã‚„è¾›å£
+	public static final String cSHRIAJBRI_K  = "05";				// é…’é¡å‘³åˆ†é¡.è¾›å£
+	public static String[] cSHRIAJBRI_TXT = {"å€¤ãŒä¸æ­£ã§ã™", "ç”˜å£", "ã‚„ã‚„ç”˜å£", "ä¸­å£", "ã‚„ã‚„è¾›å£", "è¾›å£"};
 	public static String[] cSHRIAJBRI_VAL = {"", cSHRIAJBRI_A, cSHRIAJBRI_YA, cSHRIAJBRI_C, cSHRIAJBRI_YK, cSHRIAJBRI_K};
 
-	// ’è”’è‹`E´ğ”Z’W“x‹æ•ª
-	public static final String cSSHNTNDKBN_T  = "01";				// ´ğ”Z’W“x‹æ•ª.’W—í
-	public static final String cSSHNTNDKBN_YT = "02";				// ´ğ”Z’W“x‹æ•ª.‚â‚â’W—í
-	public static final String cSSHNTNDKBN_F  = "03";				// ´ğ”Z’W“x‹æ•ª.•’Ê
-	public static final String cSSHNTNDKBN_YN = "04";				// ´ğ”Z’W“x‹æ•ª.‚â‚â”Z†
-	public static final String cSSHNTNDKBN_N  = "05";				// ´ğ”Z’W“x‹æ•ª.”Z†
-	public static String[] cSSHNTNDKBN_TXT = {"’l‚ª•s³‚Å‚·", "’W—í", "‚â‚â’W—í", "•’Ê", "‚â‚â”Z†", "”Z†"};
+	// å®šæ•°å®šç¾©ãƒ»æ¸…é…’æ¿ƒæ·¡åº¦åŒºåˆ†
+	public static final String cSSHNTNDKBN_T  = "01";				// æ¸…é…’æ¿ƒæ·¡åº¦åŒºåˆ†.æ·¡éº—
+	public static final String cSSHNTNDKBN_YT = "02";				// æ¸…é…’æ¿ƒæ·¡åº¦åŒºåˆ†.ã‚„ã‚„æ·¡éº—
+	public static final String cSSHNTNDKBN_F  = "03";				// æ¸…é…’æ¿ƒæ·¡åº¦åŒºåˆ†.æ™®é€š
+	public static final String cSSHNTNDKBN_YN = "04";				// æ¸…é…’æ¿ƒæ·¡åº¦åŒºåˆ†.ã‚„ã‚„æ¿ƒé†‡
+	public static final String cSSHNTNDKBN_N  = "05";				// æ¸…é…’æ¿ƒæ·¡åº¦åŒºåˆ†.æ¿ƒé†‡
+	public static String[] cSSHNTNDKBN_TXT = {"å€¤ãŒä¸æ­£ã§ã™", "æ·¡éº—", "ã‚„ã‚„æ·¡éº—", "æ™®é€š", "ã‚„ã‚„æ¿ƒé†‡", "æ¿ƒé†‡"};
 	public static String[] cSSHNTNDKBN_VAL = {"", cSSHNTNDKBN_T, cSSHNTNDKBN_YT, cSSHNTNDKBN_F, cSSHNTNDKBN_YN, cSSHNTNDKBN_N};
 
-	// ’è”’è‹`E—mğ•ª—Ş
-	public static final String cYSHBRI_M = "01";				// —mğ•ª—Ş.ƒ‚ƒ‹ƒg
-	public static final String cYSHBRI_G = "02";				// —mğ•ª—Ş.ƒOƒŒ[ƒ“
-	public static final String cYSHBRI_B = "03";				// —mğ•ª—Ş.ƒuƒŒƒ“ƒfƒBƒbƒh
-	public static String[] cYSHBRI_TXT = {"’l‚ª•s³‚Å‚·", "ƒ‚ƒ‹ƒg", "ƒOƒŒ[ƒ“", "ƒuƒŒƒ“ƒfƒBƒbƒh"};
+	// å®šæ•°å®šç¾©ãƒ»æ´‹é…’åˆ†é¡
+	public static final String cYSHBRI_M = "01";				// æ´‹é…’åˆ†é¡.ãƒ¢ãƒ«ãƒˆ
+	public static final String cYSHBRI_G = "02";				// æ´‹é…’åˆ†é¡.ã‚°ãƒ¬ãƒ¼ãƒ³
+	public static final String cYSHBRI_B = "03";				// æ´‹é…’åˆ†é¡.ãƒ–ãƒ¬ãƒ³ãƒ‡ã‚£ãƒƒãƒ‰
+	public static String[] cYSHBRI_TXT = {"å€¤ãŒä¸æ­£ã§ã™", "ãƒ¢ãƒ«ãƒˆ", "ã‚°ãƒ¬ãƒ¼ãƒ³", "ãƒ–ãƒ¬ãƒ³ãƒ‡ã‚£ãƒƒãƒ‰"};
 	public static String[] cYSHBRI_VAL = {"", cYSHBRI_M, cYSHBRI_G, cYSHBRI_B};
 
-	// ’è”’è‹`E•ÏX“à—e
-	public static final String cUPDNIY_SHNNM = "1";				// •ÏX“à—e.¤•i–¼
-	public static final String cUPDNIY_KKK   = "2";				// •ÏX“à—e.‰¿Ši
-	public static final String cUPDNIY_RYO   = "3";				// •ÏX“à—e.—e—Ê
-	public static final String cUPDNIY_YOKI  = "4";				// •ÏX“à—e.—eŠí
-	public static final String cUPDNIY_ZORYO = "5";				// •ÏX“à—e.‘—Ê
-	public static final String cUPDNIY_KEIHN = "6";				// •ÏX“à—e.Œi•i•t‚«
-	public static final String cUPDNIY_CAMP  = "7";				// •ÏX“à—e.ƒLƒƒƒ“ƒy[ƒ“
-	public static final String cUPDNIY_ETC   = "8";				// •ÏX“à—e.‚»‚Ì‘¼
-	public static String[] cUPDNIY_TXT = {"’l‚ª•s³‚Å‚·", "¤•i–¼", "‰¿Ši", "—e—Ê", "—eŠí", "‘—Ê", "Œi•i•t‚«", "ƒLƒƒƒ“ƒy[ƒ“", "‚»‚Ì‘¼"};
+	// å®šæ•°å®šç¾©ãƒ»å¤‰æ›´å†…å®¹
+	public static final String cUPDNIY_SHNNM = "1";				// å¤‰æ›´å†…å®¹.å•†å“å
+	public static final String cUPDNIY_KKK   = "2";				// å¤‰æ›´å†…å®¹.ä¾¡æ ¼
+	public static final String cUPDNIY_RYO   = "3";				// å¤‰æ›´å†…å®¹.å®¹é‡
+	public static final String cUPDNIY_YOKI  = "4";				// å¤‰æ›´å†…å®¹.å®¹å™¨
+	public static final String cUPDNIY_ZORYO = "5";				// å¤‰æ›´å†…å®¹.å¢—é‡
+	public static final String cUPDNIY_KEIHN = "6";				// å¤‰æ›´å†…å®¹.æ™¯å“ä»˜ã
+	public static final String cUPDNIY_CAMP  = "7";				// å¤‰æ›´å†…å®¹.ã‚­ãƒ£ãƒ³ãƒšãƒ¼ãƒ³
+	public static final String cUPDNIY_ETC   = "8";				// å¤‰æ›´å†…å®¹.ãã®ä»–
+	public static String[] cUPDNIY_TXT = {"å€¤ãŒä¸æ­£ã§ã™", "å•†å“å", "ä¾¡æ ¼", "å®¹é‡", "å®¹å™¨", "å¢—é‡", "æ™¯å“ä»˜ã", "ã‚­ãƒ£ãƒ³ãƒšãƒ¼ãƒ³", "ãã®ä»–"};
 	public static String[] cUPDNIY_VAL = {"", cUPDNIY_SHNNM, cUPDNIY_KKK, cUPDNIY_RYO, cUPDNIY_YOKI, cUPDNIY_ZORYO, cUPDNIY_KEIHN, cUPDNIY_CAMP, cUPDNIY_ETC};
 
-	// ’è”’è‹`EIF/DB “o˜^‹–‰Â‹æ•ª
-	public static final String cIFDBKYK_KBN_ON   = "0";				// IF/DB “o˜^‹–‰Â‹æ•ª.“o˜^‚ğ‹–‰Â‚·‚é
-	public static final String cIFDBKYK_KBN_OFF  = "1";				// IF/DB “o˜^‹–‰Â‹æ•ª.“o˜^‚ğ‹–‰Â‚µ‚È‚¢
-	public static String[] cIFDBKYK_KBN_TXT = {"“o˜^‚ğ‹–‰Â‚·‚é", "“o˜^‚ğ‹–‰Â‚µ‚È‚¢"};
+	// å®šæ•°å®šç¾©ãƒ»IF/DB ç™»éŒ²è¨±å¯åŒºåˆ†
+	public static final String cIFDBKYK_KBN_ON   = "0";				// IF/DB ç™»éŒ²è¨±å¯åŒºåˆ†.ç™»éŒ²ã‚’è¨±å¯ã™ã‚‹
+	public static final String cIFDBKYK_KBN_OFF  = "1";				// IF/DB ç™»éŒ²è¨±å¯åŒºåˆ†.ç™»éŒ²ã‚’è¨±å¯ã—ãªã„
+	public static String[] cIFDBKYK_KBN_TXT = {"ç™»éŒ²ã‚’è¨±å¯ã™ã‚‹", "ç™»éŒ²ã‚’è¨±å¯ã—ãªã„"};
 	public static String[] cIFDBKYK_KBN_VAL_DDL = {"", cIFDBKYK_KBN_ON, cIFDBKYK_KBN_OFF};
-	public static String[] cIFDBKYK_KBN_TXT_DDL = {"", "“o˜^‚ğ‹–‰Â‚·‚é", "“o˜^‚ğ‹–‰Â‚µ‚È‚¢"};
+	public static String[] cIFDBKYK_KBN_TXT_DDL = {"", "ç™»éŒ²ã‚’è¨±å¯ã™ã‚‹", "ç™»éŒ²ã‚’è¨±å¯ã—ãªã„"};
 
-	// ’è”’è‹`E’²—•û–@—L–³‹æ•ª
-	public static final String cCHRHH_KBN_OFF    = "0";				// ’²—•û–@—L–³‹æ•ª.ŠY“–‚È‚µ
-	public static final String cCHRHH_KBN_ON     = "1";				// ’²—•û–@—L–³‹æ•ª.’²—•û–@‚ª‚ ‚é
-	public static String[] cCHRHH_KBN_TXT = {"ŠY“–‚È‚µ", "’²—•û–@‚ª‚ ‚é"};
+	// å®šæ•°å®šç¾©ãƒ»èª¿ç†æ–¹æ³•æœ‰ç„¡åŒºåˆ†
+	public static final String cCHRHH_KBN_OFF    = "0";				// èª¿ç†æ–¹æ³•æœ‰ç„¡åŒºåˆ†.è©²å½“ãªã—
+	public static final String cCHRHH_KBN_ON     = "1";				// èª¿ç†æ–¹æ³•æœ‰ç„¡åŒºåˆ†.èª¿ç†æ–¹æ³•ãŒã‚ã‚‹
+	public static String[] cCHRHH_KBN_TXT = {"è©²å½“ãªã—", "èª¿ç†æ–¹æ³•ãŒã‚ã‚‹"};
 	public static String[] cCHRHH_KBN_VAL_DDL = {"", cCHRHH_KBN_OFF, cCHRHH_KBN_ON};
-	public static String[] cCHRHH_KBN_TXT_DDL = {"", "ŠY“–‚È‚µ", "’²—•û–@‚ª‚ ‚é"};
+	public static String[] cCHRHH_KBN_TXT_DDL = {"", "è©²å½“ãªã—", "èª¿ç†æ–¹æ³•ãŒã‚ã‚‹"};
 
-	// ’è”’è‹`EŒ´Œ`ƒoƒ‰’PˆÊ‚Ìd—Ê‹K’è
-	public static final String cBRJRY_KTI_ON     = "1";				// Œ´Œ`ƒoƒ‰’PˆÊ‚Ìd—Ê‹K’è.‹K’è‚ ‚è
-	public static final String cBRJRY_KTI_OFF    = "2";				// Œ´Œ`ƒoƒ‰’PˆÊ‚Ìd—Ê‹K’è.‹K’è‚È‚µ
-	public static String[] cBRJRY_KTI_TXT = {"’l‚ª•s³‚Å‚·", "‹K’è‚ ‚è", "‹K’è‚È‚µ"};
+	// å®šæ•°å®šç¾©ãƒ»åŸå½¢ãƒãƒ©å˜ä½ã®é‡é‡è¦å®š
+	public static final String cBRJRY_KTI_ON     = "1";				// åŸå½¢ãƒãƒ©å˜ä½ã®é‡é‡è¦å®š.è¦å®šã‚ã‚Š
+	public static final String cBRJRY_KTI_OFF    = "2";				// åŸå½¢ãƒãƒ©å˜ä½ã®é‡é‡è¦å®š.è¦å®šãªã—
+	public static String[] cBRJRY_KTI_TXT = {"å€¤ãŒä¸æ­£ã§ã™", "è¦å®šã‚ã‚Š", "è¦å®šãªã—"};
 	public static String[] cBRJRY_KTI_VAL = {"", cBRJRY_KTI_ON, cBRJRY_KTI_OFF};
 
-	// ’è”’è‹`EƒAƒŒƒ‹ƒM[•¨¿
-	public static final String cALRGN_DEFAULT    = "0";				// ƒAƒŒƒ‹ƒM[•¨¿.–¢“ü—Íi‰Šú’lj
-	public static final String cALRGN_CONTAIN    = "1";				// ƒAƒŒƒ‹ƒM[•¨¿.ŠÜ‚Ş
-	public static final String cALRGN_FREE       = "2";				// ƒAƒŒƒ‹ƒM[•¨¿.ŠÜ‚Ü‚È‚¢
-	public static String[] cALRGN_TXT  = {"–¢“ü—Í", "ŠÜ‚Ş", "ŠÜ‚Ü‚È‚¢"};
-	public static String[] cALRGN_MARK = {"|", "›", "~"};
+	// å®šæ•°å®šç¾©ãƒ»ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ª
+	public static final String cALRGN_DEFAULT    = "0";				// ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ª.æœªå…¥åŠ›ï¼ˆåˆæœŸå€¤ï¼‰
+	public static final String cALRGN_CONTAIN    = "1";				// ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ª.å«ã‚€
+	public static final String cALRGN_FREE       = "2";				// ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ª.å«ã¾ãªã„
+	public static String[] cALRGN_TXT  = {"æœªå…¥åŠ›", "å«ã‚€", "å«ã¾ãªã„"};
+	public static String[] cALRGN_MARK = {"ï¼", "â—‹", "Ã—"};
 	public static String[] cALRGN_VAL  = {cALRGN_DEFAULT, cALRGN_CONTAIN, cALRGN_FREE};
 	public static String[] cALRGN_VAL_DDL = {"", cALRGN_DEFAULT, cALRGN_CONTAIN, cALRGN_FREE};
-	public static String[] cALRGN_TXT_DDL = {"", "–¢“ü—Í", "ŠÜ‚Ş", "ŠÜ‚Ü‚È‚¢"};
+	public static String[] cALRGN_TXT_DDL = {"", "æœªå…¥åŠ›", "å«ã‚€", "å«ã¾ãªã„"};
 
-	// ’è”’è‹`E„§ˆÈ‰º‚ÌƒAƒŒƒ‹ƒM[•¨¿Šm”FÀ{
-	public static final String cALRGN_CHK_ALL    = "1";				// „§ˆÈ‰º‚ÌƒAƒŒƒ‹ƒM[•¨¿Šm”FÀ{.‘S‚ÄÀ{
-	public static final String cALRGN_CHK_PART   = "2";				// „§ˆÈ‰º‚ÌƒAƒŒƒ‹ƒM[•¨¿Šm”FÀ{.ˆê•”À{
-	public static final String cALRGN_CHK_NONE   = "9";				// „§ˆÈ‰º‚ÌƒAƒŒƒ‹ƒM[•¨¿Šm”FÀ{.‚µ‚Ä‚¢‚È‚¢
-	public static String[] cALRGN_CHK_TXT     = {"’l‚ª•s³‚Å‚·", "‘S‚ÄÀ{", "ˆê•”À{", "", "", "", "", "", "", "‚µ‚Ä‚¢‚È‚¢"};
+	// å®šæ•°å®šç¾©ãƒ»æ¨å¥¨ä»¥ä¸‹ã®ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªç¢ºèªå®Ÿæ–½
+	public static final String cALRGN_CHK_ALL    = "1";				// æ¨å¥¨ä»¥ä¸‹ã®ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªç¢ºèªå®Ÿæ–½.å…¨ã¦å®Ÿæ–½
+	public static final String cALRGN_CHK_PART   = "2";				// æ¨å¥¨ä»¥ä¸‹ã®ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªç¢ºèªå®Ÿæ–½.ä¸€éƒ¨å®Ÿæ–½
+	public static final String cALRGN_CHK_NONE   = "9";				// æ¨å¥¨ä»¥ä¸‹ã®ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªç¢ºèªå®Ÿæ–½.ã—ã¦ã„ãªã„
+	public static String[] cALRGN_CHK_TXT     = {"å€¤ãŒä¸æ­£ã§ã™", "å…¨ã¦å®Ÿæ–½", "ä¸€éƒ¨å®Ÿæ–½", "", "", "", "", "", "", "ã—ã¦ã„ãªã„"};
 	public static String[] cALRGN_CHK_VAL_DDL = {"", cALRGN_CHK_ALL, cALRGN_CHK_PART, cALRGN_CHK_NONE};
-	public static String[] cALRGN_CHK_TXT_DDL = {"", "‘S‚ÄÀ{", "ˆê•”À{", "‚µ‚Ä‚¢‚È‚¢"};
+	public static String[] cALRGN_CHK_TXT_DDL = {"", "å…¨ã¦å®Ÿæ–½", "ä¸€éƒ¨å®Ÿæ–½", "ã—ã¦ã„ãªã„"};
 
-	// ’è”’è‹`EåŒ´—¿‚Ìˆâ“`q‘g‚İŠ·‚¦‹æ•ª
-	public static final String cGMO_GMO          = "1";				// åŒ´—¿‚Ìˆâ“`q‘g‚İŠ·‚¦‹æ•ª.‚f‚l‚n
-	public static final String cGMO_NONGMO       = "2";				// åŒ´—¿‚Ìˆâ“`q‘g‚İŠ·‚¦‹æ•ª.‚m‚n‚m‚f‚l‚n
-	public static final String cGMO_NOSEPARATED  = "3";				// åŒ´—¿‚Ìˆâ“`q‘g‚İŠ·‚¦‹æ•ª.•s•ª•Ê
-	public static final String cGMO_NOTARGET     = "4";				// åŒ´—¿‚Ìˆâ“`q‘g‚İŠ·‚¦‹æ•ª.‘ÎÛŠO
-	public static String[] cGMO_TXT = {"’l‚ª•s³‚Å‚·", "‚f‚l‚n", "‚m‚n‚m‚f‚l‚n", "•s•ª•Ê", "‘ÎÛŠO"};
-	public static String[] cGMO_RPTTXT = {"’l‚ª•s³‚Å‚·", "‚ ‚è", "‚È‚µ", "•s•ª•Ê", "‘ÎÛŠO"};
+	// å®šæ•°å®šç¾©ãƒ»ä¸»åŸæ–™ã®éºä¼å­çµ„ã¿æ›ãˆåŒºåˆ†
+	public static final String cGMO_GMO          = "1";				// ä¸»åŸæ–™ã®éºä¼å­çµ„ã¿æ›ãˆåŒºåˆ†.ï¼§ï¼­ï¼¯
+	public static final String cGMO_NONGMO       = "2";				// ä¸»åŸæ–™ã®éºä¼å­çµ„ã¿æ›ãˆåŒºåˆ†.ï¼®ï¼¯ï¼®ï¼§ï¼­ï¼¯
+	public static final String cGMO_NOSEPARATED  = "3";				// ä¸»åŸæ–™ã®éºä¼å­çµ„ã¿æ›ãˆåŒºåˆ†.ä¸åˆ†åˆ¥
+	public static final String cGMO_NOTARGET     = "4";				// ä¸»åŸæ–™ã®éºä¼å­çµ„ã¿æ›ãˆåŒºåˆ†.å¯¾è±¡å¤–
+	public static String[] cGMO_TXT = {"å€¤ãŒä¸æ­£ã§ã™", "ï¼§ï¼­ï¼¯", "ï¼®ï¼¯ï¼®ï¼§ï¼­ï¼¯", "ä¸åˆ†åˆ¥", "å¯¾è±¡å¤–"};
+	public static String[] cGMO_RPTTXT = {"å€¤ãŒä¸æ­£ã§ã™", "ã‚ã‚Š", "ãªã—", "ä¸åˆ†åˆ¥", "å¯¾è±¡å¤–"};
 	public static String[] cGMO_VAL = {"", cGMO_GMO, cGMO_NONGMO, cGMO_NOSEPARATED, cGMO_NOTARGET};
 
-	// ’è”’è‹`E•ªÍ’l‹æ•ª
-	public static final String cANALYZE_KBN_ANA  = "1";				// •ªÍ’l‹æ•ª.•ªÍ’l
-	public static final String cANALYZE_KBN_CAL  = "2";				// •ªÍ’l‹æ•ª.ŒvZ’l
-	public static String[] cANALYZE_KBN_TXT = {"’l‚ª•s³‚Å‚·", "•ªÍ’l", "ŒvZ’l"};
+	// å®šæ•°å®šç¾©ãƒ»åˆ†æå€¤åŒºåˆ†
+	public static final String cANALYZE_KBN_ANA  = "1";				// åˆ†æå€¤åŒºåˆ†.åˆ†æå€¤
+	public static final String cANALYZE_KBN_CAL  = "2";				// åˆ†æå€¤åŒºåˆ†.è¨ˆç®—å€¤
+	public static String[] cANALYZE_KBN_TXT = {"å€¤ãŒä¸æ­£ã§ã™", "åˆ†æå€¤", "è¨ˆç®—å€¤"};
 	public static String[] cANALYZE_KBN_VAL = {"", cANALYZE_KBN_ANA, cANALYZE_KBN_CAL};
 
-	// ’è”’è‹`E—L–³
-	// EY’n•\¦‘ÎÛŒ´Ş—¿‚Ì—L–³
-	// E©ĞŒŸ¸º‚Ì—L–³
-	// E—eŠíŞ¿•\¦‚Ì—L–³
-	// E»‘¢”NŒ“ú‚Ì•\¦—L–³
-	// EÜ–¡ŠúŒÀEÁ”ïŠúŒÀ‚Ì•\¦—L–³
-	// EˆêŠ‡•\¦‚Ì—L–³
-	// EY’n•\¦‘ÎÛŒ´Ş—¿‚Ì—L–³
-	// E•i¿•ÛÜ‚Ì—L–³
-	// E©ĞŒŸ¸º‚Ì—L–³
-	public static final String cUMU_KBN_ON  = "1";				// ‚ ‚è
-	public static final String cUMU_KBN_OFF = "2";				// ‚È‚µ
-	public static String[] cUMU_KBN_TXT = {"’l‚ª•s³‚Å‚·", "‚ ‚è", "‚È‚µ"};
+	// å®šæ•°å®šç¾©ãƒ»æœ‰ç„¡
+	// ãƒ»ç”£åœ°è¡¨ç¤ºå¯¾è±¡åŸææ–™ã®æœ‰ç„¡
+	// ãƒ»è‡ªç¤¾æ¤œæŸ»å®¤ã®æœ‰ç„¡
+	// ãƒ»å®¹å™¨æè³ªè¡¨ç¤ºã®æœ‰ç„¡
+	// ãƒ»è£½é€ å¹´æœˆæ—¥ã®è¡¨ç¤ºæœ‰ç„¡
+	// ãƒ»è³å‘³æœŸé™ãƒ»æ¶ˆè²»æœŸé™ã®è¡¨ç¤ºæœ‰ç„¡
+	// ãƒ»ä¸€æ‹¬è¡¨ç¤ºã®æœ‰ç„¡
+	// ãƒ»ç”£åœ°è¡¨ç¤ºå¯¾è±¡åŸææ–™ã®æœ‰ç„¡
+	// ãƒ»å“è³ªä¿æŒå‰¤ã®æœ‰ç„¡
+	// ãƒ»è‡ªç¤¾æ¤œæŸ»å®¤ã®æœ‰ç„¡
+	public static final String cUMU_KBN_ON  = "1";				// ã‚ã‚Š
+	public static final String cUMU_KBN_OFF = "2";				// ãªã—
+	public static String[] cUMU_KBN_TXT = {"å€¤ãŒä¸æ­£ã§ã™", "ã‚ã‚Š", "ãªã—"};
 	public static String[] cUMU_KBN_VAL = {"", cUMU_KBN_ON, cUMU_KBN_OFF};
 
-	// ’è”’è‹`E—L‹@E“Á’èÍ”|•\¦
-	public static final String cYKTKTISIBI_NONE = "1";				// —L‹@E“Á’èÍ”|•\¦.‚È‚µ
-	public static final String cYKTKTISIBI_YJAS = "2";				// —L‹@E“Á’èÍ”|•\¦.—L‹@‚i‚`‚rƒ}[ƒN¤•i
-	public static final String cYKTKTISIBI_YGNR = "3";				// —L‹@E“Á’èÍ”|•\¦.—L‹@Œ´Ş—¿g—p¤•i
-	public static String[] cYKTKTISIBI_TXT = {"’l‚ª•s³‚Å‚·", "‚È‚µ", "—L‹@‚i‚`‚rƒ}[ƒN¤•i", "—L‹@Œ´Ş—¿g—p¤•i"};
+	// å®šæ•°å®šç¾©ãƒ»æœ‰æ©Ÿãƒ»ç‰¹å®šæ ½åŸ¹è¡¨ç¤º
+	public static final String cYKTKTISIBI_NONE = "1";				// æœ‰æ©Ÿãƒ»ç‰¹å®šæ ½åŸ¹è¡¨ç¤º.ãªã—
+	public static final String cYKTKTISIBI_YJAS = "2";				// æœ‰æ©Ÿãƒ»ç‰¹å®šæ ½åŸ¹è¡¨ç¤º.æœ‰æ©Ÿï¼ªï¼¡ï¼³ãƒãƒ¼ã‚¯å•†å“
+	public static final String cYKTKTISIBI_YGNR = "3";				// æœ‰æ©Ÿãƒ»ç‰¹å®šæ ½åŸ¹è¡¨ç¤º.æœ‰æ©ŸåŸææ–™ä½¿ç”¨å•†å“
+	public static String[] cYKTKTISIBI_TXT = {"å€¤ãŒä¸æ­£ã§ã™", "ãªã—", "æœ‰æ©Ÿï¼ªï¼¡ï¼³ãƒãƒ¼ã‚¯å•†å“", "æœ‰æ©ŸåŸææ–™ä½¿ç”¨å•†å“"};
 	public static String[] cYKTKTISIBI_VAL = {"", cYKTKTISIBI_NONE, cYKTKTISIBI_YJAS, cYKTKTISIBI_YGNR};
 
-	// ’è”’è‹`EŠY“–
-	// E•aÒ—pH•i
-	// E”DY•wAö“û•w—p’²»•²“û
-	// E“û—c™—p’²»•²“û
-	// E‚—îÒ—pH•i
-	// E“Á’è•ÛŒ’—pH•i
-	// E‰h—{‹@”\H•i
-	public static final String cGT_KBN_ON  = "1";				// ‚ ‚è
-	public static final String cGT_KBN_OFF = "2";				// ‚È‚µ
-	public static String[] cGT_KBN_TXT  = {"’l‚ª•s³‚Å‚·", "ŠY“–‚·‚é", "ŠY“–‚µ‚È‚¢"};
+	// å®šæ•°å®šç¾©ãƒ»è©²å½“
+	// ãƒ»ç—…è€…ç”¨é£Ÿå“
+	// ãƒ»å¦Šç”£å©¦ã€æˆä¹³å©¦ç”¨èª¿è£½ç²‰ä¹³
+	// ãƒ»ä¹³å¹¼å…ç”¨èª¿è£½ç²‰ä¹³
+	// ãƒ»é«˜é½¢è€…ç”¨é£Ÿå“
+	// ãƒ»ç‰¹å®šä¿å¥ç”¨é£Ÿå“
+	// ãƒ»æ „é¤Šæ©Ÿèƒ½é£Ÿå“
+	public static final String cGT_KBN_ON  = "1";				// ã‚ã‚Š
+	public static final String cGT_KBN_OFF = "2";				// ãªã—
+	public static String[] cGT_KBN_TXT  = {"å€¤ãŒä¸æ­£ã§ã™", "è©²å½“ã™ã‚‹", "è©²å½“ã—ãªã„"};
 	public static String[] cGT_KBN_VAL  = {"", cGT_KBN_ON, cGT_KBN_OFF};
 
-	// ’è”’è‹`E’²—•û–@
-	public static final String cCHRHH_ON_VAL = "1";				// ’²—•û–@.ŠY“–
-	public static final String cCHRHH_ON_TXT = "ŠY“–";				// ’²—•û–@.ŠY“–
+	// å®šæ•°å®šç¾©ãƒ»èª¿ç†æ–¹æ³•
+	public static final String cCHRHH_ON_VAL = "1";				// èª¿ç†æ–¹æ³•.è©²å½“
+	public static final String cCHRHH_ON_TXT = "è©²å½“";				// èª¿ç†æ–¹æ³•.è©²å½“
 	public static String[] cCHRHH_VAL_DDL = {"", cCHRHH_ON_VAL};
 	public static String[] cCHRHH_TXT_DDL = {"", cCHRHH_ON_TXT};
 
-	// ’è”’è‹`EğŒ’PˆÊ
-	public static final String cJKNTNI_P         = "0";				// ğŒ’PˆÊ.“
-	public static final String cJKNTNI_C         = "1";				// ğŒ’PˆÊ.ƒP[ƒX
-	public static final String cJKNTNI_B         = "2";				// ğŒ’PˆÊ.ƒoƒ‰
-	public static String[] cJKNTNI_TXT = {"“", "ƒP[ƒX", "ƒoƒ‰"};
+	// å®šæ•°å®šç¾©ãƒ»æ¡ä»¶å˜ä½
+	public static final String cJKNTNI_P         = "0";				// æ¡ä»¶å˜ä½.ï¼…
+	public static final String cJKNTNI_C         = "1";				// æ¡ä»¶å˜ä½.ã‚±ãƒ¼ã‚¹
+	public static final String cJKNTNI_B         = "2";				// æ¡ä»¶å˜ä½.ãƒãƒ©
+	public static String[] cJKNTNI_TXT = {"ï¼…", "ã‚±ãƒ¼ã‚¹", "ãƒãƒ©"};
 	public static String[] cJKNTNI_VAL_DDL = {"", cJKNTNI_P, cJKNTNI_C, cJKNTNI_B};
-	public static String[] cJKNTNI_TXT_DDL = {"", "“", "ƒP[ƒX", "ƒoƒ‰"};
+	public static String[] cJKNTNI_TXT_DDL = {"", "ï¼…", "ã‚±ãƒ¼ã‚¹", "ãƒãƒ©"};
 
-	// ’è”’è‹`E‹¤’Ê‹æ•ª(123)									//  S59           S69   S70
-	public static final String cCOM_KBN123_1     = "1";				// ÔA  V»•iA      –³‚µ
-	public static final String cCOM_KBN123_2     = "2";				// ”’A  ƒŠƒjƒ…[ƒAƒ‹A•¹”„
-	public static final String cCOM_KBN123_3     = "3";				// ƒƒ[A“Á’è–Ú“I¤•iAI”„
+	// å®šæ•°å®šç¾©ãƒ»å…±é€šåŒºåˆ†(123)									//  S59           S69   S70
+	public static final String cCOM_KBN123_1     = "1";				// èµ¤ã€  æ–°è£½å“ã€      ç„¡ã—
+	public static final String cCOM_KBN123_2     = "2";				// ç™½ã€  ãƒªãƒ‹ãƒ¥ãƒ¼ã‚¢ãƒ«ã€ä½µå£²
+	public static final String cCOM_KBN123_3     = "3";				// ãƒ­ã‚¼ã€ç‰¹å®šç›®çš„å•†å“ã€çµ‚å£²
 
-	// ’è”’è‹`E•ÄƒgƒŒ[ƒTƒrƒŠƒeƒB‘ÎÛ‹æ•ª
-	public static final String cRICE_TRACE_KBN_DEFAULT       = "0";	// •ÄƒgƒŒ[ƒTƒrƒŠƒeƒB‘ÎÛ‹æ•ª.–¢“ü—Íi‰Šú’lj
-	public static final String cRICE_TRACE_KBN_TAISHOUGAI    = "1";	// •ÄƒgƒŒ[ƒTƒrƒŠƒeƒB‘ÎÛ‹æ•ª.‘ÎÛŠO
-	public static final String cRICE_TRACE_KBN_TAISHOU       = "2";	// •ÄƒgƒŒ[ƒTƒrƒŠƒeƒB‘ÎÛ‹æ•ª.‘ÎÛ
-	public static final String cRICE_TRACE_KBN_TAISHOU_SET	= "3";	// •ÄƒgƒŒ[ƒTƒrƒŠƒeƒB‘ÎÛ‹æ•ª.‘ÎÛ(ƒZƒbƒg•i)
-	public static String[] cRICE_TRACE_KBN_TXT = {"–¢“ü—Í", "‘ÎÛŠO", "‘ÎÛ", "‘ÎÛ(ƒZƒbƒg•i)"};
+	// å®šæ•°å®šç¾©ãƒ»ç±³ãƒˆãƒ¬ãƒ¼ã‚µãƒ“ãƒªãƒ†ã‚£å¯¾è±¡åŒºåˆ†
+	public static final String cRICE_TRACE_KBN_DEFAULT       = "0";	// ç±³ãƒˆãƒ¬ãƒ¼ã‚µãƒ“ãƒªãƒ†ã‚£å¯¾è±¡åŒºåˆ†.æœªå…¥åŠ›ï¼ˆåˆæœŸå€¤ï¼‰
+	public static final String cRICE_TRACE_KBN_TAISHOUGAI    = "1";	// ç±³ãƒˆãƒ¬ãƒ¼ã‚µãƒ“ãƒªãƒ†ã‚£å¯¾è±¡åŒºåˆ†.å¯¾è±¡å¤–
+	public static final String cRICE_TRACE_KBN_TAISHOU       = "2";	// ç±³ãƒˆãƒ¬ãƒ¼ã‚µãƒ“ãƒªãƒ†ã‚£å¯¾è±¡åŒºåˆ†.å¯¾è±¡
+	public static final String cRICE_TRACE_KBN_TAISHOU_SET	= "3";	// ç±³ãƒˆãƒ¬ãƒ¼ã‚µãƒ“ãƒªãƒ†ã‚£å¯¾è±¡åŒºåˆ†.å¯¾è±¡(ã‚»ãƒƒãƒˆå“)
+	public static String[] cRICE_TRACE_KBN_TXT = {"æœªå…¥åŠ›", "å¯¾è±¡å¤–", "å¯¾è±¡", "å¯¾è±¡(ã‚»ãƒƒãƒˆå“)"};
 
 	/**********************************************************************
-	 ITFî•ñ
+	 ITFæƒ…å ±
 	***********************************************************************/
 
-	// ’è”’è‹`EITFƒR[ƒh¯•Ê‹æ•ª
-	public static final String cITFCDSKBT_KBN_14 = "1";				// ITFƒR[ƒh¯•Ê‹æ•ª.‚h‚s‚eƒR[ƒh14Œ…
-	public static final String cITFCDSKBT_KBN_16 = "2";				// ITFƒR[ƒh¯•Ê‹æ•ª.‚h‚s‚eƒR[ƒh16Œ…
-	public static String[] cITFCDSKBT_KBN_TXT = {"’l‚ª•s³‚Å‚·", "‚h‚s‚eƒR[ƒh14Œ…", "‚h‚s‚eƒR[ƒh16Œ…"};
+	// å®šæ•°å®šç¾©ãƒ»ITFã‚³ãƒ¼ãƒ‰è­˜åˆ¥åŒºåˆ†
+	public static final String cITFCDSKBT_KBN_14 = "1";				// ITFã‚³ãƒ¼ãƒ‰è­˜åˆ¥åŒºåˆ†.ï¼©ï¼´ï¼¦ã‚³ãƒ¼ãƒ‰14æ¡
+	public static final String cITFCDSKBT_KBN_16 = "2";				// ITFã‚³ãƒ¼ãƒ‰è­˜åˆ¥åŒºåˆ†.ï¼©ï¼´ï¼¦ã‚³ãƒ¼ãƒ‰16æ¡
+	public static String[] cITFCDSKBT_KBN_TXT = {"å€¤ãŒä¸æ­£ã§ã™", "ï¼©ï¼´ï¼¦ã‚³ãƒ¼ãƒ‰14æ¡", "ï¼©ï¼´ï¼¦ã‚³ãƒ¼ãƒ‰16æ¡"};
 	public static String[] cITFCDSKBT_KBN_VAL = {"", cITFCDSKBT_KBN_14, cITFCDSKBT_KBN_16};
 
-	// ’è”’è‹`EƒpƒbƒNi’†‘•j•ï‘•‹æ•ª
-	public static final String cPKCHSKBN_UB = "01";					// ƒpƒbƒNi’†‘•j•ï‘•‹æ•ª.“à” 
-	public static final String cPKCHSKBN_FK = "02";					// ƒpƒbƒNi’†‘•j•ï‘•‹æ•ª.‘Ü
-	public static final String cPKCHSKBN_SP = "03";					// ƒpƒbƒNi’†‘•j•ï‘•‹æ•ª.¼­Øİ¸Êß¯¸
-	public static final String cPKCHSKBN_CC = "04";					// ƒpƒbƒNi’†‘•j•ï‘•‹æ•ª.¹°½¶¯Ä
-	public static final String cPKCHSKBN_ST = "09";					// ƒpƒbƒNi’†‘•j•ï‘•‹æ•ª.‚»‚Ì‘¼
-	public static String[] cPKCHS_KBN_TXT = {"’l‚ª•s³‚Å‚·", "“à” ", "‘Ü", "¼­Øİ¸Êß¯¸", "¹°½¶¯Ä", "’l‚ª•s³‚Å‚·", "’l‚ª•s³‚Å‚·", "’l‚ª•s³‚Å‚·", "’l‚ª•s³‚Å‚·", "‚»‚Ì‘¼"};
+	// å®šæ•°å®šç¾©ãƒ»ãƒ‘ãƒƒã‚¯ï¼ˆä¸­è£…ï¼‰åŒ…è£…åŒºåˆ†
+	public static final String cPKCHSKBN_UB = "01";					// ãƒ‘ãƒƒã‚¯ï¼ˆä¸­è£…ï¼‰åŒ…è£…åŒºåˆ†.å†…ç®±
+	public static final String cPKCHSKBN_FK = "02";					// ãƒ‘ãƒƒã‚¯ï¼ˆä¸­è£…ï¼‰åŒ…è£…åŒºåˆ†.è¢‹
+	public static final String cPKCHSKBN_SP = "03";					// ãƒ‘ãƒƒã‚¯ï¼ˆä¸­è£…ï¼‰åŒ…è£…åŒºåˆ†.ï½¼ï½­ï¾˜ï¾ï½¸ï¾Šï¾Ÿï½¯ï½¸
+	public static final String cPKCHSKBN_CC = "04";					// ãƒ‘ãƒƒã‚¯ï¼ˆä¸­è£…ï¼‰åŒ…è£…åŒºåˆ†.ï½¹ï½°ï½½ï½¶ï½¯ï¾„
+	public static final String cPKCHSKBN_ST = "09";					// ãƒ‘ãƒƒã‚¯ï¼ˆä¸­è£…ï¼‰åŒ…è£…åŒºåˆ†.ãã®ä»–
+	public static String[] cPKCHS_KBN_TXT = {"å€¤ãŒä¸æ­£ã§ã™", "å†…ç®±", "è¢‹", "ï½¼ï½­ï¾˜ï¾ï½¸ï¾Šï¾Ÿï½¯ï½¸", "ï½¹ï½°ï½½ï½¶ï½¯ï¾„", "å€¤ãŒä¸æ­£ã§ã™", "å€¤ãŒä¸æ­£ã§ã™", "å€¤ãŒä¸æ­£ã§ã™", "å€¤ãŒä¸æ­£ã§ã™", "ãã®ä»–"};
 	public static String[] cPKCHS_KBN_VAL_DDL = {"", cPKCHSKBN_UB, cPKCHSKBN_FK, cPKCHSKBN_SP, cPKCHSKBN_CC, cPKCHSKBN_ST};
-	public static String[] cPKCHS_KBN_TXT_DDL = {"", "“à” ", "‘Ü", "¼­Øİ¸Êß¯¸", "¹°½¶¯Ä", "‚»‚Ì‘¼"};
+	public static String[] cPKCHS_KBN_TXT_DDL = {"", "å†…ç®±", "è¢‹", "ï½¼ï½­ï¾˜ï¾ï½¸ï¾Šï¾Ÿï½¯ï½¸", "ï½¹ï½°ï½½ï½¶ï½¯ï¾„", "ãã®ä»–"};
 
-	// ’è”’è‹`Eƒoƒ“ƒhŠ|E”¼Ù•i‹æ•ª
-	public static final String cKRBHK_KBN_BAND = "1";					// ƒoƒ“ƒhŠ|E”¼Ù•i‹æ•ªEƒoƒ“ƒhŠ|
-	public static final String cKRBHK_KBN_HNS  = "2";					// ƒoƒ“ƒhŠ|E”¼Ù•i‹æ•ªE”¼Ù•i
-	public static String[] cKRBHK_KBN_TXT = {"’l‚ª•s³‚Å‚·", "ƒoƒ“ƒhŠ|", "”¼Ù•i"};
+	// å®šæ•°å®šç¾©ãƒ»ãƒãƒ³ãƒ‰æ›ãƒ»åŠè£å“åŒºåˆ†
+	public static final String cKRBHK_KBN_BAND = "1";					// ãƒãƒ³ãƒ‰æ›ãƒ»åŠè£å“åŒºåˆ†ãƒ»ãƒãƒ³ãƒ‰æ›
+	public static final String cKRBHK_KBN_HNS  = "2";					// ãƒãƒ³ãƒ‰æ›ãƒ»åŠè£å“åŒºåˆ†ãƒ»åŠè£å“
+	public static String[] cKRBHK_KBN_TXT = {"å€¤ãŒä¸æ­£ã§ã™", "ãƒãƒ³ãƒ‰æ›", "åŠè£å“"};
 	public static String[] cKRBHK_KBN_VAL = {"", cKRBHK_KBN_BAND, cKRBHK_KBN_HNS};
 
-	// ’è”’è‹`Eˆóšƒtƒ‰ƒO
-	public static final String cINJFLG_JAN  = "1";					// ˆóšƒtƒ‰ƒO.JAN
-	public static final String cINJFLG_ITF  = "2";					// ˆóšƒtƒ‰ƒO.ITF
-	public static final String cINJFLG_BOTH = "3";					// ˆóšƒtƒ‰ƒO.—¼•û
-	public static final String cINJFLG_NONE = "9";					// ˆóšƒtƒ‰ƒO.‚È‚µ
-	public static String[] cINJFLG_TXT = {"’l‚ª•s³‚Å‚·", "JAN", "ITF", "—¼•û", "’l‚ª•s³‚Å‚·", "’l‚ª•s³‚Å‚·", "’l‚ª•s³‚Å‚·", "’l‚ª•s³‚Å‚·", "’l‚ª•s³‚Å‚·", "‚È‚µ"};
+	// å®šæ•°å®šç¾©ãƒ»å°å­—ãƒ•ãƒ©ã‚°
+	public static final String cINJFLG_JAN  = "1";					// å°å­—ãƒ•ãƒ©ã‚°.JAN
+	public static final String cINJFLG_ITF  = "2";					// å°å­—ãƒ•ãƒ©ã‚°.ITF
+	public static final String cINJFLG_BOTH = "3";					// å°å­—ãƒ•ãƒ©ã‚°.ä¸¡æ–¹
+	public static final String cINJFLG_NONE = "9";					// å°å­—ãƒ•ãƒ©ã‚°.ãªã—
+	public static String[] cINJFLG_TXT = {"å€¤ãŒä¸æ­£ã§ã™", "JAN", "ITF", "ä¸¡æ–¹", "å€¤ãŒä¸æ­£ã§ã™", "å€¤ãŒä¸æ­£ã§ã™", "å€¤ãŒä¸æ­£ã§ã™", "å€¤ãŒä¸æ­£ã§ã™", "å€¤ãŒä¸æ­£ã§ã™", "ãªã—"};
 	public static String[] cINJFLG_VAL_DDL = {"", cINJFLG_JAN, cINJFLG_ITF, cINJFLG_BOTH, cINJFLG_NONE};
-	public static String[] cINJFLG_TXT_DDL = {"", "JAN", "ITF", "—¼•û", "‚È‚µ"};
+	public static String[] cINJFLG_TXT_DDL = {"", "JAN", "ITF", "ä¸¡æ–¹", "ãªã—"};
 
-	// ’è”’è‹`Eg—pƒpƒŒƒbƒgí—Ş
-	public static final String cPLTUSESRI_T11 = "1";					// g—pƒpƒŒƒbƒgí—Ş.‚s|‚P‚P
-	public static final String cPLTUSESRI_X   = "2";					// g—pƒpƒŒƒbƒgí—Ş.‚P‚P‚O‚O~‚X‚O‚O
-	public static final String cPLTUSESRI_T08 = "3";					// g—pƒpƒŒƒbƒgí—Ş.‚s|‚W
-	public static final String cPLTUSESRI_ST  = "9";					// g—pƒpƒŒƒbƒgí—Ş.‚»‚Ì‘¼
-	public static String[] cPLTUSESRI_TXT = {"’l‚ª•s³‚Å‚·", "‚s|‚P‚P", "‚P‚P‚O‚O~‚X‚O‚O", "‚s|‚W", "’l‚ª•s³‚Å‚·", "’l‚ª•s³‚Å‚·", "’l‚ª•s³‚Å‚·", "’l‚ª•s³‚Å‚·", "’l‚ª•s³‚Å‚·", "‚»‚Ì‘¼"};
+	// å®šæ•°å®šç¾©ãƒ»ä½¿ç”¨ãƒ‘ãƒ¬ãƒƒãƒˆç¨®é¡
+	public static final String cPLTUSESRI_T11 = "1";					// ä½¿ç”¨ãƒ‘ãƒ¬ãƒƒãƒˆç¨®é¡.ï¼´ï¼ï¼‘ï¼‘
+	public static final String cPLTUSESRI_X   = "2";					// ä½¿ç”¨ãƒ‘ãƒ¬ãƒƒãƒˆç¨®é¡.ï¼‘ï¼‘ï¼ï¼Ã—ï¼™ï¼ï¼
+	public static final String cPLTUSESRI_T08 = "3";					// ä½¿ç”¨ãƒ‘ãƒ¬ãƒƒãƒˆç¨®é¡.ï¼´ï¼ï¼˜
+	public static final String cPLTUSESRI_ST  = "9";					// ä½¿ç”¨ãƒ‘ãƒ¬ãƒƒãƒˆç¨®é¡.ãã®ä»–
+	public static String[] cPLTUSESRI_TXT = {"å€¤ãŒä¸æ­£ã§ã™", "ï¼´ï¼ï¼‘ï¼‘", "ï¼‘ï¼‘ï¼ï¼Ã—ï¼™ï¼ï¼", "ï¼´ï¼ï¼˜", "å€¤ãŒä¸æ­£ã§ã™", "å€¤ãŒä¸æ­£ã§ã™", "å€¤ãŒä¸æ­£ã§ã™", "å€¤ãŒä¸æ­£ã§ã™", "å€¤ãŒä¸æ­£ã§ã™", "ãã®ä»–"};
 	public static String[] cPLTUSESRI_VAL_DDL = {"", cPLTUSESRI_T11, cPLTUSESRI_X, cPLTUSESRI_T08, cPLTUSESRI_ST};
-	public static String[] cPLTUSESRI_TXT_DDL = {"", "‚s|‚P‚P", "‚P‚P‚O‚O~‚X‚O‚O", "‚s|‚W", "‚»‚Ì‘¼"};
+	public static String[] cPLTUSESRI_TXT_DDL = {"", "ï¼´ï¼ï¼‘ï¼‘", "ï¼‘ï¼‘ï¼ï¼Ã—ï¼™ï¼ï¼", "ï¼´ï¼ï¼˜", "ãã®ä»–"};
 
-	// ’è”’è‹`E“ü””»’è‹æ•ª
-	public static final String cIRIHNTI_KBN_NONE = "1";				// “ü””»’è‹æ•ª.ƒoƒ“ƒh‚È‚µƒP[ƒX
-	public static final String cIRIHNTI_KBN_BAND = "2";				// “ü””»’è‹æ•ª.ƒoƒ“ƒhŠ|‚¯ƒP[ƒX
-	public static String[] cIRIHNTI_KBN_TXT = {"’l‚ª•s³‚Å‚·", "ƒoƒ“ƒh‚È‚µƒP[ƒX", "ƒoƒ“ƒhŠ|‚¯ƒP[ƒX"};
+	// å®šæ•°å®šç¾©ãƒ»å…¥æ•°åˆ¤å®šåŒºåˆ†
+	public static final String cIRIHNTI_KBN_NONE = "1";				// å…¥æ•°åˆ¤å®šåŒºåˆ†.ãƒãƒ³ãƒ‰ãªã—ã‚±ãƒ¼ã‚¹
+	public static final String cIRIHNTI_KBN_BAND = "2";				// å…¥æ•°åˆ¤å®šåŒºåˆ†.ãƒãƒ³ãƒ‰æ›ã‘ã‚±ãƒ¼ã‚¹
+	public static String[] cIRIHNTI_KBN_TXT = {"å€¤ãŒä¸æ­£ã§ã™", "ãƒãƒ³ãƒ‰ãªã—ã‚±ãƒ¼ã‚¹", "ãƒãƒ³ãƒ‰æ›ã‘ã‚±ãƒ¼ã‚¹"};
 
 	/**********************************************************************
-	 ¤•iEITFî•ñ‹¤’Ê
+	 å•†å“ãƒ»ITFæƒ…å ±å…±é€š
 	***********************************************************************/
 
-	// ’è”’è‹`Eƒ\[ƒXƒ}[ƒLƒ“ƒO‚Ì—L–³
-	public static final String cSRC_FLG_ON     = "1";					// ƒ\[ƒXƒ}[ƒLƒ“ƒO‚Ì—L–³E—L‚è
-	public static final String cSRC_FLG_OFF    = "2";					// ƒ\[ƒXƒ}[ƒLƒ“ƒO‚Ì—L–³E–³‚µ
-	public static String[] cSRC_FLG_TXT = {"’l‚ª•s³‚Å‚·", "ƒ\[ƒXƒ}[ƒLƒ“ƒO—L‚è", "ƒ\[ƒXƒ}[ƒLƒ“ƒO–³‚µ"};
-	public static String[] cSRC_FLG_RPTTXT = {"’l‚ª•s³‚Å‚·", "¿°½Ï°·İ¸Ş—L", "¿°½Ï°·İ¸Ş–³"};
+	// å®šæ•°å®šç¾©ãƒ»ã‚½ãƒ¼ã‚¹ãƒãƒ¼ã‚­ãƒ³ã‚°ã®æœ‰ç„¡
+	public static final String cSRC_FLG_ON     = "1";					// ã‚½ãƒ¼ã‚¹ãƒãƒ¼ã‚­ãƒ³ã‚°ã®æœ‰ç„¡ãƒ»æœ‰ã‚Š
+	public static final String cSRC_FLG_OFF    = "2";					// ã‚½ãƒ¼ã‚¹ãƒãƒ¼ã‚­ãƒ³ã‚°ã®æœ‰ç„¡ãƒ»ç„¡ã—
+	public static String[] cSRC_FLG_TXT = {"å€¤ãŒä¸æ­£ã§ã™", "ã‚½ãƒ¼ã‚¹ãƒãƒ¼ã‚­ãƒ³ã‚°æœ‰ã‚Š", "ã‚½ãƒ¼ã‚¹ãƒãƒ¼ã‚­ãƒ³ã‚°ç„¡ã—"};
+	public static String[] cSRC_FLG_RPTTXT = {"å€¤ãŒä¸æ­£ã§ã™", "ï½¿ï½°ï½½ï¾ï½°ï½·ï¾ï½¸ï¾æœ‰", "ï½¿ï½°ï½½ï¾ï½°ï½·ï¾ï½¸ï¾ç„¡"};
 	public static String[] cSRC_FLG_VAL = {"", cSRC_FLG_ON, cSRC_FLG_OFF};
 
-	// ’è”’è‹`Eƒ[ƒJ[o‰×’PˆÊ
-	public static final String cMKSHKTNI_ON     = "1";					// ƒ[ƒJ[o‰×’PˆÊi¤•iî•ñj.o‰×’PˆÊ‚Å‚ ‚é
-	public static final String cMKSHKTNI_OFF    = "2";					// ƒ[ƒJ[o‰×’PˆÊi¤•iî•ñj.o‰×’PˆÊ‚Å‚Í‚È‚¢
-	public static String[] cMKSHKTNI_TXT = {"’l‚ª•s³‚Å‚·", "o‰×’PˆÊ‚Å‚ ‚é", "o‰×’PˆÊ‚Å‚Í‚È‚¢"};
+	// å®šæ•°å®šç¾©ãƒ»ãƒ¡ãƒ¼ã‚«ãƒ¼å‡ºè·å˜ä½
+	public static final String cMKSHKTNI_ON     = "1";					// ãƒ¡ãƒ¼ã‚«ãƒ¼å‡ºè·å˜ä½ï¼ˆå•†å“æƒ…å ±ï¼‰.å‡ºè·å˜ä½ã§ã‚ã‚‹
+	public static final String cMKSHKTNI_OFF    = "2";					// ãƒ¡ãƒ¼ã‚«ãƒ¼å‡ºè·å˜ä½ï¼ˆå•†å“æƒ…å ±ï¼‰.å‡ºè·å˜ä½ã§ã¯ãªã„
+	public static String[] cMKSHKTNI_TXT = {"å€¤ãŒä¸æ­£ã§ã™", "å‡ºè·å˜ä½ã§ã‚ã‚‹", "å‡ºè·å˜ä½ã§ã¯ãªã„"};
 	public static String[] cMKSHKTNI_VAL = {"", cMKSHKTNI_ON, cMKSHKTNI_OFF};
 
-	// ’è”’è‹`Eğ—Ş¯•Ê‹æ•ª
-	public static final String cSHRISKBT_KBN_NONE = "0";				// ğ—Ş¯•Ê‹æ•ªE“–ŠYƒP[ƒX‚Éğ—Ş‚ğŠÜ‚Ü‚È‚¢
-	public static final String cSHRISKBT_KBN_SKE  = "1";				// ğ—Ş¯•Ê‹æ•ªE“–ŠYƒP[ƒX‚Éğ—Ş‚ğŠÜ‚Ş
-	public static String[] cSHRISKBT_KBN_TXT = {"“–ŠYƒP[ƒX‚Éğ—Ş‚ğŠÜ‚Ü‚È‚¢", "“–ŠYƒP[ƒX‚Éğ—Ş‚ğŠÜ‚Ş"};
+	// å®šæ•°å®šç¾©ãƒ»é…’é¡è­˜åˆ¥åŒºåˆ†
+	public static final String cSHRISKBT_KBN_NONE = "0";				// é…’é¡è­˜åˆ¥åŒºåˆ†ãƒ»å½“è©²ã‚±ãƒ¼ã‚¹ã«é…’é¡ã‚’å«ã¾ãªã„
+	public static final String cSHRISKBT_KBN_SKE  = "1";				// é…’é¡è­˜åˆ¥åŒºåˆ†ãƒ»å½“è©²ã‚±ãƒ¼ã‚¹ã«é…’é¡ã‚’å«ã‚€
+	public static String[] cSHRISKBT_KBN_TXT = {"å½“è©²ã‚±ãƒ¼ã‚¹ã«é…’é¡ã‚’å«ã¾ãªã„", "å½“è©²ã‚±ãƒ¼ã‚¹ã«é…’é¡ã‚’å«ã‚€"};
 	public static String[] cSHRISKBT_KBN_VAL = {cSHRISKBT_KBN_NONE, cSHRISKBT_KBN_SKE};
 
-	// ’è”’è‹`E‹¤’Ê‹æ•ª(01)									//      S53         S76  S100
-	public static final String cCOM_KBN01_0 = "0";						// ğ—ŞˆÈŠOA‹–‰Â‚·‚éA  ‚È‚µ
-	public static final String cCOM_KBN01_1 = "1";						// ğ—ŞA    ‹–‰Â‚µ‚È‚¢A‚ ‚é
+	// å®šæ•°å®šç¾©ãƒ»å…±é€šåŒºåˆ†(01)									//      S53         S76  S100
+	public static final String cCOM_KBN01_0 = "0";						// é…’é¡ä»¥å¤–ã€è¨±å¯ã™ã‚‹ã€  ãªã—
+	public static final String cCOM_KBN01_1 = "1";						// é…’é¡ã€    è¨±å¯ã—ãªã„ã€ã‚ã‚‹
 
-	// ’è”’è‹`E‹¤’Ê‹æ•ª(12)									//   S7    S8   S10     S11   S50   S74  S123  S127    S172    S173  S227  S237   I36       I66
-	public static final String cCOM_KBN12_1 = "1";						// —L‚èA•W€A–³‚µAŠ®—¹A  —A“üA‚m‚aA‚ ‚èA‚ ‚èA•ªÍ’lA•ªÍ’lA‚ ‚èA‚ ‚éA‚ ‚éAƒoƒ“ƒhŠ|
-	public static final String cCOM_KBN12_2 = "2";						// –³‚µA’ZkA—L‚èA–¢Š®—¹A‘YA‚o‚aA‚È‚µA‚È‚µAŒvZ’lAŒvZ’lA‚È‚µA‚È‚¢A‚È‚¢A”¼Ù•i
+	// å®šæ•°å®šç¾©ãƒ»å…±é€šåŒºåˆ†(12)									//   S7    S8   S10     S11   S50   S74  S123  S127    S172    S173  S227  S237   I36       I66
+	public static final String cCOM_KBN12_1 = "1";						// æœ‰ã‚Šã€æ¨™æº–ã€ç„¡ã—ã€å®Œäº†ã€  è¼¸å…¥ã€ï¼®ï¼¢ã€ã‚ã‚Šã€ã‚ã‚Šã€åˆ†æå€¤ã€åˆ†æå€¤ã€ã‚ã‚Šã€ã‚ã‚‹ã€ã‚ã‚‹ã€ãƒãƒ³ãƒ‰æ›
+	public static final String cCOM_KBN12_2 = "2";						// ç„¡ã—ã€çŸ­ç¸®ã€æœ‰ã‚Šã€æœªå®Œäº†ã€å›½ç”£ã€ï¼°ï¼¢ã€ãªã—ã€ãªã—ã€è¨ˆç®—å€¤ã€è¨ˆç®—å€¤ã€ãªã—ã€ãªã„ã€ãªã„ã€åŠè£å“
 
 	/**********************************************************************
-	 ‰æ‘œî•ñ
+	 ç”»åƒæƒ…å ±
 	***********************************************************************/
-	// ’è”’è‹`Ed‚È‚èŒ`®
-	public static final String cKSNRKSK_MG  = "1";				// d‚È‚èŒ`®.‚à‚®‚è
-	public static final String cKSNRKSK_KB  = "2";				// d‚È‚èŒ`®.‚©‚Ô‚è
-	public static final String cKSNRKSK_TJ  = "3";				// d‚È‚èŒ`®.’Êí
-	public static String[] cKSNRKSK_KBN_TXT = {"’l‚ª•s³‚Å‚·", "‚à‚®‚è", "‚©‚Ô‚è", "’Êí"};
+	// å®šæ•°å®šç¾©ãƒ»é‡ãªã‚Šå½¢å¼
+	public static final String cKSNRKSK_MG  = "1";				// é‡ãªã‚Šå½¢å¼.ã‚‚ãã‚Š
+	public static final String cKSNRKSK_KB  = "2";				// é‡ãªã‚Šå½¢å¼.ã‹ã¶ã‚Š
+	public static final String cKSNRKSK_TJ  = "3";				// é‡ãªã‚Šå½¢å¼.é€šå¸¸
+	public static String[] cKSNRKSK_KBN_TXT = {"å€¤ãŒä¸æ­£ã§ã™", "ã‚‚ãã‚Š", "ã‹ã¶ã‚Š", "é€šå¸¸"};
 	public static String[] cKSNRKSK_KBN_VAL = {"", cKSNRKSK_MG, cKSNRKSK_KB, cKSNRKSK_TJ};
 
 	/**
-	 * ‹KŠi‘o—Í—p‚Ì¤•iî•ñ‚Ì•¶š—ñ•\Œ»‚ğæ“¾‚·‚é
-	 * @param fdbShohinData FDB¤•iî•ñ
-	 * @param index ƒCƒ“ƒfƒbƒNƒX
-	 * @return o—Í•¶š—ñ
+	 * è¦æ ¼æ›¸å‡ºåŠ›ç”¨ã®å•†å“æƒ…å ±ã®æ–‡å­—åˆ—è¡¨ç¾ã‚’å–å¾—ã™ã‚‹
+	 * @param fdbShohinData FDBå•†å“æƒ…å ±
+	 * @param index ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹
+	 * @return å‡ºåŠ›æ–‡å­—åˆ—
 	 */
 	public static String getShnOutputString(FdbShohinData fdbShohinData, int index) {
 		String data = fdbShohinData.getDataShohin().get(index);
@@ -678,9 +678,9 @@ public class IntraKikakuReportConst {
 			break;
 		case cSHN_SEQ_SHRISKBT_KBN:
 			if (data.equals(cSHRISKBT_KBN_NONE)) {
-				data = "ğ—ŞˆÈŠO";
+				data = "é…’é¡ä»¥å¤–";
 			} else if (data.equals(cSHRISKBT_KBN_SKE)) {
-				data = "ğ—Ş";
+				data = "é…’é¡";
 			} else {
 				data = null;
 			}
@@ -787,10 +787,10 @@ public class IntraKikakuReportConst {
 			StringBuffer sb = new StringBuffer();
 			for (Map.Entry<String, String> useMaterial : fdbShohinData.getUseMaterialMap().entrySet()) {
 				if (sb.length() != 0) {
-					sb.append("A");
+					sb.append("ã€");
 				}
 				sb.append(useMaterial.getKey());
-				sb.append("F");
+				sb.append("ï¼š");
 				sb.append(useMaterial.getValue());
 			}
 			data = sb.toString();
@@ -806,10 +806,10 @@ public class IntraKikakuReportConst {
 	}
 
 	/**
-	 * ‹KŠi‘o—Í—p‚ÌITFî•ñ‚Ì•¶š—ñ•\Œ»‚ğæ“¾‚·‚é
-	 * @param fdbItfData FDBITF•ñ
-	 * @param index ƒCƒ“ƒfƒbƒNƒX
-	 * @return o—Í•¶š—ñ
+	 * è¦æ ¼æ›¸å‡ºåŠ›ç”¨ã®ITFæƒ…å ±ã®æ–‡å­—åˆ—è¡¨ç¾ã‚’å–å¾—ã™ã‚‹
+	 * @param fdbItfData FDBITFå ±
+	 * @param index ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹
+	 * @return å‡ºåŠ›æ–‡å­—åˆ—
 	 */
 	public static String getItfOutputString(FdbItfData fdbItfData, int index) {
 		String data = fdbItfData.getDataItf().get(index);
