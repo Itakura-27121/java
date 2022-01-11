@@ -21,10 +21,10 @@ import jp.co.toho.batchfdb.BatchFdbPropertiesLoader;
 import jp.co.toho.util.UtilityCompare;
 
 /**
- * ã‚¨ã‚¯ã‚»ãƒ«ã®ã‚»ãƒ«ä½ç½®æƒ…å ±ã‚’ä¿æŒã™ã‚‹ã‚¯ãƒ©ã‚¹
+ * ƒGƒNƒZƒ‹‚ÌƒZƒ‹ˆÊ’uî•ñ‚ğ•Û‚·‚éƒNƒ‰ƒX
  *
  * @author ikematsu
- * @version Rev 21.5.10 No.244 é£Ÿã®å®‰å¿ƒã§è¦æ ¼æ›¸ã®DLãŒã§ããªã„ by tamura
+ * @version Rev 21.5.10 No.244 H‚ÌˆÀS‚Å‹KŠi‘‚ÌDL‚ª‚Å‚«‚È‚¢ by tamura
  */
 class ExcelCellPoint extends Point {
 	private static final long serialVersionUID = 1L;
@@ -45,43 +45,43 @@ class ExcelCellPoint extends Point {
 
 
 /**
- * ï¾’ï¾†ï½­ï½°åˆ¥å•†å“æƒ…å ±ã®ã‚¨ã‚¯ã‚»ãƒ«ã‚’å‡ºåŠ›ã™ã‚‹ã‚¯ãƒ©ã‚¹ã€‚
+ * ÒÆ­°•Ê¤•iî•ñ‚ÌƒGƒNƒZƒ‹‚ğo—Í‚·‚éƒNƒ‰ƒXB
  *
  * @author ikematsu
  */
 public class RecipeOriginPriceOutputExcel extends BaseOutputExcel {
 
-	// â—†â—†â—†ãƒ‡ãƒ¼ã‚¿å–å¾—ç”¨åˆ— æ–‡å­—åˆ—è¨­å®š(é …ç›®è¨­å®šã‚·ãƒ¼ãƒˆç”¨)
-	/** é …ç›®è¨­å®šè¨˜è¿°ç®‡æ‰€(åˆ—)ï¼šãƒ˜ãƒƒãƒ€ãƒ‡ãƒ¼ã‚¿å‡ºåŠ›åˆ— */
+	// ŸŸŸƒf[ƒ^æ“¾—p—ñ •¶š—ñİ’è(€–Úİ’èƒV[ƒg—p)
+	/** €–Úİ’è‹Lq‰ÓŠ(—ñ)Fƒwƒbƒ_ƒf[ƒ^o—Í—ñ */
 	private final String COL_SETTING_HEADER_DATE_OUTPUT_COL = "B";
-	/** é …ç›®è¨­å®šè¨˜è¿°ç®‡æ‰€(åˆ—)ï¼šãƒ˜ãƒƒãƒ€ãƒ‡ãƒ¼ã‚¿å‡ºåŠ›è¡Œ */
+	/** €–Úİ’è‹Lq‰ÓŠ(—ñ)Fƒwƒbƒ_ƒf[ƒ^o—Ís */
 	private final String COL_SETTING_HEADER_DATE_OUTPUT_ROW = "C";
-	/** é …ç›®è¨­å®šè¨˜è¿°ç®‡æ‰€(åˆ—):JOINå¯¾è±¡ãƒ†ãƒ¼ãƒ–ãƒ«åç§°è¨˜è¼‰STARTåˆ— **/
+	/** €–Úİ’è‹Lq‰ÓŠ(—ñ):JOIN‘ÎÛƒe[ƒuƒ‹–¼Ì‹LÚSTART—ñ **/
 	private final String COL_SET_START_JOIN_TBL_NAME = "E";
-	/** é …ç›®è¨­å®šè¨˜è¿°ç®‡æ‰€(åˆ—)ï¼šæ˜ç´°ãƒ‡ãƒ¼ã‚¿é …ç›®å */
+	/** €–Úİ’è‹Lq‰ÓŠ(—ñ)F–¾×ƒf[ƒ^€–Ú–¼ */
 	private final String COL_SETTING_MEISAI_DATE_ITEM_NAME = "F";
-	/** é …ç›®è¨­å®šè¨˜è¿°ç®‡æ‰€(è¡Œ)ï¼šå–å¾—å¯¾è±¡é …ç›®STARTä½ç½® **/
+	/** €–Úİ’è‹Lq‰ÓŠ(s)Fæ“¾‘ÎÛ€–ÚSTARTˆÊ’u **/
 	private final int ROW_SET_START_DETAIL = 19;
-	/** æ˜ç´°å‡ºåŠ›æœ€çµ‚è¡Œ(éè¡¨ç¤ºéƒ¨å«ã‚€) */
+	/** –¾×o—ÍÅIs(”ñ•\¦•”ŠÜ‚Ş) */
 	private final String COL_SETTING_LAST_DATA_NOT_DSPLAY_COL = "AX";
-	/** é …ç›®è¨­å®šè¨˜è¿°ç®‡æ‰€(åˆ—)ï¼šã‚¹ã‚¿ãƒ¼ãƒˆæƒ…å ±è¨˜å…¥åˆ— */
+	/** €–Úİ’è‹Lq‰ÓŠ(—ñ)FƒXƒ^[ƒgî•ñ‹L“ü—ñ */
 	private final String COL_SETTING_START_INFO = "I";
-	/** é …ç›®è¨­å®šè¨˜è¿°ç®‡æ‰€(åˆ—)ï¼šæ˜ç´°ãƒ‡ãƒ¼ã‚¿å‡ºåŠ›åˆ— */
+	/** €–Úİ’è‹Lq‰ÓŠ(—ñ)F–¾×ƒf[ƒ^o—Í—ñ */
 	private final String COL_SETTING_MEISAI_DATE_OUTPUT_COL = "G";
-	/**  é …ç›®è¨­å®šè¨˜è¿°ç®‡æ‰€(åˆ—):åŸä¾¡(ã‚¿ã‚¤ãƒˆãƒ«)*/
+	/**  €–Úİ’è‹Lq‰ÓŠ(—ñ):Œ´‰¿(ƒ^ƒCƒgƒ‹)*/
 	private final String COL_SETTING_TITLE_COST_SUM_COL = "Q";
-	/**  é …ç›®è¨­å®šè¨˜è¿°ç®‡æ‰€(åˆ—):åŸä¾¡(æ˜ç´°)*/
+	/**  €–Úİ’è‹Lq‰ÓŠ(—ñ):Œ´‰¿(–¾×)*/
 	private final String COL_SETTING_DATA_COST_PER_COL = "T";
-	// â—†â—†â—†(é …ç›®è¨­å®šã‚·ãƒ¼ãƒˆç”¨)ã€€ã“ã“ã¾ã§
+	// ŸŸŸ(€–Úİ’èƒV[ƒg—p)@‚±‚±‚Ü‚Å
 
-	// â—†â—†â—†ãƒ‡ãƒ¼ã‚¿è¨­å®šç”¨åˆ— æ–‡å­—åˆ—è¨­å®š(æ˜ç´°ã‚·ãƒ¼ãƒˆç”¨)
-	/** æ˜ç´°æƒ…å ±è¡¨ç¤ºé–‹å§‹è¡Œ */
+	// ŸŸŸƒf[ƒ^İ’è—p—ñ •¶š—ñİ’è(–¾×ƒV[ƒg—p)
+	/** –¾×î•ñ•\¦ŠJns */
 	private String posRowDataStart;
-	/** æ˜ç´°å‡ºåŠ›æœ€çµ‚è¡Œ(è¡¨ç¤ºéƒ¨) */
+	/** –¾×o—ÍÅIs(•\¦•”) */
 	private final String COL_SETTING_LAST_DATA_COL = "Y";
 
-	// çµåˆç”¨ã®ã‚»ãƒ«ã‚¹ã‚¿ã‚¤ãƒ«é©ç”¨åˆ—åè¨­å®š
-	/** æ˜ç´°è¡Œ */
+	// Œ‹‡—p‚ÌƒZƒ‹ƒXƒ^ƒCƒ‹“K—p—ñ–¼İ’è
+	/** –¾×s */
 	private final String COL_MEISAI_JOIN_END_1 = "D";
 	private final String COL_MEISAI_JOIN_STA_2 = "E";
 	private final String COL_MEISAI_JOIN_END_2 = "I";
@@ -96,64 +96,64 @@ public class RecipeOriginPriceOutputExcel extends BaseOutputExcel {
 	private final String COL_MEISAI_JOIN_STA_7 = "V";
 	private final String COL_MEISAI_JOIN_END_COST = "S";
 
-	/** ï½±ï¾šï¾™ï½¹ï¾ï¾è¡Œ(æœ€çµ‚è¡Œ) */
+	/** ±ÚÙ¹Şİs(ÅIs) */
 	private final String COL_ALERGEN_LAST_JOIN_STA = "F";
 
-	// â—†â—†â—†(æ˜ç´°ã‚·ãƒ¼ãƒˆç”¨)ã€€ã“ã“ã¾ã§
+	// ŸŸŸ(–¾×ƒV[ƒg—p)@‚±‚±‚Ü‚Å
 
-	/** é …ç›®è¨­å®šè¨˜è¿°ç®‡æ‰€(è¡Œ)ï¼šé£Ÿææƒ…å ±é–‹å§‹è¡Œ */
+	/** €–Úİ’è‹Lq‰ÓŠ(s)FHŞî•ñŠJns */
 	private final int ROW_SETTING_FOOD_INFO_START = 14;
-	/** é …ç›®è¨­å®šè¨˜è¿°ç®‡æ‰€(è¡Œ)ï¼šé£Ÿææƒ…å ±çµ‚äº†è¡Œ */
+	/** €–Úİ’è‹Lq‰ÓŠ(s)FHŞî•ñI—¹s */
 	private final int ROW_SETTING_FOOD_INFO_END = 370;
 
 
-	/** é …ç›®è¨˜è¼‰é–‹å§‹ä½ç½®(ï½±ï¾šï¾™ï½¹ï¾ï¾æƒ…å ±) */
-	// æ˜ç´°æœ€çµ‚è¡Œã‚ˆã‚Š3è¡Œã‚ã‘ã‚‹
+	/** €–Ú‹LÚŠJnˆÊ’u(±ÚÙ¹Şİî•ñ) */
+	// –¾×ÅIs‚æ‚è3s‚ ‚¯‚é
 	private final int ROW_SETTING_ALERGEN_INFO = 3;
 
-	/** ãƒ˜ãƒƒãƒ€è¡¨ç¤ºä½ç½®ï¼šãƒ¡ãƒ‹ãƒ¥ãƒ¼å */
+	/** ƒwƒbƒ_•\¦ˆÊ’uFƒƒjƒ…[–¼ */
 	private ExcelCellPoint posHeaderMenuName;
-	/** ãƒ˜ãƒƒãƒ€è¡¨ç¤ºä½ç½®ï¼šé–‹å§‹æ—¥ */
+	/** ƒwƒbƒ_•\¦ˆÊ’uFŠJn“ú */
 	private ExcelCellPoint posHeaderStartDay;
-	/** ãƒ˜ãƒƒãƒ€è¡¨ç¤ºä½ç½®ï¼šçµ‚å£²æ—¥ */
+	/** ƒwƒbƒ_•\¦ˆÊ’uFI”„“ú */
 	private ExcelCellPoint posHeaderEndDay;
-	/** ãƒ˜ãƒƒãƒ€è¡¨ç¤ºä½ç½®ï¼šå£²ä¾¡ */
+	/** ƒwƒbƒ_•\¦ˆÊ’uF”„‰¿ */
 	private ExcelCellPoint posHeaderPrice;
-	/** ãƒ˜ãƒƒãƒ€è¡¨ç¤ºä½ç½®ï¼šåŸä¾¡(ï¾ï½½ï¾€) */
+	/** ƒwƒbƒ_•\¦ˆÊ’uFŒ´‰¿(Ï½À) */
 	private ExcelCellPoint posHeaderCost;
-	/** ãƒ˜ãƒƒãƒ€è¡¨ç¤ºä½ç½®ï¼šåŸä¾¡ç‡ */
+	/** ƒwƒbƒ_•\¦ˆÊ’uFŒ´‰¿—¦ */
 	private ExcelCellPoint posHeaderCostPer;
 
-	/** ã‚»ãƒ«ã‚¹ã‚¿ã‚¤ãƒ«(æ˜ç´°è¡Œ) */
+	/** ƒZƒ‹ƒXƒ^ƒCƒ‹(–¾×s) */
 	private HSSFCellStyle cellStyleDetail;
 
-	/** æ˜ç´°è¡¨ç¤ºä½ç½®ãƒ»å•†å“ã‚³ãƒ¼ãƒ‰ */
+	/** –¾×•\¦ˆÊ’uE¤•iƒR[ƒh */
 	private String posDetailItemCd;
-	/** æ˜ç´°è¡¨ç¤ºä½ç½®ãƒ»å•†å“å */
+	/** –¾×•\¦ˆÊ’uE¤•i–¼ */
 	private String posDetailItemName;
-	/** æ˜ç´°è¡¨ç¤ºä½ç½®ãƒ»ãƒ¡ãƒ¼ã‚«ãƒ¼ */
+	/** –¾×•\¦ˆÊ’uEƒ[ƒJ[ */
 	private String posDetailMakerName;
-	/** æ˜ç´°è¡¨ç¤ºä½ç½®ãƒ»å˜ä¾¡ */
+	/** –¾×•\¦ˆÊ’uE’P‰¿ */
 	private String posDetailPrice;
-	/** æ˜ç´°è¡¨ç¤ºä½ç½®ãƒ»ä½¿ç”¨é‡ */
+	/** –¾×•\¦ˆÊ’uEg—p—Ê */
 	private String posDetailCnt;
-	/** ãƒ˜ãƒƒãƒ€è¡¨ç¤ºä½ç½®ï¼šä½¿ç”¨é‡(å˜ä½) */
+	/** ƒwƒbƒ_•\¦ˆÊ’uFg—p—Ê(’PˆÊ) */
 	private String posDetailCntTani;
-	/** æ˜ç´°è¡¨ç¤ºä½ç½®ãƒ»åŸä¾¡ */
+	/** –¾×•\¦ˆÊ’uEŒ´‰¿ */
 	private String posDetailCost;
 
-	/** é£Ÿææƒ…å ±è¡¨ç¤ºåˆ—ä¿æŒãƒãƒƒãƒ— */
+	/** HŞî•ñ•\¦—ñ•Ûƒ}ƒbƒv */
 	private Map<String, String> posColMapFoodData = new HashMap<String, String>();
 
-	/** ãƒ‡ãƒ¼ã‚¿å‡ºåŠ›æœ€çµ‚è¡Œ */
+	/** ƒf[ƒ^o—ÍÅIs */
 	private long cellLastRow;
 
 	/**
-	 * ãƒ‡ãƒ¼ã‚¿ã‚’å…ƒã«Excelå‡ºåŠ›ã‚’è¡Œã†ã€‚
+	 * ƒf[ƒ^‚ğŒ³‚ÉExcelo—Í‚ğs‚¤B
 	 *
-	 * @param fileTemplate ãƒ†ãƒ³ãƒ—ãƒ¬ãƒ¼ãƒˆãƒ•ã‚¡ã‚¤ãƒ«å
-	 * @param recipeArg å¼•æ•°
-	 * @param recipeDataList FDBæƒ…å ±ä¿æŒãƒªã‚¹ãƒˆ
+	 * @param fileTemplate ƒeƒ“ƒvƒŒ[ƒgƒtƒ@ƒCƒ‹–¼
+	 * @param recipeArg ˆø”
+	 * @param recipeDataList FDBî•ñ•ÛƒŠƒXƒg
 	 * @throws Exception
 	 * @author y.ikematsu
 	 */
@@ -162,27 +162,27 @@ public class RecipeOriginPriceOutputExcel extends BaseOutputExcel {
 				 								 List<RecipeOriginPriceFDBData> recipeDataList
 				 								) throws Exception {
 
-		// ã‚¤ãƒ™ãƒ³ãƒˆãƒ­ã‚°
-		BaseLogging.eventlog("â—†â—†â—†Excelå‡ºåŠ›é–‹å§‹");
+		// ƒCƒxƒ“ƒgƒƒO
+		BaseLogging.eventlog("ŸŸŸExcelo—ÍŠJn");
 
-		// ãƒ†ãƒ³ãƒ—ãƒ¬ãƒ¼ãƒˆãƒ•ã‚¡ã‚¤ãƒ«ãƒ­ãƒ¼ãƒ‰
+		// ƒeƒ“ƒvƒŒ[ƒgƒtƒ@ƒCƒ‹ƒ[ƒh
 		HSSFWorkbook workbook = this.loadTemplate(fileTemplate, BatchFdbPropertiesLoader.getTemplateFilePath());
 
-		// æ›¸è¾¼ã¿ä½ç½®æƒ…å ±ã®å–å¾—
+		// ‘‚İˆÊ’uî•ñ‚Ìæ“¾
 		getDisplayPositionInfo(workbook.getSheetAt(1));
 
-		// ã‚»ãƒ«ã‚¹ã‚¿ã‚¤ãƒ«æƒ…å ±ã®å–å¾—
+		// ƒZƒ‹ƒXƒ^ƒCƒ‹î•ñ‚Ìæ“¾
 		getRowCellStyle(workbook, workbook.getSheetAt(0));
 
-		// ãƒ˜ãƒƒãƒ€æƒ…å ±æ›¸è¾¼ã¿
+		// ƒwƒbƒ_î•ñ‘‚İ
 		writeData(workbook.getSheetAt(0), recipeArg, recipeDataList, workbook.getSheetAt(1));
 
-		// å°åˆ·ç¯„å›²è¨­å®š
+		// ˆóü”ÍˆÍİ’è
 		if(cellLastRow > 58){
 			workbook.setPrintArea(0, "$A$1:$Y$" + cellLastRow);
 		}
 
-		// ãƒ•ã‚¡ã‚¤ãƒ«å‡ºåŠ›
+		// ƒtƒ@ƒCƒ‹o—Í
 		OutputStream outputStream = null;
 		try {
 			outputStream = new BufferedOutputStream(new FileOutputStream(recipeArg.getOutputPath()));
@@ -193,18 +193,18 @@ public class RecipeOriginPriceOutputExcel extends BaseOutputExcel {
 			}
 		}
 
-		//ã‚¤ãƒ™ãƒ³ãƒˆãƒ­ã‚°
-		BaseLogging.eventlog("Excelå‡ºåŠ›çµ‚äº†");
+		//ƒCƒxƒ“ƒgƒƒO
+		BaseLogging.eventlog("Excelo—ÍI—¹");
 	}
 
 	/**
-	 * æŒ‡å®šã‚·ãƒ¼ãƒˆã‹ã‚‰è¡¨ç¤ºä½ç½®æƒ…å ±ã‚’å–å¾—ã™ã‚‹ã€‚
+	 * w’èƒV[ƒg‚©‚ç•\¦ˆÊ’uî•ñ‚ğæ“¾‚·‚éB
 	 *
 	 * @param sheet
 	 * @author y.ikematsu
 	 */
 	public void getDisplayPositionInfo(HSSFSheet sheet) {
-		// ãƒ˜ãƒƒãƒ€æ›¸è¾¼ä½ç½®æƒ…å ±å–å¾—
+		// ƒwƒbƒ_‘ˆÊ’uî•ñæ“¾
 		this.posHeaderMenuName = new ExcelCellPoint(this.getCell(sheet, COL_SETTING_HEADER_DATE_OUTPUT_COL, 2).toString(), (int)this.getCell(sheet, COL_SETTING_HEADER_DATE_OUTPUT_ROW, 2).getNumericCellValue());
 		this.posHeaderStartDay = new ExcelCellPoint(this.getCell(sheet, COL_SETTING_HEADER_DATE_OUTPUT_COL, 3).toString(), (int)this.getCell(sheet, COL_SETTING_HEADER_DATE_OUTPUT_ROW, 3).getNumericCellValue());
 		this.posHeaderEndDay   = new ExcelCellPoint(this.getCell(sheet, COL_SETTING_HEADER_DATE_OUTPUT_COL, 4).toString(), (int)this.getCell(sheet, COL_SETTING_HEADER_DATE_OUTPUT_ROW, 4).getNumericCellValue());
@@ -212,10 +212,10 @@ public class RecipeOriginPriceOutputExcel extends BaseOutputExcel {
 		this.posHeaderCost     = new ExcelCellPoint(this.getCell(sheet, COL_SETTING_HEADER_DATE_OUTPUT_COL, 6).toString(), (int)this.getCell(sheet, COL_SETTING_HEADER_DATE_OUTPUT_ROW, 6).getNumericCellValue());
 		this.posHeaderCostPer  = new ExcelCellPoint(this.getCell(sheet, COL_SETTING_HEADER_DATE_OUTPUT_COL, 7).toString(), (int)this.getCell(sheet, COL_SETTING_HEADER_DATE_OUTPUT_ROW, 7).getNumericCellValue());
 
-		// æ˜ç´°æ›¸è¾¼ã¿é–‹å§‹ä½ç½®å–å¾—
+		// –¾×‘‚İŠJnˆÊ’uæ“¾
 		this.posRowDataStart = Integer.toString((int)this.getCell(sheet, COL_SETTING_START_INFO, 2).getNumericCellValue());
 
-		// å„ãƒ‡ãƒ¼ã‚¿ã®æ˜ç´°æ›¸è¾¼ã¿ä½ç½®å–å¾—
+		// Šeƒf[ƒ^‚Ì–¾×‘‚İˆÊ’uæ“¾
 		this.posDetailItemCd   	= this.getCell(sheet, COL_SETTING_MEISAI_DATE_OUTPUT_COL, 2).toString();
 		this.posDetailItemName 	= this.getCell(sheet, COL_SETTING_MEISAI_DATE_OUTPUT_COL, 3).toString();
 		this.posDetailMakerName = this.getCell(sheet, COL_SETTING_MEISAI_DATE_OUTPUT_COL, 4).toString();
@@ -224,33 +224,33 @@ public class RecipeOriginPriceOutputExcel extends BaseOutputExcel {
 		this.posDetailCost 		= this.getCell(sheet, COL_SETTING_MEISAI_DATE_OUTPUT_COL, 7).toString();
 		this.posDetailCntTani 	= this.getCell(sheet, COL_SETTING_MEISAI_DATE_OUTPUT_COL, 8).toString();
 
-		// FDBæƒ…å ±è¡¨ç¤ºä½ç½®å–å¾—
+		// FDBî•ñ•\¦ˆÊ’uæ“¾
 		String tempStr = "";
 		for (int i = ROW_SETTING_FOOD_INFO_START; i <= ROW_SETTING_FOOD_INFO_END; i++) {
 			tempStr = this.getCell(sheet, COL_SETTING_MEISAI_DATE_OUTPUT_COL, i).toString();
 			if (UtilityCompare.isEmpty(tempStr) == false) {
-				// è¡¨ç¤ºä½ç½®ã®å…¥åŠ›ãŒã‚ã‚‹é …ç›®ã®å ´åˆã€é …ç›®åã‚’ã‚­ãƒ¼å€¤ã¨ã—ã¦ãƒãƒƒãƒ—ã«è¿½åŠ ä¿å­˜
+				// •\¦ˆÊ’u‚Ì“ü—Í‚ª‚ ‚é€–Ú‚Ìê‡A€–Ú–¼‚ğƒL[’l‚Æ‚µ‚Äƒ}ƒbƒv‚É’Ç‰Á•Û‘¶
 				posColMapFoodData.put(this.getCell(sheet, COL_SETTING_MEISAI_DATE_ITEM_NAME, i).toString(), tempStr);
 			}
 		}
 	}
 
 	/**
-	 * ã‚»ãƒ«ã‚¹ã‚¿ã‚¤ãƒ«æƒ…å ±ã‚’å–å¾—ã™ã‚‹ã€‚
+	 * ƒZƒ‹ƒXƒ^ƒCƒ‹î•ñ‚ğæ“¾‚·‚éB
 	 *
 	 * @param workbook
 	 * @param sheet
 	 * @author y.ikematsu
 	 */
 	public void getRowCellStyle(HSSFWorkbook workbook, HSSFSheet sheet) {
-		// æŒ‡å®šã‚»ãƒ«ã®ã‚¹ã‚¿ã‚¤ãƒ«ã‚’å…ƒã«ã‚»ãƒ«ã‚¹ã‚¿ã‚¤ãƒ«ã®ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ã‚’ç”Ÿæˆ
-		//   â€»ã‚³ãƒ”ãƒ¼ã®ã¿ã§ã¯ã€ã‚³ãƒ”ãƒ¼å…ƒã‚»ãƒ«ã®ã‚¹ã‚¿ã‚¤ãƒ«å¤‰æ›´ãŒã‚³ãƒ”ãƒ¼å…ˆã«ã‚‚å½±éŸ¿ã™ã‚‹ãŸã‚
-		// æ•°é‡åˆ—ã®ã‚»ãƒ«ã‚’ï½ºï¾‹ï¾Ÿï½°å…ƒã¨ã—ã¦ä½¿ç”¨ã™ã‚‹
+		// w’èƒZƒ‹‚ÌƒXƒ^ƒCƒ‹‚ğŒ³‚ÉƒZƒ‹ƒXƒ^ƒCƒ‹‚ÌƒCƒ“ƒXƒ^ƒ“ƒX‚ğ¶¬
+		//   ¦ƒRƒs[‚Ì‚İ‚Å‚ÍAƒRƒs[Œ³ƒZƒ‹‚ÌƒXƒ^ƒCƒ‹•ÏX‚ªƒRƒs[æ‚É‚à‰e‹¿‚·‚é‚½‚ß
+		// ”—Ê—ñ‚ÌƒZƒ‹‚ğºËß°Œ³‚Æ‚µ‚Äg—p‚·‚é
 		this.cellStyleDetail = this.cloneCellStyle(workbook, this.getCell(sheet, COL_MEISAI_JOIN_END_COST, Integer.parseInt(this.posRowDataStart)).getCellStyle());
 	}
 
 	/**
-	 * ã‚»ãƒ«ã‚¹ã‚¿ã‚¤ãƒ«ã‚’æŒ‡å®šã—ã¦è¡Œã‚’ç”Ÿæˆã™ã‚‹
+	 * ƒZƒ‹ƒXƒ^ƒCƒ‹‚ğw’è‚µ‚Äs‚ğ¶¬‚·‚é
 	 *
 	 * @param sheet
 	 * @param rowNumber
@@ -263,7 +263,7 @@ public class RecipeOriginPriceOutputExcel extends BaseOutputExcel {
 	@SuppressWarnings("deprecation")
 	public void createRow(HSSFSheet sheet, int rowNumber, HSSFCellStyle style, String startRow, String endRow, String columnType) {
 		sheet.createRow(rowNumber);
-		// é–‹å§‹åˆ—ã¨çµ‚äº†åˆ—åã‚’ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹ã«å¤‰æ›
+		// ŠJn—ñ‚ÆI—¹—ñ–¼‚ğƒCƒ“ƒfƒbƒNƒX‚É•ÏŠ·
 		int colNumStart = 0;
 		int colNumEnd = 0;
 		int jCol;
@@ -277,12 +277,12 @@ public class RecipeOriginPriceOutputExcel extends BaseOutputExcel {
 				colNumEnd = i;
 			}
 		}
-		// é–‹å§‹åˆ—ã‹ã‚‰çµ‚äº†åˆ—ã¾ã§ã‚»ãƒ«ã‚¹ã‚¿ã‚¤ãƒ«ã‚’é©ç”¨
+		// ŠJn—ñ‚©‚çI—¹—ñ‚Ü‚ÅƒZƒ‹ƒXƒ^ƒCƒ‹‚ğ“K—p
 		for (int i = colNumStart; i <= colNumEnd; i++) {
 			this.getCell(sheet, BaseOutputExcel.colNameList[i], rowNumber).setCellStyle(style);
 		}
 		if(columnType.equals("Detail")){
-			// ã‚»ãƒ«ã‚’çµåˆã™ã‚‹(æ˜ç´°è¡Œ)
+			// ƒZƒ‹‚ğŒ‹‡‚·‚é(–¾×s)
 			this.joinCell(sheet, COL_SETTING_HEADER_DATE_OUTPUT_COL, rowNumber, COL_MEISAI_JOIN_END_1, rowNumber);
 			this.joinCell(sheet, COL_MEISAI_JOIN_STA_2, rowNumber, COL_MEISAI_JOIN_END_2, rowNumber);
 			this.joinCell(sheet, COL_MEISAI_JOIN_STA_3, rowNumber, COL_MEISAI_JOIN_END_3, rowNumber);
@@ -291,42 +291,42 @@ public class RecipeOriginPriceOutputExcel extends BaseOutputExcel {
 			this.joinCell(sheet, COL_MEISAI_JOIN_STA_6, rowNumber, COL_MEISAI_JOIN_END_6, rowNumber);
 			this.joinCell(sheet, COL_MEISAI_JOIN_STA_7, rowNumber, COL_SETTING_LAST_DATA_COL, rowNumber);
 		}else if(columnType.equals("Sum")){
-			// åŸä¾¡ç‡åˆè¨ˆè¡Œ
+			// Œ´‰¿—¦‡Œvs
 			this.joinCell(sheet, COL_MEISAI_JOIN_STA_5, rowNumber, COL_MEISAI_JOIN_END_COST, rowNumber);
 			this.joinCell(sheet, COL_MEISAI_JOIN_STA_6, rowNumber, COL_MEISAI_JOIN_END_6, rowNumber);
 		}else if(columnType.equals("Alergen")){
-			// ï½±ï¾šï¾™ï½¹ï¾ï¾è¡Œ
+			// ±ÚÙ¹Şİs
 			for(int i=1; i<24; i++){
 				jRow = i;
 				jCol = jRow + 1;
-				//â†“poi-3.6
+				//«poi-3.6
 				//sheet.addMergedRegion(new CellRangeAddress(rowNumber-1, rowNumber-1, jRow, jCol));
-				//â†“poi-3.0.2
+				//«poi-3.0.2
 				sheet.addMergedRegion(new Region(rowNumber-1, (short)jRow, rowNumber-1, (short)jCol));
 				i++;
 			}
 
 		}else if(columnType.equals("Alergen_Last")){
-			// ï½±ï¾šï¾™ï½¹ï¾ï¾æœ€çµ‚è¡Œ ã‚»ãƒ«çµåˆ
+			// ±ÚÙ¹ŞİÅIs ƒZƒ‹Œ‹‡
 			for(int i=1; i<5; i++){
 				jRow = i;
 				jCol = jRow + 1;
-				//â†“poi-3.6
+				//«poi-3.6
 				//sheet.addMergedRegion(new CellRangeAddress(rowNumber-1, rowNumber-1, jRow, jCol));
-				//â†“poi-3.0.2
+				//«poi-3.0.2
 				sheet.addMergedRegion(new Region(rowNumber-1, (short)jRow, rowNumber-1, (short)jCol));
 				i++;
 			}
 			this.joinCell(sheet, COL_ALERGEN_LAST_JOIN_STA, rowNumber, COL_SETTING_LAST_DATA_COL, rowNumber);
 		}else if(columnType.equals("comment")){
-			// ï½±ï¾šï¾™ï½¹ï¾ï¾æœ€çµ‚è¡Œ ç©ºç™½è¡Œã®çµåˆ
+			// ±ÚÙ¹ŞİÅIs ‹ó”’s‚ÌŒ‹‡
 			this.joinCell(sheet, COL_SETTING_HEADER_DATE_OUTPUT_COL, rowNumber, COL_SETTING_LAST_DATA_COL, rowNumber);
 		}
 	}
 
 
 	/**
-	 * æŒ‡å®šã‚·ãƒ¼ãƒˆã«æƒ…å ±ã‚’æ›¸ãè¾¼ã‚€ã€‚
+	 * w’èƒV[ƒg‚Éî•ñ‚ğ‘‚«‚ŞB
 	 *
 	 * @param sheet
 	 * @param recipeArg
@@ -340,8 +340,8 @@ public class RecipeOriginPriceOutputExcel extends BaseOutputExcel {
 						  List<RecipeOriginPriceFDBData> recipeDataList,
 						  HSSFSheet sheet_setting) throws Exception {
 		try {
-			// ãƒ˜ãƒƒãƒ€ã«æ›¸å‡ºã—
-			// å•†å“åã€å£²ä¾¡ã€åŸä¾¡ã€é–‹å§‹æ—¥ã€çµ‚äº†æ—¥ã€åŸä¾¡ç‡ ã‚’æ›¸ãå‡ºã™ã€‚åŠè£½å“ã®å ´åˆã€ï¾’ï¾†ï½­ï½°åç§°ãƒ»å£²ä¾¡ã®ã¿
+			// ƒwƒbƒ_‚É‘o‚µ
+			// ¤•i–¼A”„‰¿AŒ´‰¿AŠJn“úAI—¹“úAŒ´‰¿—¦ ‚ğ‘‚«o‚·B”¼»•i‚Ìê‡AÒÆ­°–¼ÌE”„‰¿‚Ì‚İ
 			int xIdx = 0;
 			int xCurRow = 0;
 			double xSumCost = 0;
@@ -349,36 +349,36 @@ public class RecipeOriginPriceOutputExcel extends BaseOutputExcel {
 			int halfFlg = 0;
 			for (RecipeOriginPriceFDBData recipeData : recipeDataList) {
 				if(xIdx == 0){
-					//ã€€ï¾’ï¾†ï½­ï½°åç§°
+					//@ÒÆ­°–¼Ì
 					this.getCell(sheet, this.posHeaderMenuName.getColName(), this.posHeaderMenuName.getRowIndex()).setCellValue(new HSSFRichTextString(recipeData.getMenuName()));
 					if(recipeData.getHalfFlg() == 0){
-						// ãƒ˜ãƒƒãƒ€ãƒ‡ãƒ¼ã‚¿ã®æ›¸å‡ºã—
+						// ƒwƒbƒ_ƒf[ƒ^‚Ì‘o‚µ
 						this.getCell(sheet, this.posHeaderStartDay.getColName(), this.posHeaderStartDay.getRowIndex()).setCellValue(new HSSFRichTextString(recipeData.getStartDate()));
 						this.getCell(sheet, this.posHeaderEndDay.getColName(), this.posHeaderEndDay.getRowIndex()).setCellValue(new HSSFRichTextString(recipeData.getEndDate()));
 						this.getCell(sheet, this.posHeaderPrice.getColName(), this.posHeaderPrice.getRowIndex()).setCellValue(new HSSFRichTextString(String.valueOf(recipeData.getSellPrice())));
 						this.getCell(sheet, this.posHeaderCost.getColName(), this.posHeaderCost.getRowIndex()).setCellValue(new HSSFRichTextString(String.valueOf(recipeData.getCost())));
 						this.getCell(sheet, this.posHeaderCostPer.getColName(), this.posHeaderCostPer.getRowIndex()).setCellValue(new HSSFRichTextString(String.valueOf(recipeData.getCostPercent()) + "%"));
 					}else{
-						// åŠè£½å“ã®å ´åˆã¯ã€å£²ä¾¡ã®ã¿å‡ºåŠ›
-						this.getCell(sheet, this.posHeaderStartDay.getColName(), this.posHeaderStartDay.getRowIndex()).setCellValue(new HSSFRichTextString("â€•"));
-						this.getCell(sheet, this.posHeaderEndDay.getColName(), this.posHeaderEndDay.getRowIndex()).setCellValue(new HSSFRichTextString("â€•"));
+						// ”¼»•i‚Ìê‡‚ÍA”„‰¿‚Ì‚İo—Í
+						this.getCell(sheet, this.posHeaderStartDay.getColName(), this.posHeaderStartDay.getRowIndex()).setCellValue(new HSSFRichTextString("\"));
+						this.getCell(sheet, this.posHeaderEndDay.getColName(), this.posHeaderEndDay.getRowIndex()).setCellValue(new HSSFRichTextString("\"));
 						this.getCell(sheet, this.posHeaderPrice.getColName(), this.posHeaderPrice.getRowIndex()).setCellValue(new HSSFRichTextString(String.valueOf(recipeData.getCost())));
-						this.getCell(sheet, this.posHeaderCost.getColName(), this.posHeaderCost.getRowIndex()).setCellValue(new HSSFRichTextString("â€•"));
-						this.getCell(sheet, this.posHeaderCostPer.getColName(), this.posHeaderCostPer.getRowIndex()).setCellValue(new HSSFRichTextString("â€•"));
+						this.getCell(sheet, this.posHeaderCost.getColName(), this.posHeaderCost.getRowIndex()).setCellValue(new HSSFRichTextString("\"));
+						this.getCell(sheet, this.posHeaderCostPer.getColName(), this.posHeaderCostPer.getRowIndex()).setCellValue(new HSSFRichTextString("\"));
 					}
 
-					// å£²ä¾¡ã®ä¿å­˜(æœ€çµ‚è¡Œã§ä½¿ç”¨)
+					// ”„‰¿‚Ì•Û‘¶(ÅIs‚Åg—p)
 					Mst_price = recipeData.getSellPrice();
 					halfFlg = recipeData.getHalfFlg();
 				}
 
-				// æ˜ç´°è¡Œæ›¸å‡ºã—
+				// –¾×s‘o‚µ
 				int writeDataRow = Integer.parseInt(this.posRowDataStart) + xIdx;
 
-				// ã‚»ãƒ«ã‚¹ã‚¿ã‚¤ãƒ«è¨­å®š
+				// ƒZƒ‹ƒXƒ^ƒCƒ‹İ’è
 				this.createRow(sheet, writeDataRow, this.cellStyleDetail, COL_SETTING_HEADER_DATE_OUTPUT_COL, COL_SETTING_LAST_DATA_NOT_DSPLAY_COL, "Detail");
 
-				// æ˜ç´°è¡Œå‡ºåŠ›
+				// –¾×so—Í
 				this.getCell(sheet, this.posDetailItemCd, writeDataRow).setCellValue(new HSSFRichTextString(recipeData.getDisplayFoodCd()));
 				this.getCell(sheet, this.posDetailItemName, writeDataRow).setCellValue(new HSSFRichTextString(recipeData.getDisplayFoodName()));
 				this.getCell(sheet, this.posDetailMakerName, writeDataRow).setCellValue(new HSSFRichTextString(recipeData.getMakerName()));
@@ -386,76 +386,76 @@ public class RecipeOriginPriceOutputExcel extends BaseOutputExcel {
 				this.getCell(sheet, this.posDetailCnt, writeDataRow).setCellValue(new HSSFRichTextString(String.valueOf(recipeData.getCountString())));
 				this.getCell(sheet, this.posDetailCntTani, writeDataRow).setCellValue(new HSSFRichTextString(String.valueOf(recipeData.getTani())));
 
-				// åŸä¾¡ã®è¨ˆç®—(å˜ä¾¡Ã—ä½¿ç”¨é‡)
+				// Œ´‰¿‚ÌŒvZ(’P‰¿~g—p—Ê)
 				long cost = Math.round(recipeData.getItemCost());
 				this.getCell(sheet, this.posDetailCost, writeDataRow).setCellValue(new HSSFRichTextString (String.format("%1$, 3d", cost)));
 
-				// ï½±ï¾šï¾™ï½¹ï¾ï¾æƒ…å ±æ›¸ãå‡ºã—
+				// ±ÚÙ¹Şİî•ñ‘‚«o‚µ
 				for (String posColMapFoodDataKey : posColMapFoodData.keySet()) {
-					// æ›¸å‡ºã—ä½ç½®Mapã¨FDBæƒ…å ±Mapã®ã‚­ãƒ¼æ–‡å­—åˆ—ã¯ç­‰ã—ã„ã®ã§ã€ä¸€è‡´ã™ã‚‹ãƒ‡ãƒ¼ã‚¿å­˜åœ¨ã™ã‚‹å ´åˆã®ã¿æ›¸å‡ºã—å‡¦ç†ã‚’å®Ÿè¡Œ
+					// ‘o‚µˆÊ’uMap‚ÆFDBî•ñMap‚ÌƒL[•¶š—ñ‚Í“™‚µ‚¢‚Ì‚ÅAˆê’v‚·‚éƒf[ƒ^‘¶İ‚·‚éê‡‚Ì‚İ‘o‚µˆ—‚ğÀs
 					if (recipeData.getFdbInfoMap().containsKey(posColMapFoodDataKey) == true) {
 						this.getCell(sheet, posColMapFoodData.get(posColMapFoodDataKey), writeDataRow).setCellValue(new HSSFRichTextString(recipeData.getFdbInfoMap().get(posColMapFoodDataKey)));
 					}
 				}
-				// åŸä¾¡è¨ˆã®è¨ˆç®—
+				// Œ´‰¿Œv‚ÌŒvZ
 				xSumCost = xSumCost + cost;
-				// ã‚«ã‚¦ãƒ³ãƒˆã‚¢ãƒƒãƒ—
+				// ƒJƒEƒ“ƒgƒAƒbƒv
 				xIdx++;
 			}
 
-			// ç¾åœ¨è¡Œã‚’å–å¾—
+			// Œ»İs‚ğæ“¾
 			xCurRow = Integer.parseInt(this.posRowDataStart) + xIdx;
 
-			// ãƒ‡ãƒ¼ã‚¿å‡ºåŠ›æœ€çµ‚è¡Œã‚’è¨­å®šé …ç›®ã‚·ãƒ¼ãƒˆã«è¨˜è¼‰(ç¾åœ¨è¡Œ-1)
+			// ƒf[ƒ^o—ÍÅIs‚ğİ’è€–ÚƒV[ƒg‚É‹LÚ(Œ»İs-1)
 			this.getCell(sheet_setting, COL_SETTING_START_INFO, 9).setCellValue(new HSSFRichTextString(String.valueOf(xCurRow-1)));
 
-			// ã‚»ãƒ«ã‚¹ã‚¿ã‚¤ãƒ«è¨­å®š
+			// ƒZƒ‹ƒXƒ^ƒCƒ‹İ’è
 			this.createRow(sheet, xCurRow, this.cellStyleDetail, COL_SETTING_TITLE_COST_SUM_COL, COL_MEISAI_JOIN_END_6, "Sum");
-			this.getCell(sheet, COL_SETTING_TITLE_COST_SUM_COL , xCurRow).setCellValue(new HSSFRichTextString("åŸä¾¡è¨ˆ"));
+			this.getCell(sheet, COL_SETTING_TITLE_COST_SUM_COL , xCurRow).setCellValue(new HSSFRichTextString("Œ´‰¿Œv"));
 			this.getCell(sheet, COL_SETTING_DATA_COST_PER_COL, xCurRow).setCellValue(new HSSFRichTextString(String.valueOf(xSumCost)));
 
-			// 1è¡Œé€²ã‚ã‚‹
+			// 1si‚ß‚é
 			xCurRow++;
 			this.createRow(sheet, xCurRow, this.cellStyleDetail, COL_SETTING_TITLE_COST_SUM_COL, COL_MEISAI_JOIN_END_6, "Sum");
-			this.getCell(sheet, COL_SETTING_TITLE_COST_SUM_COL , xCurRow).setCellValue(new HSSFRichTextString("åŸä¾¡ç‡"));
+			this.getCell(sheet, COL_SETTING_TITLE_COST_SUM_COL , xCurRow).setCellValue(new HSSFRichTextString("Œ´‰¿—¦"));
 
-			// åŸä¾¡ç‡ã®ç®—å‡º
+			// Œ´‰¿—¦‚ÌZo
 			if(halfFlg == 0){
 				double costPer = (xSumCost / Mst_price) * 100;
 				costPer = Math.ceil(costPer);
 				this.getCell(sheet, COL_SETTING_DATA_COST_PER_COL, xCurRow).setCellValue(new HSSFRichTextString(String.valueOf(costPer)));
 			}else{
-				this.getCell(sheet, COL_SETTING_DATA_COST_PER_COL, xCurRow).setCellValue(new HSSFRichTextString("â€•"));
+				this.getCell(sheet, COL_SETTING_DATA_COST_PER_COL, xCurRow).setCellValue(new HSSFRichTextString("\"));
 			}
 
 
-			// ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼æƒ…å ±ã®è¨˜è¼‰
-			// æœ€çµ‚è¡Œã‚ˆã‚Šã‚¹ãƒšãƒ¼ã‚¹3è¡Œã‚ã‘ã‚‹
-			// ã‚³ãƒ¡ãƒ³ãƒˆéƒ¨
+			// ƒAƒŒƒ‹ƒM[î•ñ‚Ì‹LÚ
+			// ÅIs‚æ‚èƒXƒy[ƒX3s‚ ‚¯‚é
+			// ƒRƒƒ“ƒg•”
 			xCurRow = xCurRow + ROW_SETTING_ALERGEN_INFO;
 
-			// ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼æƒ…å ±è¨˜è¼‰ä½ç½®ã‚’è¨­å®šã‚·ãƒ¼ãƒˆã«è¨˜è¼‰
+			// ƒAƒŒƒ‹ƒM[î•ñ‹LÚˆÊ’u‚ğİ’èƒV[ƒg‚É‹LÚ
 			this.getCell(sheet_setting, COL_SETTING_START_INFO, 7).setCellValue(new HSSFRichTextString(String.valueOf(xCurRow)));
 
 			this.createRow(sheet, xCurRow, this.cellStyleDetail, COL_SETTING_HEADER_DATE_OUTPUT_COL, COL_SETTING_LAST_DATA_COL, "comment");
 			this.getCell(sheet, COL_SETTING_HEADER_DATE_OUTPUT_COL , xCurRow).setCellValue(new HSSFRichTextString("comment"));
 
-			// 1è¡Œé€²ã‚ã‚‹
+			// 1si‚ß‚é
 			for(int i=0; i<4; i++){
-				// ï½±ï¾šï¾™ï½¹ï¾ï¾æƒ…å ±è¡Œã‚»ãƒ«ã‚¹ã‚¿ã‚¤ãƒ«è¨­å®š
-				// ä¸€è¡Œé€²ã‚ã‚‹
+				// ±ÚÙ¹Şİî•ñsƒZƒ‹ƒXƒ^ƒCƒ‹İ’è
+				// ˆêsi‚ß‚é
 				xCurRow++;
 				this.createRow(sheet, xCurRow, this.cellStyleDetail, COL_SETTING_HEADER_DATE_OUTPUT_COL, COL_SETTING_LAST_DATA_COL, "Alergen");
 			}
 
-			// ï½±ï¾šï¾™ï½¹ï¾ï¾æœ€çµ‚è¡Œã‚»ãƒ«ã‚¹ã‚¿ã‚¤ãƒ«è¨­å®š
+			// ±ÚÙ¹ŞİÅIsƒZƒ‹ƒXƒ^ƒCƒ‹İ’è
 			this.createRow(sheet, xCurRow+1, this.cellStyleDetail, COL_SETTING_HEADER_DATE_OUTPUT_COL, COL_SETTING_LAST_DATA_COL, "Alergen_Last");
 
 			cellLastRow = xCurRow + 2;
 
 		} catch (NumberFormatException e) {
 			e.printStackTrace();
-			// ã‚¨ãƒ©ãƒ¼ãƒ­ã‚°
+			// ƒGƒ‰[ƒƒO
 			BaseLogging.errorlog(BaseLogging.getErrorString(e, new Exception()));
 			throw new Exception(e.getMessage(), e);
 		}
@@ -463,50 +463,50 @@ public class RecipeOriginPriceOutputExcel extends BaseOutputExcel {
 
 
 	/**
-	 * Excelãƒ†ãƒ³ãƒ—ãƒ¬ãƒ¼ãƒˆã‚ˆã‚ŠJOINå¯¾è±¡ãƒ†ãƒ¼ãƒ–ãƒ«ã‚’å–å¾—ã™ã‚‹
+	 * Excelƒeƒ“ƒvƒŒ[ƒg‚æ‚èJOIN‘ÎÛƒe[ƒuƒ‹‚ğæ“¾‚·‚é
 	 *
-	 * @param fileTemplate ãƒ†ãƒ³ãƒ—ãƒ¬ãƒ¼ãƒˆãƒ•ã‚¡ã‚¤ãƒ«å
-	 * @param recipeArg å¼•æ•°
+	 * @param fileTemplate ƒeƒ“ƒvƒŒ[ƒgƒtƒ@ƒCƒ‹–¼
+	 * @param recipeArg ˆø”
 	 * @author y.ikematsu
-	 * @return JOINå¯¾è±¡ãƒ†ãƒ¼ãƒ–ãƒ«ãƒªã‚¹ãƒˆ
+	 * @return JOIN‘ÎÛƒe[ƒuƒ‹ƒŠƒXƒg
 	 * @throws Exception
 	 */
 	public List<String> getJoinTableNameFromTemplateFile(String fileTemplate, RecipeOriginPriceArguments recipeArg)throws Exception {
-		// è¿”ã‚Šå€¤åˆæœŸåŒ–
+		// •Ô‚è’l‰Šú‰»
 		List<String> joinTblName = new ArrayList<String>();
 
-		// ãƒ†ãƒ³ãƒ—ãƒ¬ãƒ¼ãƒˆãƒ•ã‚¡ã‚¤ãƒ«ãƒ­ãƒ¼ãƒ‰
+		// ƒeƒ“ƒvƒŒ[ƒgƒtƒ@ƒCƒ‹ƒ[ƒh
 		HSSFWorkbook workbook = this.loadTemplate(fileTemplate, BatchFdbPropertiesLoader.getTemplateFilePath());
 
-		// ãƒ†ãƒ³ãƒ—ãƒ¬ãƒ¼ãƒˆè¨˜è¼‰ã‚·ãƒ¼ãƒˆã®è¨­å®š
+		// ƒeƒ“ƒvƒŒ[ƒg‹LÚƒV[ƒg‚Ìİ’è
 		HSSFSheet templateSheet = workbook.getSheetAt(1);
 
-		// æ–‡å­—åˆ—ã®èª­ã¿è¾¼ã¿
+		// •¶š—ñ‚Ì“Ç‚İ‚İ
 		String getTblName = null;
 		String dataOutCell = null;
 		String tempTblName = null;
 		int xIdx = ROW_SET_START_DETAIL;
 
 		do {
-			// ã‚¹ã‚¿ãƒ¼ãƒˆåœ°ç‚¹ã‚ˆã‚Šã€ãƒ†ãƒ¼ãƒ–ãƒ«åç§°ã‚«ãƒ©ãƒ ã«ãƒ‡ãƒ¼ã‚¿ãŒãªããªã‚‹ã¾ã§ç¶šã‘ã‚‹
+			// ƒXƒ^[ƒg’n“_‚æ‚èAƒe[ƒuƒ‹–¼ÌƒJƒ‰ƒ€‚Éƒf[ƒ^‚ª‚È‚­‚È‚é‚Ü‚Å‘±‚¯‚é
 			getTblName = this.getCell(templateSheet, COL_SET_START_JOIN_TBL_NAME, xIdx).toString();
 
-			// å‡ºåŠ›æœ‰ç„¡ã®ãƒã‚§ãƒƒã‚¯
+			// o—Í—L–³‚Ìƒ`ƒFƒbƒN
 			dataOutCell = this.getCell(templateSheet, COL_SETTING_MEISAI_DATE_OUTPUT_COL, xIdx).toString();
 
-			// æ˜ç´°å‡ºåŠ›å¯¾è±¡é …ç›®ã‚«ãƒ©ãƒ ã«å…¥åŠ›ãŒã‚ã‚‹å ´åˆã®ã¿ã€ãƒ†ãƒ¼ãƒ–ãƒ«åç§°ã‚’å–å¾—ã™ã‚‹
+			// –¾×o—Í‘ÎÛ€–ÚƒJƒ‰ƒ€‚É“ü—Í‚ª‚ ‚éê‡‚Ì‚İAƒe[ƒuƒ‹–¼Ì‚ğæ“¾‚·‚é
 			if(!UtilityCompare.isEmpty(dataOutCell)){
-				// ãƒªã‚¹ãƒˆã«ãªã„ãƒ†ãƒ¼ãƒ–ãƒ«åãŒå–å¾—ã§ããŸã‚‰è¿½åŠ ã™ã‚‹
+				// ƒŠƒXƒg‚É‚È‚¢ƒe[ƒuƒ‹–¼‚ªæ“¾‚Å‚«‚½‚ç’Ç‰Á‚·‚é
 				if(UtilityCompare.isEmpty(tempTblName) || getTblName != tempTblName ){
-					// ãƒ†ãƒ¼ãƒ–ãƒ«åã®è¿½åŠ 
+					// ƒe[ƒuƒ‹–¼‚Ì’Ç‰Á
 					joinTblName.add(getTblName);
 
-					// å‰å›å–å¾—ã®ãƒ†ãƒ¼ãƒ–ãƒ«åã‚’ä¿å­˜
+					// ‘O‰ñæ“¾‚Ìƒe[ƒuƒ‹–¼‚ğ•Û‘¶
 					tempTblName = getTblName;
 				}
 			}
 
-			// ã‚«ã‚¦ãƒ³ãƒˆã‚¢ãƒƒãƒ—(æ¬¡ã®è¡Œã®ãƒã‚§ãƒƒã‚¯ã¸)
+			// ƒJƒEƒ“ƒgƒAƒbƒv(Ÿ‚Ìs‚Ìƒ`ƒFƒbƒN‚Ö)
 			xIdx++;
 
 		}while(!UtilityCompare.isEmpty(getTblName));
