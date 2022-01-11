@@ -11,57 +11,57 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * WM_FDBï¾’ï¾†ï½­ï½°å•†å“æƒ…å ±ã®ãƒ‡ãƒ¼ã‚¿ä¿æŒã‚¯ãƒ©ã‚¹
+ * WM_FDBÒÆ­°¤•iî•ñ‚Ìƒf[ƒ^•ÛƒNƒ‰ƒX
  *
  * @author Suzuki
- * @version Rev 21.5.10 No.244 é£Ÿã®å®‰å¿ƒã§è¦æ ¼æ›¸ã®DLãŒã§ããªã„ by tamura
+ * @version Rev 21.5.10 No.244 H‚ÌˆÀS‚Å‹KŠi‘‚ÌDL‚ª‚Å‚«‚È‚¢ by tamura
  */
 public class RecipeOriginPriceFDBData {
 
-	/** FDBæƒ…å ± */
+	/** FDBî•ñ */
 	private Map<String, String> fdbInfoMap = new HashMap<String, String>();
-	/** æ•°é‡ãƒ•ã‚©ãƒ¼ãƒãƒƒãƒˆ */
+	/** ”—ÊƒtƒH[ƒ}ƒbƒg */
 	private static DecimalFormat formatCount = new DecimalFormat("#.###");
 
-	/** ç‰¹å®šé£ŸæCD */
+	/** “Á’èHŞCD */
 	private String displayFoodCd;
-	/** ç‰¹å®šé£Ÿæå */
+	/** “Á’èHŞ–¼ */
 	private String displayFoodName;
-	/** æ•°é‡ */
+	/** ”—Ê */
 	private double count;
-	/** å˜ä¾¡ */
+	/** ’P‰¿ */
 	private double price;
-	/** å•†å“åŸä¾¡ */
+	/** ¤•iŒ´‰¿ */
 	private double itemCost;
-	/** ï¾’ï¾†ï½­ï½°åç§° */
+	/** ÒÆ­°–¼Ì */
 	private String menuName;
-	/** é–‹å§‹æ—¥ */
+	/** ŠJn“ú */
 	private String startDate;
-	/** çµ‚äº†æ—¥ */
+	/** I—¹“ú */
 	private String endDate;
-	/** å£²ä¾¡ */
+	/** ”„‰¿ */
 	private double sellPrice;
-	/** åŸä¾¡ */
+	/** Œ´‰¿ */
 	private double cost;
-	/** åŸä¾¡ç‡ */
+	/** Œ´‰¿—¦ */
 	private double costPercent;
-	/** ãƒ¡ãƒ¼ã‚«ãƒ¼CD */
+	/** ƒ[ƒJ[CD */
 	private String makerCD;
-	/** ãƒ¡ãƒ¼ã‚«ãƒ¼ãƒ—ãƒ©ã‚¤ãƒ™ãƒ¼ãƒˆCD */
+	/** ƒ[ƒJ[ƒvƒ‰ƒCƒx[ƒgCD */
 	private String makerPrivateCD;
-	/** å…±é€šå•†å“CD */
+	/** ‹¤’Ê¤•iCD */
 	private String commonProductCD;
-	/** å¤§åˆ†é¡ */
+	/** ‘å•ª—Ş */
 	private int bunrui;
-	/** åŸºæœ¬é£ŸæCD */
+	/** Šî–{HŞCD */
 	private String basicFoodCd;
-	/** é£ŸæCD */
+	/** HŞCD */
 	private String foodCd;
-	/** åŠè£½å“ï¾Œï¾—ï½¸ï¾ */
+	/** ”¼»•iÌ×¸Ş */
 	private int halfFlg;
-	/** ãƒ¡ãƒ¼ã‚«ãƒ¼å */
+	/** ƒ[ƒJ[–¼ */
 	private String makerName;
-	/** å˜ä½ */
+	/** ’PˆÊ */
 	private String tani;
 
 	/**
@@ -79,59 +79,59 @@ public class RecipeOriginPriceFDBData {
 	}
 
 	/**
-	 * ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	 * ƒRƒ“ƒXƒgƒ‰ƒNƒ^
 	 */
 	public RecipeOriginPriceFDBData() {
 
 	}
 
 	/**
-	 * FDBæƒ…å ±ã‚’ä¿æŒã™ã‚‹ResultSetã‹ã‚‰ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã‚’ä½œæˆã™ã‚‹ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	 * FDBî•ñ‚ğ•Û‚·‚éResultSet‚©‚çƒIƒuƒWƒFƒNƒg‚ğì¬‚·‚éƒRƒ“ƒXƒgƒ‰ƒNƒ^
 	 *
-	 * @param rs FDBæƒ…å ±ã‚’ä¿æŒã™ã‚‹ResultSet
+	 * @param rs FDBî•ñ‚ğ•Û‚·‚éResultSet
 	 * @throws SQLException
 	 */
 	public RecipeOriginPriceFDBData(ResultSet rs) throws SQLException {
 
-		setDisplayFoodCd  (rs.getString("ç‰¹å®šé£ŸæCD"));
-		setDisplayFoodName(rs.getString("ç‰¹å®šé£Ÿæå"));
-		setCount          (rs.getDouble("æ•°é‡"));
-		setPrice          (rs.getDouble("å˜ä¾¡"));
-		setMenuName       (rs.getString("ï¾’ï¾†ï½­ï½°åç§°"));
-		setStartDate      (rs.getString("é–‹å§‹æ—¥"));
-		setEndDate        (rs.getString("çµ‚äº†æ—¥"));
-		setSellPrice      (rs.getDouble("å£²ä¾¡"));
-		setCost           (rs.getDouble("åŸä¾¡"));
-		setCostPercent    (rs.getDouble("åŸä¾¡ç‡"));
-		setMakerCD        (rs.getString("ãƒ¡ãƒ¼ã‚«ãƒ¼ã‚³ãƒ¼ãƒ‰"));
-		setMakerPrivateCD (rs.getString("ãƒ¡ãƒ¼ã‚«ãƒ¼ãƒ—ãƒ©ã‚¤ãƒ™ãƒ¼ãƒˆã‚³ãƒ¼ãƒ‰"));
-		setCommonProductCD(rs.getString("å…±é€šå•†å“ã‚³ãƒ¼ãƒ‰"));
-		setBunrui		  (rs.getInt("å¤§åˆ†é¡CD"));
-		setBasicFoodCd    (rs.getString("åŸºæœ¬é£ŸæCD"));
-		setFoodCd         (rs.getString("é£ŸæCD"));
-		setHalfFlg        (rs.getInt("åŠè£½å“ï¾Œï¾—ï½¸ï¾"));
-		setMakerName      (rs.getString("ãƒ¡ãƒ¼ã‚«ãƒ¼åï¼ˆæ­£å¼ãƒ¡ãƒ¼ã‚«ãƒ¼åï¼‰"));
-		setItemCost       (rs.getDouble("å•†å“åŸä¾¡"));
-		setTani           (rs.getString("å˜ä½"));
+		setDisplayFoodCd  (rs.getString("“Á’èHŞCD"));
+		setDisplayFoodName(rs.getString("“Á’èHŞ–¼"));
+		setCount          (rs.getDouble("”—Ê"));
+		setPrice          (rs.getDouble("’P‰¿"));
+		setMenuName       (rs.getString("ÒÆ­°–¼Ì"));
+		setStartDate      (rs.getString("ŠJn“ú"));
+		setEndDate        (rs.getString("I—¹“ú"));
+		setSellPrice      (rs.getDouble("”„‰¿"));
+		setCost           (rs.getDouble("Œ´‰¿"));
+		setCostPercent    (rs.getDouble("Œ´‰¿—¦"));
+		setMakerCD        (rs.getString("ƒ[ƒJ[ƒR[ƒh"));
+		setMakerPrivateCD (rs.getString("ƒ[ƒJ[ƒvƒ‰ƒCƒx[ƒgƒR[ƒh"));
+		setCommonProductCD(rs.getString("‹¤’Ê¤•iƒR[ƒh"));
+		setBunrui		  (rs.getInt("‘å•ª—ŞCD"));
+		setBasicFoodCd    (rs.getString("Šî–{HŞCD"));
+		setFoodCd         (rs.getString("HŞCD"));
+		setHalfFlg        (rs.getInt("”¼»•iÌ×¸Ş"));
+		setMakerName      (rs.getString("ƒ[ƒJ[–¼i³®ƒ[ƒJ[–¼j"));
+		setItemCost       (rs.getDouble("¤•iŒ´‰¿"));
+		setTani           (rs.getString("’PˆÊ"));
 	}
 
 
 	/**
-	 * @return FDBæƒ…å ±
+	 * @return FDBî•ñ
 	 */
 	public Map<String, String> getFdbInfoMap() {
 		return fdbInfoMap;
 	}
 
 	/**
-	 * @param fdbInfoMap ã‚»ãƒƒãƒˆã™ã‚‹FDBæƒ…å ±
+	 * @param fdbInfoMap ƒZƒbƒg‚·‚éFDBî•ñ
 	 */
 	public void setFdbInfoMap(Map<String, String> fdbInfoMap) {
 		this.fdbInfoMap = fdbInfoMap;
 	}
 
 	/**
-	 * ResultSetã‹ã‚‰FDBæƒ…å ±ã‚’ã‚»ãƒƒãƒˆã™ã‚‹
+	 * ResultSet‚©‚çFDBî•ñ‚ğƒZƒbƒg‚·‚é
 	 *
 	 * @param rs
 	 * @param listTblName
@@ -139,414 +139,414 @@ public class RecipeOriginPriceFDBData {
 	 */
 	public void setFDBInfo(ResultSet rs, List<String> listTblName) throws SQLException{
 
-//		if (rs.getInt("ASPITä½¿ç”¨æœŸé–“ãƒ•ãƒ©ã‚°") != 1) {
-//			// ASPITä½¿ç”¨æœŸé–“å¤–ã®å ´åˆã€FDBãƒ‡ãƒ¼ã‚¿ã‚’å–å¾—ã—ãªã„
+//		if (rs.getInt("ASPITg—pŠúŠÔƒtƒ‰ƒO") != 1) {
+//			// ASPITg—pŠúŠÔŠO‚Ìê‡AFDBƒf[ƒ^‚ğæ“¾‚µ‚È‚¢
 //			return;
 //		}
 
 
-		// JOINå¯¾è±¡ãƒ†ãƒ¼ãƒ–ãƒ«ã«é …ç›®ã®ã‚ã‚‹ã‚‚ã®ã ã‘ã‚’å–å¾—ã™ã‚‹
+		// JOIN‘ÎÛƒe[ƒuƒ‹‚É€–Ú‚Ì‚ ‚é‚à‚Ì‚¾‚¯‚ğæ“¾‚·‚é
 		for (String tblName : listTblName) {
-			if(tblName.equals("M_FDBå•†å“æƒ…å ±_å•†å“åŸºæœ¬ä»–")){
+			if(tblName.equals("M_FDB¤•iî•ñ_¤•iŠî–{‘¼")){
 				/*******************************
-				 *         å•†å“åŸºæœ¬ä»–
+				 *         ¤•iŠî–{‘¼
 				 *******************************/
-				this.fdbInfoMap.put("ãƒ¡ãƒ¼ã‚«ãƒ¼ã‚³ãƒ¼ãƒ‰åŒºåˆ†"                                      , rs.getString("ãƒ¡ãƒ¼ã‚«ãƒ¼ã‚³ãƒ¼ãƒ‰åŒºåˆ†"));
-				this.fdbInfoMap.put("æƒ…å ±æä¾›è€…ï¼§ï¼¬ï¼®"                                        , rs.getString("æƒ…å ±æä¾›è€…ï¼§ï¼¬ï¼®"));
-				this.fdbInfoMap.put("æƒ…å ±å—é ˜è€…ï¼§ï¼¬ï¼®"                                        , rs.getString("æƒ…å ±å—é ˜è€…ï¼§ï¼¬ï¼®"));
-				this.fdbInfoMap.put("ãƒ¡ãƒ¼ã‚«ãƒ¼ã‚³ãƒ¼ãƒ‰ï¼ˆä»£è¡¨ãƒ¡ãƒ¼ã‚«ãƒ¼ã‚³ãƒ¼ãƒ‰ï¼‰"                    , rs.getString("ãƒ¡ãƒ¼ã‚«ãƒ¼ã‚³ãƒ¼ãƒ‰ï¼ˆä»£è¡¨ãƒ¡ãƒ¼ã‚«ãƒ¼ã‚³ãƒ¼ãƒ‰ï¼‰"));
-				this.fdbInfoMap.put("ï¼§ï¼´ï¼©ï¼®"                                                , rs.getString("ï¼§ï¼´ï¼©ï¼®"));
-				this.fdbInfoMap.put("æ¬¡ä¸‹ä½å±¤ï¼§ï¼´ï¼©ï¼®"                                        , rs.getString("æ¬¡ä¸‹ä½å±¤ï¼§ï¼´ï¼©ï¼®"));
-				this.fdbInfoMap.put("æ¬¡ä¸‹ä½å±¤ã‚¢ã‚¤ãƒ†ãƒ æ•°"                                      , rs.getString("æ¬¡ä¸‹ä½å±¤ã‚¢ã‚¤ãƒ†ãƒ æ•°"));
-				this.fdbInfoMap.put("æœ€ä¸‹ä½å±¤ï¼§ï¼´ï¼©ï¼®"                                        , rs.getString("æœ€ä¸‹ä½å±¤ï¼§ï¼´ï¼©ï¼®"));
-				this.fdbInfoMap.put("ä»¥å‰ã®ï¼§ï¼´ï¼©ï¼®"                                          , rs.getString("ä»¥å‰ã®ï¼§ï¼´ï¼©ï¼®"));
-				this.fdbInfoMap.put("ï¼ªï¼©ï¼£ï¼¦ï¼³ã‚³ãƒ¼ãƒ‰ï¼ˆæ¨™æº–åˆ†é¡ï¼‰"                            , rs.getString("ï¼ªï¼©ï¼£ï¼¦ï¼³ã‚³ãƒ¼ãƒ‰ï¼ˆæ¨™æº–åˆ†é¡ï¼‰"));
-				this.fdbInfoMap.put("GPCï¼ˆã‚°ãƒ­ãƒ¼ãƒãƒ«å•†å“åˆ†é¡ã‚³ãƒ¼ãƒ‰ï¼‰"                         , rs.getString("GPCï¼ˆã‚°ãƒ­ãƒ¼ãƒãƒ«å•†å“åˆ†é¡ã‚³ãƒ¼ãƒ‰ï¼‰"));
-				this.fdbInfoMap.put("åŒä¸€JANå­˜åœ¨æ•°"                                           , rs.getString("åŒä¸€JANå­˜åœ¨æ•°"));
-				this.fdbInfoMap.put("å•†å“ã‚³ãƒ¼ãƒ‰ç¨®åˆ¥"                                          , rs.getString("å•†å“ã‚³ãƒ¼ãƒ‰ç¨®åˆ¥"));
-				this.fdbInfoMap.put("ã‚½ãƒ¼ã‚¹ãƒãƒ¼ã‚­ãƒ³ã‚°ã®æœ‰ç„¡"                                  , rs.getString("ã‚½ãƒ¼ã‚¹ãƒãƒ¼ã‚­ãƒ³ã‚°ã®æœ‰ç„¡"));
-				this.fdbInfoMap.put("æ¨™æº–ãƒ»çŸ­ç¸®è­˜åˆ¥åŒºåˆ†"                                      , rs.getString("æ¨™æº–ãƒ»çŸ­ç¸®è­˜åˆ¥åŒºåˆ†"));
-				this.fdbInfoMap.put("å˜å“ï¼ˆå€‹è£…ï¼‰ãƒ»é›†åˆåŒ…è£…è­˜åˆ¥åŒºåˆ†"                          , rs.getString("å˜å“ï¼ˆå€‹è£…ï¼‰ãƒ»é›†åˆåŒ…è£…è­˜åˆ¥åŒºåˆ†"));
-				this.fdbInfoMap.put("å†…è¨³ãƒ¬ã‚³ãƒ¼ãƒ‰ã®æœ‰ç„¡åŒºåˆ†"                                  , rs.getString("å†…è¨³ãƒ¬ã‚³ãƒ¼ãƒ‰ã®æœ‰ç„¡åŒºåˆ†"));
-				this.fdbInfoMap.put("å†…è¨³ãƒ¬ã‚³ãƒ¼ãƒ‰ç™»éŒ²å®Œäº†ãƒ•ãƒ©ã‚°"                              , rs.getString("å†…è¨³ãƒ¬ã‚³ãƒ¼ãƒ‰ç™»éŒ²å®Œäº†ãƒ•ãƒ©ã‚°"));
-				this.fdbInfoMap.put("å•†å“ç¨®åˆ¥è­˜åˆ¥åŒºåˆ†"                                        , rs.getString("å•†å“ç¨®åˆ¥è­˜åˆ¥åŒºåˆ†"));
-				this.fdbInfoMap.put("å˜å“ï¼ˆå€‹è£…ï¼‰å…¥æ•°"                                        , rs.getString("å˜å“ï¼ˆå€‹è£…ï¼‰å…¥æ•°"));
-				this.fdbInfoMap.put("å†…å®¹é‡"                                                  , rs.getString("å†…å®¹é‡"));
-				this.fdbInfoMap.put("å†…å®¹é‡å˜ä½ã‚³ãƒ¼ãƒ‰"                                        , rs.getString("å†…å®¹é‡å˜ä½ã‚³ãƒ¼ãƒ‰"));
-				this.fdbInfoMap.put("å®¹å™¨å½¢æ…‹ã‚³ãƒ¼ãƒ‰ï¼ˆå†…å®¹ç‰©å®¹å™¨å½¢æ…‹ï¼‰"                        , rs.getString("å®¹å™¨å½¢æ…‹ã‚³ãƒ¼ãƒ‰ï¼ˆå†…å®¹ç‰©å®¹å™¨å½¢æ…‹ï¼‰"));
-				this.fdbInfoMap.put("å®¹å™¨å½¢æ…‹ã‚³ãƒ¼ãƒ‰ï¼ˆå¤–è£…å®¹å™¨å½¢æ…‹ï¼‰"                          , rs.getString("å®¹å™¨å½¢æ…‹ã‚³ãƒ¼ãƒ‰ï¼ˆå¤–è£…å®¹å™¨å½¢æ…‹ï¼‰"));
-				this.fdbInfoMap.put("ä¿å­˜æ™‚æ¸©åº¦å¸¯åŒºåˆ†"                                        , rs.getString("ä¿å­˜æ™‚æ¸©åº¦å¸¯åŒºåˆ†"));
-				this.fdbInfoMap.put("ä¿å­˜æ™‚æœ€é«˜æ¸©åº¦ï¼ˆâ„ƒï¼‰ï¼ˆãƒ¡ãƒ¼ã‚«ãƒ¼ï¼‰"                        , rs.getString("ä¿å­˜æ™‚æœ€é«˜æ¸©åº¦ï¼ˆâ„ƒï¼‰ï¼ˆãƒ¡ãƒ¼ã‚«ãƒ¼ï¼‰"));
-				this.fdbInfoMap.put("ä¿å­˜æ™‚æœ€ä½æ¸©åº¦ï¼ˆâ„ƒï¼‰ï¼ˆãƒ¡ãƒ¼ã‚«ãƒ¼ï¼‰"                        , rs.getString("ä¿å­˜æ™‚æœ€ä½æ¸©åº¦ï¼ˆâ„ƒï¼‰ï¼ˆãƒ¡ãƒ¼ã‚«ãƒ¼ï¼‰"));
-				this.fdbInfoMap.put("è³å‘³ãƒ»æ¶ˆè²»åŒºåˆ†"                                          , rs.getString("è³å‘³ãƒ»æ¶ˆè²»åŒºåˆ†"));
-				this.fdbInfoMap.put("å“è³ªä¿è¨¼æœŸé–“å€¤"                                          , rs.getString("å“è³ªä¿è¨¼æœŸé–“å€¤"));
-				this.fdbInfoMap.put("å“è³ªä¿è¨¼æœŸé–“å˜ä½ã‚³ãƒ¼ãƒ‰"                                  , rs.getString("å“è³ªä¿è¨¼æœŸé–“å˜ä½ã‚³ãƒ¼ãƒ‰"));
-				this.fdbInfoMap.put("å•†å“ã‚µã‚¤ã‚ºï¼œå¹…ï¼"                                        , rs.getString("å•†å“ã‚µã‚¤ã‚ºï¼œå¹…ï¼"));
-				this.fdbInfoMap.put("å•†å“ã‚µã‚¤ã‚ºï¼œé«˜ã•ï¼"                                      , rs.getString("å•†å“ã‚µã‚¤ã‚ºï¼œé«˜ã•ï¼"));
-				this.fdbInfoMap.put("å•†å“ã‚µã‚¤ã‚ºï¼œå¥¥è¡Œï¼"                                      , rs.getString("å•†å“ã‚µã‚¤ã‚ºï¼œå¥¥è¡Œï¼"));
-				this.fdbInfoMap.put("å•†å“ã‚µã‚¤ã‚ºå˜ä½"                                          , rs.getString("å•†å“ã‚µã‚¤ã‚ºå˜ä½"));
-				this.fdbInfoMap.put("ç·é‡é‡"                                                  , rs.getString("ç·é‡é‡"));
-				this.fdbInfoMap.put("ç·é‡é‡å˜ä½ã‚³ãƒ¼ãƒ‰"                                        , rs.getString("ç·é‡é‡å˜ä½ã‚³ãƒ¼ãƒ‰"));
-				this.fdbInfoMap.put("å›ºå½¢é‡"                                                  , rs.getString("å›ºå½¢é‡"));
-				this.fdbInfoMap.put("å›ºå½¢é‡å˜ä½ã‚³ãƒ¼ãƒ‰"                                        , rs.getString("å›ºå½¢é‡å˜ä½ã‚³ãƒ¼ãƒ‰"));
-				this.fdbInfoMap.put("å®¹ç©"                                                    , rs.getString("å®¹ç©"));
-				this.fdbInfoMap.put("å•†å“ç‰¹å¾´ï¼ˆãƒ•ãƒ«ï¼‰"                                        , rs.getString("å•†å“ç‰¹å¾´ï¼ˆãƒ•ãƒ«ï¼‰"));
-				this.fdbInfoMap.put("å•†å“ç‰¹å¾´ï¼ˆæ¦‚è¦ï¼‰"                                        , rs.getString("å•†å“ç‰¹å¾´ï¼ˆæ¦‚è¦ï¼‰"));
-				this.fdbInfoMap.put("å•†å“ç‰¹å¾´ï¼ˆçŸ­ï¼‰"                                          , rs.getString("å•†å“ç‰¹å¾´ï¼ˆçŸ­ï¼‰"));
-				this.fdbInfoMap.put("è¼¸å…¥å›½ç”£åŒºåˆ†"                                            , rs.getString("è¼¸å…¥å›½ç”£åŒºåˆ†"));
-				this.fdbInfoMap.put("ç™»éŒ²å†…å®¹åŒºåˆ†"                                            , rs.getString("ç™»éŒ²å†…å®¹åŒºåˆ†"));
-				this.fdbInfoMap.put("é–¢é€£å•†å“åŒºåˆ†"                                            , rs.getString("é–¢é€£å•†å“åŒºåˆ†"));
-				this.fdbInfoMap.put("é–¢é€£å•†å“å…±é€šå•†å“ã‚³ãƒ¼ãƒ‰"                                  , rs.getString("é–¢é€£å•†å“å…±é€šå•†å“ã‚³ãƒ¼ãƒ‰"));
-				this.fdbInfoMap.put("é–¢é€£å•†å“ãƒ—ãƒ©ã‚¤ãƒ™ãƒ¼ãƒˆã‚³ãƒ¼ãƒ‰"                              , rs.getString("é–¢é€£å•†å“ãƒ—ãƒ©ã‚¤ãƒ™ãƒ¼ãƒˆã‚³ãƒ¼ãƒ‰"));
-				this.fdbInfoMap.put("PB/NBåˆ†é¡ã‚³ãƒ¼ãƒ‰"                                         , rs.getString("PB/NBåˆ†é¡ã‚³ãƒ¼ãƒ‰"));
-				this.fdbInfoMap.put("è²©å£²ã‚¨ãƒªã‚¢"                                              , rs.getString("è²©å£²ã‚¨ãƒªã‚¢"));
-				this.fdbInfoMap.put("è²©å£²ãƒãƒ£ãƒ³ãƒãƒ«"                                          , rs.getString("è²©å£²ãƒãƒ£ãƒ³ãƒãƒ«"));
-				this.fdbInfoMap.put("å†…è¨³å•†å“æ•°"                                              , rs.getString("å†…è¨³å•†å“æ•°"));
-				this.fdbInfoMap.put("å†…åŒ…å•†å“ã‚³ãƒ¼ãƒ‰ï¼ˆãƒ—ãƒ©ã‚¤ãƒ™ãƒ¼ãƒˆã‚³ãƒ¼ãƒ‰ï¼‰"                    , rs.getString("å†…åŒ…å•†å“ã‚³ãƒ¼ãƒ‰ï¼ˆãƒ—ãƒ©ã‚¤ãƒ™ãƒ¼ãƒˆã‚³ãƒ¼ãƒ‰ï¼‰"));
-				this.fdbInfoMap.put("å†…åŒ…å•†å“ã‚³ãƒ¼ãƒ‰ï¼ˆå…±é€šå•†å“ã‚³ãƒ¼ãƒ‰ï¼‰"                        , rs.getString("å†…åŒ…å•†å“ã‚³ãƒ¼ãƒ‰ï¼ˆå…±é€šå•†å“ã‚³ãƒ¼ãƒ‰ï¼‰"));
-				this.fdbInfoMap.put("ãƒ¡ãƒ¼ã‚«ãƒ¼å‡ºè·å˜ä½ï¼ˆå•†å“æƒ…å ±ï¼‰"                            , rs.getString("ãƒ¡ãƒ¼ã‚«ãƒ¼å‡ºè·å˜ä½ï¼ˆå•†å“æƒ…å ±ï¼‰"));
-				this.fdbInfoMap.put("åº—é ­è²©å£²å˜ä½ãƒ•ãƒ©ã‚°"                                      , rs.getString("åº—é ­è²©å£²å˜ä½ãƒ•ãƒ©ã‚°"));
-				this.fdbInfoMap.put("ç‰©æµå˜ä½ãƒ•ãƒ©ã‚°"                                          , rs.getString("ç‰©æµå˜ä½ãƒ•ãƒ©ã‚°"));
-				this.fdbInfoMap.put("æ±ºæ¸ˆå˜ä½ãƒ•ãƒ©ã‚°"                                          , rs.getString("æ±ºæ¸ˆå˜ä½ãƒ•ãƒ©ã‚°"));
-				this.fdbInfoMap.put("è²©å£²å¯¾è±¡å›½ã‚³ãƒ¼ãƒ‰"                                        , rs.getString("è²©å£²å¯¾è±¡å›½ã‚³ãƒ¼ãƒ‰"));
-				this.fdbInfoMap.put("è²©å£²å¯¾è±¡åœ°åŸŸã‚³ãƒ¼ãƒ‰"                                      , rs.getString("è²©å£²å¯¾è±¡åœ°åŸŸã‚³ãƒ¼ãƒ‰"));
-				this.fdbInfoMap.put("å®šè²«/ä¸å®šè²«ãƒ•ãƒ©ã‚°"                                       , rs.getString("å®šè²«/ä¸å®šè²«ãƒ•ãƒ©ã‚°"));
-				this.fdbInfoMap.put("ï¼£ï¼¦æŠ•å…¥é‡"                                              , rs.getString("ï¼£ï¼¦æŠ•å…¥é‡"));
-				this.fdbInfoMap.put("å–ã‚Šæ‰±ã„æ³¨æ„ï¼ˆå±é™ºç‰©ç­‰ï¼‰åŒºåˆ†"                            , rs.getString("å–ã‚Šæ‰±ã„æ³¨æ„ï¼ˆå±é™ºç‰©ç­‰ï¼‰åŒºåˆ†"));
-				this.fdbInfoMap.put("åŸºæœ¬æƒ…å ±ã®æ›´æ–°æ—¥"                                        , rs.getString("åŸºæœ¬æƒ…å ±ã®æ›´æ–°æ—¥"));
-				this.fdbInfoMap.put("ãƒ¡ãƒ¼ã‚«ãƒ¼ç™ºå£²æ—¥"                                          , rs.getString("ãƒ¡ãƒ¼ã‚«ãƒ¼ç™ºå£²æ—¥"));
-				this.fdbInfoMap.put("ãƒ¡ãƒ¼ã‚«ãƒ¼çµ‚å£²æ—¥"                                          , rs.getString("ãƒ¡ãƒ¼ã‚«ãƒ¼çµ‚å£²æ—¥"));
-				this.fdbInfoMap.put("æ–°è¦ç™»éŒ²æ—¥ä»˜"                                            , rs.getString("æ–°è¦ç™»éŒ²æ—¥ä»˜"));
-				this.fdbInfoMap.put("æœ€æ–°å¤‰æ›´æ—¥ä»˜"                                            , rs.getString("æœ€æ–°å¤‰æ›´æ—¥ä»˜"));
-				this.fdbInfoMap.put("å‰Šé™¤æ—¥ä»˜"                                                , rs.getString("å‰Šé™¤æ—¥ä»˜"));
-				this.fdbInfoMap.put("æƒ…å ±å…¬é–‹å¯èƒ½å¹´æœˆæ—¥"                                      , rs.getString("æƒ…å ±å…¬é–‹å¯èƒ½å¹´æœˆæ—¥"));
-				this.fdbInfoMap.put("ãƒ¡ãƒ¼ã‚«ãƒ¼åï¼ˆæ­£å¼ãƒ¡ãƒ¼ã‚«ãƒ¼åï¼‰"                            , rs.getString("ãƒ¡ãƒ¼ã‚«ãƒ¼åï¼ˆæ­£å¼ãƒ¡ãƒ¼ã‚«ãƒ¼åï¼‰"));
-				this.fdbInfoMap.put("ãƒ¡ãƒ¼ã‚«ãƒ¼åï¼ˆæ­£å¼ãƒ¡ãƒ¼ã‚«ãƒ¼ã‚«ãƒŠåï¼‰"                        , rs.getString("ãƒ¡ãƒ¼ã‚«ãƒ¼åï¼ˆæ­£å¼ãƒ¡ãƒ¼ã‚«ãƒ¼ã‚«ãƒŠåï¼‰"));
-				this.fdbInfoMap.put("å•†å“åï¼çŸ­ç¸®ãƒ¡ãƒ¼ã‚«ãƒ¼å"                                  , rs.getString("å•†å“åï¼çŸ­ç¸®ãƒ¡ãƒ¼ã‚«ãƒ¼å"));
-				this.fdbInfoMap.put("å•†å“ã‚«ãƒŠåï¼çŸ­ç¸®ãƒ¡ãƒ¼ã‚«ãƒ¼å"                              , rs.getString("å•†å“ã‚«ãƒŠåï¼çŸ­ç¸®ãƒ¡ãƒ¼ã‚«ãƒ¼å"));
-				this.fdbInfoMap.put("ãƒ¡ãƒ¼ã‚«ãƒ¼æ­£å¼å•†å“å"                                      , rs.getString("ãƒ¡ãƒ¼ã‚«ãƒ¼æ­£å¼å•†å“å"));
-				this.fdbInfoMap.put("ãƒ¡ãƒ¼ã‚«ãƒ¼æ­£å¼å•†å“åï¼ˆã‚«ãƒŠï¼‰"                              , rs.getString("ãƒ¡ãƒ¼ã‚«ãƒ¼æ­£å¼å•†å“åï¼ˆã‚«ãƒŠï¼‰"));
-				this.fdbInfoMap.put("å•†å“åï¼ˆæ¼¢å­—ï¼‰"                                          , rs.getString("å•†å“åï¼ˆæ¼¢å­—ï¼‰"));
-				this.fdbInfoMap.put("å•†å“åãƒ»é•·"                                              , rs.getString("å•†å“åãƒ»é•·"));
-				this.fdbInfoMap.put("å•†å“åãƒ»çŸ­"                                              , rs.getString("å•†å“åãƒ»çŸ­"));
-				this.fdbInfoMap.put("å•†å“ã‚«ãƒŠåãƒ»é•·"                                          , rs.getString("å•†å“ã‚«ãƒŠåãƒ»é•·"));
-				this.fdbInfoMap.put("å•†å“ã‚«ãƒŠåãƒ»çŸ­"                                          , rs.getString("å•†å“ã‚«ãƒŠåãƒ»çŸ­"));
-				this.fdbInfoMap.put("ãƒ¬ã‚·ãƒ¼ãƒˆå"                                              , rs.getString("ãƒ¬ã‚·ãƒ¼ãƒˆå"));
-				this.fdbInfoMap.put("ãƒ–ãƒ©ãƒ³ãƒ‰åï¼ˆæ¼¢å­—ï¼‰"                                      , rs.getString("ãƒ–ãƒ©ãƒ³ãƒ‰åï¼ˆæ¼¢å­—ï¼‰"));
-				this.fdbInfoMap.put("ãƒ–ãƒ©ãƒ³ãƒ‰åï¼ˆã‚«ãƒŠï¼‰"                                      , rs.getString("ãƒ–ãƒ©ãƒ³ãƒ‰åï¼ˆã‚«ãƒŠï¼‰"));
-				this.fdbInfoMap.put("ã‚µãƒ–ãƒ–ãƒ©ãƒ³ãƒ‰åï¼ˆæ¼¢å­—ï¼‰"                                  , rs.getString("ã‚µãƒ–ãƒ–ãƒ©ãƒ³ãƒ‰åï¼ˆæ¼¢å­—ï¼‰"));
-				this.fdbInfoMap.put("å•†å“ã‚°ãƒ«ãƒ¼ãƒ—"                                            , rs.getString("å•†å“ã‚°ãƒ«ãƒ¼ãƒ—"));
-				this.fdbInfoMap.put("å¤‰æ›´å†…å®¹"                                                , rs.getString("å¤‰æ›´å†…å®¹"));
-				this.fdbInfoMap.put("IF/DBç™»éŒ²è¨±å¯åŒºåˆ†"                                       , rs.getString("IF/DBç™»éŒ²è¨±å¯åŒºåˆ†"));
-				this.fdbInfoMap.put("ï¾šï½ºï½°ï¾„ï¾é€£ç•ª"                                               , rs.getString("ï¾šï½ºï½°ï¾„ï¾é€£ç•ª"));
-				this.fdbInfoMap.put("ç™»éŒ²ãƒ»æ›´æ–°ãƒ»å‰Šé™¤åŒºåˆ†"                                    , rs.getString("ç™»éŒ²ãƒ»æ›´æ–°ãƒ»å‰Šé™¤åŒºåˆ†"));
+				this.fdbInfoMap.put("ƒ[ƒJ[ƒR[ƒh‹æ•ª"                                      , rs.getString("ƒ[ƒJ[ƒR[ƒh‹æ•ª"));
+				this.fdbInfoMap.put("î•ñ’ñ‹ŸÒ‚f‚k‚m"                                        , rs.getString("î•ñ’ñ‹ŸÒ‚f‚k‚m"));
+				this.fdbInfoMap.put("î•ñó—ÌÒ‚f‚k‚m"                                        , rs.getString("î•ñó—ÌÒ‚f‚k‚m"));
+				this.fdbInfoMap.put("ƒ[ƒJ[ƒR[ƒhi‘ã•\ƒ[ƒJ[ƒR[ƒhj"                    , rs.getString("ƒ[ƒJ[ƒR[ƒhi‘ã•\ƒ[ƒJ[ƒR[ƒhj"));
+				this.fdbInfoMap.put("‚f‚s‚h‚m"                                                , rs.getString("‚f‚s‚h‚m"));
+				this.fdbInfoMap.put("Ÿ‰ºˆÊ‘w‚f‚s‚h‚m"                                        , rs.getString("Ÿ‰ºˆÊ‘w‚f‚s‚h‚m"));
+				this.fdbInfoMap.put("Ÿ‰ºˆÊ‘wƒAƒCƒeƒ€”"                                      , rs.getString("Ÿ‰ºˆÊ‘wƒAƒCƒeƒ€”"));
+				this.fdbInfoMap.put("Å‰ºˆÊ‘w‚f‚s‚h‚m"                                        , rs.getString("Å‰ºˆÊ‘w‚f‚s‚h‚m"));
+				this.fdbInfoMap.put("ˆÈ‘O‚Ì‚f‚s‚h‚m"                                          , rs.getString("ˆÈ‘O‚Ì‚f‚s‚h‚m"));
+				this.fdbInfoMap.put("‚i‚h‚b‚e‚rƒR[ƒhi•W€•ª—Şj"                            , rs.getString("‚i‚h‚b‚e‚rƒR[ƒhi•W€•ª—Şj"));
+				this.fdbInfoMap.put("GPCiƒOƒ[ƒoƒ‹¤•i•ª—ŞƒR[ƒhj"                         , rs.getString("GPCiƒOƒ[ƒoƒ‹¤•i•ª—ŞƒR[ƒhj"));
+				this.fdbInfoMap.put("“¯ˆêJAN‘¶İ”"                                           , rs.getString("“¯ˆêJAN‘¶İ”"));
+				this.fdbInfoMap.put("¤•iƒR[ƒhí•Ê"                                          , rs.getString("¤•iƒR[ƒhí•Ê"));
+				this.fdbInfoMap.put("ƒ\[ƒXƒ}[ƒLƒ“ƒO‚Ì—L–³"                                  , rs.getString("ƒ\[ƒXƒ}[ƒLƒ“ƒO‚Ì—L–³"));
+				this.fdbInfoMap.put("•W€E’Zk¯•Ê‹æ•ª"                                      , rs.getString("•W€E’Zk¯•Ê‹æ•ª"));
+				this.fdbInfoMap.put("’P•iiŒÂ‘•jEW‡•ï‘•¯•Ê‹æ•ª"                          , rs.getString("’P•iiŒÂ‘•jEW‡•ï‘•¯•Ê‹æ•ª"));
+				this.fdbInfoMap.put("“à–óƒŒƒR[ƒh‚Ì—L–³‹æ•ª"                                  , rs.getString("“à–óƒŒƒR[ƒh‚Ì—L–³‹æ•ª"));
+				this.fdbInfoMap.put("“à–óƒŒƒR[ƒh“o˜^Š®—¹ƒtƒ‰ƒO"                              , rs.getString("“à–óƒŒƒR[ƒh“o˜^Š®—¹ƒtƒ‰ƒO"));
+				this.fdbInfoMap.put("¤•ií•Ê¯•Ê‹æ•ª"                                        , rs.getString("¤•ií•Ê¯•Ê‹æ•ª"));
+				this.fdbInfoMap.put("’P•iiŒÂ‘•j“ü”"                                        , rs.getString("’P•iiŒÂ‘•j“ü”"));
+				this.fdbInfoMap.put("“à—e—Ê"                                                  , rs.getString("“à—e—Ê"));
+				this.fdbInfoMap.put("“à—e—Ê’PˆÊƒR[ƒh"                                        , rs.getString("“à—e—Ê’PˆÊƒR[ƒh"));
+				this.fdbInfoMap.put("—eŠíŒ`‘ÔƒR[ƒhi“à—e•¨—eŠíŒ`‘Ôj"                        , rs.getString("—eŠíŒ`‘ÔƒR[ƒhi“à—e•¨—eŠíŒ`‘Ôj"));
+				this.fdbInfoMap.put("—eŠíŒ`‘ÔƒR[ƒhiŠO‘•—eŠíŒ`‘Ôj"                          , rs.getString("—eŠíŒ`‘ÔƒR[ƒhiŠO‘•—eŠíŒ`‘Ôj"));
+				this.fdbInfoMap.put("•Û‘¶‰·“x‘Ñ‹æ•ª"                                        , rs.getString("•Û‘¶‰·“x‘Ñ‹æ•ª"));
+				this.fdbInfoMap.put("•Û‘¶Å‚‰·“xijiƒ[ƒJ[j"                        , rs.getString("•Û‘¶Å‚‰·“xijiƒ[ƒJ[j"));
+				this.fdbInfoMap.put("•Û‘¶Å’á‰·“xijiƒ[ƒJ[j"                        , rs.getString("•Û‘¶Å’á‰·“xijiƒ[ƒJ[j"));
+				this.fdbInfoMap.put("Ü–¡EÁ”ï‹æ•ª"                                          , rs.getString("Ü–¡EÁ”ï‹æ•ª"));
+				this.fdbInfoMap.put("•i¿•ÛØŠúŠÔ’l"                                          , rs.getString("•i¿•ÛØŠúŠÔ’l"));
+				this.fdbInfoMap.put("•i¿•ÛØŠúŠÔ’PˆÊƒR[ƒh"                                  , rs.getString("•i¿•ÛØŠúŠÔ’PˆÊƒR[ƒh"));
+				this.fdbInfoMap.put("¤•iƒTƒCƒYƒ•„"                                        , rs.getString("¤•iƒTƒCƒYƒ•„"));
+				this.fdbInfoMap.put("¤•iƒTƒCƒYƒ‚‚³„"                                      , rs.getString("¤•iƒTƒCƒYƒ‚‚³„"));
+				this.fdbInfoMap.put("¤•iƒTƒCƒYƒ‰œs„"                                      , rs.getString("¤•iƒTƒCƒYƒ‰œs„"));
+				this.fdbInfoMap.put("¤•iƒTƒCƒY’PˆÊ"                                          , rs.getString("¤•iƒTƒCƒY’PˆÊ"));
+				this.fdbInfoMap.put("‘d—Ê"                                                  , rs.getString("‘d—Ê"));
+				this.fdbInfoMap.put("‘d—Ê’PˆÊƒR[ƒh"                                        , rs.getString("‘d—Ê’PˆÊƒR[ƒh"));
+				this.fdbInfoMap.put("ŒÅŒ`—Ê"                                                  , rs.getString("ŒÅŒ`—Ê"));
+				this.fdbInfoMap.put("ŒÅŒ`—Ê’PˆÊƒR[ƒh"                                        , rs.getString("ŒÅŒ`—Ê’PˆÊƒR[ƒh"));
+				this.fdbInfoMap.put("—eÏ"                                                    , rs.getString("—eÏ"));
+				this.fdbInfoMap.put("¤•i“Á’¥iƒtƒ‹j"                                        , rs.getString("¤•i“Á’¥iƒtƒ‹j"));
+				this.fdbInfoMap.put("¤•i“Á’¥iŠT—vj"                                        , rs.getString("¤•i“Á’¥iŠT—vj"));
+				this.fdbInfoMap.put("¤•i“Á’¥i’Zj"                                          , rs.getString("¤•i“Á’¥i’Zj"));
+				this.fdbInfoMap.put("—A“ü‘Y‹æ•ª"                                            , rs.getString("—A“ü‘Y‹æ•ª"));
+				this.fdbInfoMap.put("“o˜^“à—e‹æ•ª"                                            , rs.getString("“o˜^“à—e‹æ•ª"));
+				this.fdbInfoMap.put("ŠÖ˜A¤•i‹æ•ª"                                            , rs.getString("ŠÖ˜A¤•i‹æ•ª"));
+				this.fdbInfoMap.put("ŠÖ˜A¤•i‹¤’Ê¤•iƒR[ƒh"                                  , rs.getString("ŠÖ˜A¤•i‹¤’Ê¤•iƒR[ƒh"));
+				this.fdbInfoMap.put("ŠÖ˜A¤•iƒvƒ‰ƒCƒx[ƒgƒR[ƒh"                              , rs.getString("ŠÖ˜A¤•iƒvƒ‰ƒCƒx[ƒgƒR[ƒh"));
+				this.fdbInfoMap.put("PB/NB•ª—ŞƒR[ƒh"                                         , rs.getString("PB/NB•ª—ŞƒR[ƒh"));
+				this.fdbInfoMap.put("”Ì”„ƒGƒŠƒA"                                              , rs.getString("”Ì”„ƒGƒŠƒA"));
+				this.fdbInfoMap.put("”Ì”„ƒ`ƒƒƒ“ƒlƒ‹"                                          , rs.getString("”Ì”„ƒ`ƒƒƒ“ƒlƒ‹"));
+				this.fdbInfoMap.put("“à–ó¤•i”"                                              , rs.getString("“à–ó¤•i”"));
+				this.fdbInfoMap.put("“à•ï¤•iƒR[ƒhiƒvƒ‰ƒCƒx[ƒgƒR[ƒhj"                    , rs.getString("“à•ï¤•iƒR[ƒhiƒvƒ‰ƒCƒx[ƒgƒR[ƒhj"));
+				this.fdbInfoMap.put("“à•ï¤•iƒR[ƒhi‹¤’Ê¤•iƒR[ƒhj"                        , rs.getString("“à•ï¤•iƒR[ƒhi‹¤’Ê¤•iƒR[ƒhj"));
+				this.fdbInfoMap.put("ƒ[ƒJ[o‰×’PˆÊi¤•iî•ñj"                            , rs.getString("ƒ[ƒJ[o‰×’PˆÊi¤•iî•ñj"));
+				this.fdbInfoMap.put("“X“ª”Ì”„’PˆÊƒtƒ‰ƒO"                                      , rs.getString("“X“ª”Ì”„’PˆÊƒtƒ‰ƒO"));
+				this.fdbInfoMap.put("•¨—¬’PˆÊƒtƒ‰ƒO"                                          , rs.getString("•¨—¬’PˆÊƒtƒ‰ƒO"));
+				this.fdbInfoMap.put("ŒˆÏ’PˆÊƒtƒ‰ƒO"                                          , rs.getString("ŒˆÏ’PˆÊƒtƒ‰ƒO"));
+				this.fdbInfoMap.put("”Ì”„‘ÎÛ‘ƒR[ƒh"                                        , rs.getString("”Ì”„‘ÎÛ‘ƒR[ƒh"));
+				this.fdbInfoMap.put("”Ì”„‘ÎÛ’nˆæƒR[ƒh"                                      , rs.getString("”Ì”„‘ÎÛ’nˆæƒR[ƒh"));
+				this.fdbInfoMap.put("’èŠÑ/•s’èŠÑƒtƒ‰ƒO"                                       , rs.getString("’èŠÑ/•s’èŠÑƒtƒ‰ƒO"));
+				this.fdbInfoMap.put("‚b‚e“Š“ü—Ê"                                              , rs.getString("‚b‚e“Š“ü—Ê"));
+				this.fdbInfoMap.put("æ‚èˆµ‚¢’ˆÓiŠëŒ¯•¨“™j‹æ•ª"                            , rs.getString("æ‚èˆµ‚¢’ˆÓiŠëŒ¯•¨“™j‹æ•ª"));
+				this.fdbInfoMap.put("Šî–{î•ñ‚ÌXV“ú"                                        , rs.getString("Šî–{î•ñ‚ÌXV“ú"));
+				this.fdbInfoMap.put("ƒ[ƒJ[”­”„“ú"                                          , rs.getString("ƒ[ƒJ[”­”„“ú"));
+				this.fdbInfoMap.put("ƒ[ƒJ[I”„“ú"                                          , rs.getString("ƒ[ƒJ[I”„“ú"));
+				this.fdbInfoMap.put("V‹K“o˜^“ú•t"                                            , rs.getString("V‹K“o˜^“ú•t"));
+				this.fdbInfoMap.put("ÅV•ÏX“ú•t"                                            , rs.getString("ÅV•ÏX“ú•t"));
+				this.fdbInfoMap.put("íœ“ú•t"                                                , rs.getString("íœ“ú•t"));
+				this.fdbInfoMap.put("î•ñŒöŠJ‰Â”\”NŒ“ú"                                      , rs.getString("î•ñŒöŠJ‰Â”\”NŒ“ú"));
+				this.fdbInfoMap.put("ƒ[ƒJ[–¼i³®ƒ[ƒJ[–¼j"                            , rs.getString("ƒ[ƒJ[–¼i³®ƒ[ƒJ[–¼j"));
+				this.fdbInfoMap.put("ƒ[ƒJ[–¼i³®ƒ[ƒJ[ƒJƒi–¼j"                        , rs.getString("ƒ[ƒJ[–¼i³®ƒ[ƒJ[ƒJƒi–¼j"));
+				this.fdbInfoMap.put("¤•i–¼|’Zkƒ[ƒJ[–¼"                                  , rs.getString("¤•i–¼|’Zkƒ[ƒJ[–¼"));
+				this.fdbInfoMap.put("¤•iƒJƒi–¼|’Zkƒ[ƒJ[–¼"                              , rs.getString("¤•iƒJƒi–¼|’Zkƒ[ƒJ[–¼"));
+				this.fdbInfoMap.put("ƒ[ƒJ[³®¤•i–¼"                                      , rs.getString("ƒ[ƒJ[³®¤•i–¼"));
+				this.fdbInfoMap.put("ƒ[ƒJ[³®¤•i–¼iƒJƒij"                              , rs.getString("ƒ[ƒJ[³®¤•i–¼iƒJƒij"));
+				this.fdbInfoMap.put("¤•i–¼iŠ¿šj"                                          , rs.getString("¤•i–¼iŠ¿šj"));
+				this.fdbInfoMap.put("¤•i–¼E’·"                                              , rs.getString("¤•i–¼E’·"));
+				this.fdbInfoMap.put("¤•i–¼E’Z"                                              , rs.getString("¤•i–¼E’Z"));
+				this.fdbInfoMap.put("¤•iƒJƒi–¼E’·"                                          , rs.getString("¤•iƒJƒi–¼E’·"));
+				this.fdbInfoMap.put("¤•iƒJƒi–¼E’Z"                                          , rs.getString("¤•iƒJƒi–¼E’Z"));
+				this.fdbInfoMap.put("ƒŒƒV[ƒg–¼"                                              , rs.getString("ƒŒƒV[ƒg–¼"));
+				this.fdbInfoMap.put("ƒuƒ‰ƒ“ƒh–¼iŠ¿šj"                                      , rs.getString("ƒuƒ‰ƒ“ƒh–¼iŠ¿šj"));
+				this.fdbInfoMap.put("ƒuƒ‰ƒ“ƒh–¼iƒJƒij"                                      , rs.getString("ƒuƒ‰ƒ“ƒh–¼iƒJƒij"));
+				this.fdbInfoMap.put("ƒTƒuƒuƒ‰ƒ“ƒh–¼iŠ¿šj"                                  , rs.getString("ƒTƒuƒuƒ‰ƒ“ƒh–¼iŠ¿šj"));
+				this.fdbInfoMap.put("¤•iƒOƒ‹[ƒv"                                            , rs.getString("¤•iƒOƒ‹[ƒv"));
+				this.fdbInfoMap.put("•ÏX“à—e"                                                , rs.getString("•ÏX“à—e"));
+				this.fdbInfoMap.put("IF/DB“o˜^‹–‰Â‹æ•ª"                                       , rs.getString("IF/DB“o˜^‹–‰Â‹æ•ª"));
+				this.fdbInfoMap.put("Úº°ÄŞ˜A”Ô"                                               , rs.getString("Úº°ÄŞ˜A”Ô"));
+				this.fdbInfoMap.put("“o˜^EXVEíœ‹æ•ª"                                    , rs.getString("“o˜^EXVEíœ‹æ•ª"));
 			}
-			else if(tblName.equals("M_FDBå•†å“æƒ…å ±_ä¾¡æ ¼ä»–")){
+			else if(tblName.equals("M_FDB¤•iî•ñ_‰¿Ši‘¼")){
 				/*******************************
-				 *         ä¾¡æ ¼ä»–
+				 *         ‰¿Ši‘¼
 				 *******************************/
-				this.fdbInfoMap.put("ãƒ¦ãƒ‹ãƒƒãƒˆå®¹é‡"                                            , rs.getString("ãƒ¦ãƒ‹ãƒƒãƒˆå®¹é‡"));
-				this.fdbInfoMap.put("ãƒ¦ãƒ‹ãƒƒãƒˆå˜ä½ã‚³ãƒ¼ãƒ‰"                                      , rs.getString("ãƒ¦ãƒ‹ãƒƒãƒˆå˜ä½ã‚³ãƒ¼ãƒ‰"));
-				this.fdbInfoMap.put("æ¶ˆè²»ç¨åŒºåˆ†"                                              , rs.getString("æ¶ˆè²»ç¨åŒºåˆ†"));
-				this.fdbInfoMap.put("æ¶ˆè²»ç¨ç‡"                                                , rs.getString("æ¶ˆè²»ç¨ç‡"));
+				this.fdbInfoMap.put("ƒ†ƒjƒbƒg—e—Ê"                                            , rs.getString("ƒ†ƒjƒbƒg—e—Ê"));
+				this.fdbInfoMap.put("ƒ†ƒjƒbƒg’PˆÊƒR[ƒh"                                      , rs.getString("ƒ†ƒjƒbƒg’PˆÊƒR[ƒh"));
+				this.fdbInfoMap.put("Á”ïÅ‹æ•ª"                                              , rs.getString("Á”ïÅ‹æ•ª"));
+				this.fdbInfoMap.put("Á”ïÅ—¦"                                                , rs.getString("Á”ïÅ—¦"));
 				this.fdbInfoMap.put("tax agency code"                                         , rs.getString("tax agency code"));
-				this.fdbInfoMap.put("ãƒ¡ãƒ¼ã‚«ãƒ¼å¸Œæœ›å°å£²ä¾¡æ ¼åŒºåˆ†"                                , rs.getString("ãƒ¡ãƒ¼ã‚«ãƒ¼å¸Œæœ›å°å£²ä¾¡æ ¼åŒºåˆ†"));
-				this.fdbInfoMap.put("ãƒ¡ãƒ¼ã‚«ãƒ¼å¸Œæœ›å°å£²ä¾¡æ ¼æœ¬ä½“ç·é¡åŒºåˆ†"                        , rs.getString("ãƒ¡ãƒ¼ã‚«ãƒ¼å¸Œæœ›å°å£²ä¾¡æ ¼æœ¬ä½“ç·é¡åŒºåˆ†"));
-				this.fdbInfoMap.put("ãƒ¡ãƒ¼ã‚«ãƒ¼å¸Œæœ›å°å£²ä¾¡æ ¼"                                    , rs.getString("ãƒ¡ãƒ¼ã‚«ãƒ¼å¸Œæœ›å°å£²ä¾¡æ ¼"));
-				this.fdbInfoMap.put("æ–°ä¾¡æ ¼"                                                  , rs.getString("æ–°ä¾¡æ ¼"));
-				this.fdbInfoMap.put("å¸Œæœ›å°å£²ä¾¡æ ¼åˆ‡æ›¿æ—¥ä»˜"                                    , rs.getString("å¸Œæœ›å°å£²ä¾¡æ ¼åˆ‡æ›¿æ—¥ä»˜"));
-				this.fdbInfoMap.put("æ–°ä¾¡æ ¼é©ç”¨æ—¥"                                            , rs.getString("æ–°ä¾¡æ ¼é©ç”¨æ—¥"));
-				this.fdbInfoMap.put("ç©ºå®¹å™¨ä¿è¨¼é‡‘å˜ä¾¡"                                        , rs.getString("ç©ºå®¹å™¨ä¿è¨¼é‡‘å˜ä¾¡"));
-				this.fdbInfoMap.put("ç©ºå®¹å™¨ä¿è¨¼é‡‘å˜ä¾¡åˆ‡æ›¿æ—¥"                                  , rs.getString("ç©ºå®¹å™¨ä¿è¨¼é‡‘å˜ä¾¡åˆ‡æ›¿æ—¥"));
-				this.fdbInfoMap.put("ä»•åˆ‡ä¾¡æ ¼"                                                , rs.getString("ä»•åˆ‡ä¾¡æ ¼"));
-				this.fdbInfoMap.put("äºŒæ¬¡å¸ä¾¡æ ¼"                                              , rs.getString("äºŒæ¬¡å¸ä¾¡æ ¼"));
-				this.fdbInfoMap.put("ä¸‰æ¬¡å¸ä¾¡æ ¼"                                              , rs.getString("ä¸‰æ¬¡å¸ä¾¡æ ¼"));
-				this.fdbInfoMap.put("å€‰å…¥ã‚Œæ¡ä»¶"                                              , rs.getString("å€‰å…¥ã‚Œæ¡ä»¶"));
-				this.fdbInfoMap.put("äºŒæ¬¡ç›´é€æ¡ä»¶"                                            , rs.getString("äºŒæ¬¡ç›´é€æ¡ä»¶"));
-				this.fdbInfoMap.put("ä¸‰æ¬¡ç›´é€æ¡ä»¶"                                            , rs.getString("ä¸‰æ¬¡ç›´é€æ¡ä»¶"));
-				this.fdbInfoMap.put("å°å£²ç›´é€æ¡ä»¶"                                            , rs.getString("å°å£²ç›´é€æ¡ä»¶"));
-				this.fdbInfoMap.put("æ¡ä»¶å˜ä½"                                                , rs.getString("æ¡ä»¶å˜ä½"));
-				this.fdbInfoMap.put("ç´ä¾¡ãƒ»æ¡ä»¶æƒ…å ±ã®æ›´æ–°æ—¥"                                  , rs.getString("ç´ä¾¡ãƒ»æ¡ä»¶æƒ…å ±ã®æ›´æ–°æ—¥"));
-				this.fdbInfoMap.put("é…’é¡è­˜åˆ¥åŒºåˆ†"                                            , rs.getString("é…’é¡è­˜åˆ¥åŒºåˆ†"));
-				this.fdbInfoMap.put("é…’é¡åˆ†é¡"                                                , rs.getString("é…’é¡åˆ†é¡"));
-				this.fdbInfoMap.put("å˜å“å®¹é‡"                                                , rs.getString("å˜å“å®¹é‡"));
-				this.fdbInfoMap.put("ã‚¢ãƒ«ã‚³ãƒ¼ãƒ«åˆ†"                                            , rs.getString("ã‚¢ãƒ«ã‚³ãƒ¼ãƒ«åˆ†"));
-				this.fdbInfoMap.put("ãƒ¯ã‚¤ãƒ³ã‚«ãƒ©ãƒ¼"                                            , rs.getString("ãƒ¯ã‚¤ãƒ³ã‚«ãƒ©ãƒ¼"));
-				this.fdbInfoMap.put("ãƒ¯ã‚¤ãƒ³åŸç”£åœ°"                                            , rs.getString("ãƒ¯ã‚¤ãƒ³åŸç”£åœ°"));
-				this.fdbInfoMap.put("ãƒ¯ã‚¤ãƒ³åˆ†é¡"                                              , rs.getString("ãƒ¯ã‚¤ãƒ³åˆ†é¡"));
-				this.fdbInfoMap.put("ã‚¨ã‚­ã‚¹åˆ†"                                                , rs.getString("ã‚¨ã‚­ã‚¹åˆ†"));
-				this.fdbInfoMap.put("è£½æ³•å“è³ªè¡¨ç¤ºã‚³ãƒ¼ãƒ‰"                                      , rs.getString("è£½æ³•å“è³ªè¡¨ç¤ºã‚³ãƒ¼ãƒ‰"));
-				this.fdbInfoMap.put("è£½æ³•å“è³ªå†…è¨³ã‚³ãƒ¼ãƒ‰"                                      , rs.getString("è£½æ³•å“è³ªå†…è¨³ã‚³ãƒ¼ãƒ‰"));
-				this.fdbInfoMap.put("æ—¥æœ¬é…’åº¦"                                                , rs.getString("æ—¥æœ¬é…’åº¦"));
-				this.fdbInfoMap.put("é…¸åº¦"                                                    , rs.getString("é…¸åº¦"));
-				this.fdbInfoMap.put("éƒ½é“åºœçœŒã‚³ãƒ¼ãƒ‰"                                          , rs.getString("éƒ½é“åºœçœŒã‚³ãƒ¼ãƒ‰"));
-				this.fdbInfoMap.put("é…’é¡å‘³åˆ†é¡"                                              , rs.getString("é…’é¡å‘³åˆ†é¡"));
-				this.fdbInfoMap.put("æ¸…é…’éº¹ç±³å"                                              , rs.getString("æ¸…é…’éº¹ç±³å"));
-				this.fdbInfoMap.put("æ¸…é…’éº¹ç±³æ­©åˆ"                                            , rs.getString("æ¸…é…’éº¹ç±³æ­©åˆ"));
-				this.fdbInfoMap.put("æ¸…é…’æ›ç±³å"                                              , rs.getString("æ¸…é…’æ›ç±³å"));
-				this.fdbInfoMap.put("æ¸…é…’æ›ç±³æ­©åˆ"                                            , rs.getString("æ¸…é…’æ›ç±³æ­©åˆ"));
-				this.fdbInfoMap.put("æ¸…é…’æ¿ƒæ·¡åº¦åŒºåˆ†"                                          , rs.getString("æ¸…é…’æ¿ƒæ·¡åº¦åŒºåˆ†"));
-				this.fdbInfoMap.put("æ´‹é…’åˆ†é¡"                                                , rs.getString("æ´‹é…’åˆ†é¡"));
-				this.fdbInfoMap.put("èª¿ç†æ–¹æ³•æœ‰ç„¡åŒºåˆ†"                                        , rs.getString("èª¿ç†æ–¹æ³•æœ‰ç„¡åŒºåˆ†"));
-				this.fdbInfoMap.put("æšã’ã‚‹"                                                  , rs.getString("æšã’ã‚‹"));
-				this.fdbInfoMap.put("é›»å­ãƒ¬ãƒ³ã‚¸"                                              , rs.getString("é›»å­ãƒ¬ãƒ³ã‚¸"));
-				this.fdbInfoMap.put("ãƒ•ãƒ©ã‚¤ãƒ‘ãƒ³"                                              , rs.getString("ãƒ•ãƒ©ã‚¤ãƒ‘ãƒ³"));
-				this.fdbInfoMap.put("ã‚³ãƒ³ãƒ™ã‚¯ã‚·ãƒ§ãƒ³ã‚ªãƒ¼ãƒ–ãƒ³"                                  , rs.getString("ã‚³ãƒ³ãƒ™ã‚¯ã‚·ãƒ§ãƒ³ã‚ªãƒ¼ãƒ–ãƒ³"));
-				this.fdbInfoMap.put("æ¹¯ç…"                                                    , rs.getString("æ¹¯ç…"));
-				this.fdbInfoMap.put("è’¸ã™"                                                    , rs.getString("è’¸ã™"));
-				this.fdbInfoMap.put("ç…®ã‚‹"                                                    , rs.getString("ç…®ã‚‹"));
-				this.fdbInfoMap.put("ã‚ªãƒ¼ãƒ–ãƒ³ãƒˆãƒ¼ã‚¹ã‚¿ãƒ¼"                                      , rs.getString("ã‚ªãƒ¼ãƒ–ãƒ³ãƒˆãƒ¼ã‚¹ã‚¿ãƒ¼"));
-				this.fdbInfoMap.put("è‡ªç„¶è§£å‡"                                                , rs.getString("è‡ªç„¶è§£å‡"));
-				this.fdbInfoMap.put("æµæ°´è§£å‡"                                                , rs.getString("æµæ°´è§£å‡"));
-				this.fdbInfoMap.put("å†·è”µåº«è§£å‡"                                              , rs.getString("å†·è”µåº«è§£å‡"));
-				this.fdbInfoMap.put("å¸Œé‡ˆ"                                                    , rs.getString("å¸Œé‡ˆ"));
+				this.fdbInfoMap.put("ƒ[ƒJ[Šó–]¬”„‰¿Ši‹æ•ª"                                , rs.getString("ƒ[ƒJ[Šó–]¬”„‰¿Ši‹æ•ª"));
+				this.fdbInfoMap.put("ƒ[ƒJ[Šó–]¬”„‰¿Ši–{‘Ì‘Šz‹æ•ª"                        , rs.getString("ƒ[ƒJ[Šó–]¬”„‰¿Ši–{‘Ì‘Šz‹æ•ª"));
+				this.fdbInfoMap.put("ƒ[ƒJ[Šó–]¬”„‰¿Ši"                                    , rs.getString("ƒ[ƒJ[Šó–]¬”„‰¿Ši"));
+				this.fdbInfoMap.put("V‰¿Ši"                                                  , rs.getString("V‰¿Ši"));
+				this.fdbInfoMap.put("Šó–]¬”„‰¿ŠiØ‘Ö“ú•t"                                    , rs.getString("Šó–]¬”„‰¿ŠiØ‘Ö“ú•t"));
+				this.fdbInfoMap.put("V‰¿Ši“K—p“ú"                                            , rs.getString("V‰¿Ši“K—p“ú"));
+				this.fdbInfoMap.put("‹ó—eŠí•ÛØ‹à’P‰¿"                                        , rs.getString("‹ó—eŠí•ÛØ‹à’P‰¿"));
+				this.fdbInfoMap.put("‹ó—eŠí•ÛØ‹à’P‰¿Ø‘Ö“ú"                                  , rs.getString("‹ó—eŠí•ÛØ‹à’P‰¿Ø‘Ö“ú"));
+				this.fdbInfoMap.put("dØ‰¿Ši"                                                , rs.getString("dØ‰¿Ši"));
+				this.fdbInfoMap.put("“ñŸ‰µ‰¿Ši"                                              , rs.getString("“ñŸ‰µ‰¿Ši"));
+				this.fdbInfoMap.put("OŸ‰µ‰¿Ši"                                              , rs.getString("OŸ‰µ‰¿Ši"));
+				this.fdbInfoMap.put("‘q“ü‚êğŒ"                                              , rs.getString("‘q“ü‚êğŒ"));
+				this.fdbInfoMap.put("“ñŸ’¼‘—ğŒ"                                            , rs.getString("“ñŸ’¼‘—ğŒ"));
+				this.fdbInfoMap.put("OŸ’¼‘—ğŒ"                                            , rs.getString("OŸ’¼‘—ğŒ"));
+				this.fdbInfoMap.put("¬”„’¼‘—ğŒ"                                            , rs.getString("¬”„’¼‘—ğŒ"));
+				this.fdbInfoMap.put("ğŒ’PˆÊ"                                                , rs.getString("ğŒ’PˆÊ"));
+				this.fdbInfoMap.put("”[‰¿EğŒî•ñ‚ÌXV“ú"                                  , rs.getString("”[‰¿EğŒî•ñ‚ÌXV“ú"));
+				this.fdbInfoMap.put("ğ—Ş¯•Ê‹æ•ª"                                            , rs.getString("ğ—Ş¯•Ê‹æ•ª"));
+				this.fdbInfoMap.put("ğ—Ş•ª—Ş"                                                , rs.getString("ğ—Ş•ª—Ş"));
+				this.fdbInfoMap.put("’P•i—e—Ê"                                                , rs.getString("’P•i—e—Ê"));
+				this.fdbInfoMap.put("ƒAƒ‹ƒR[ƒ‹•ª"                                            , rs.getString("ƒAƒ‹ƒR[ƒ‹•ª"));
+				this.fdbInfoMap.put("ƒƒCƒ“ƒJƒ‰["                                            , rs.getString("ƒƒCƒ“ƒJƒ‰["));
+				this.fdbInfoMap.put("ƒƒCƒ“Œ´Y’n"                                            , rs.getString("ƒƒCƒ“Œ´Y’n"));
+				this.fdbInfoMap.put("ƒƒCƒ“•ª—Ş"                                              , rs.getString("ƒƒCƒ“•ª—Ş"));
+				this.fdbInfoMap.put("ƒGƒLƒX•ª"                                                , rs.getString("ƒGƒLƒX•ª"));
+				this.fdbInfoMap.put("»–@•i¿•\¦ƒR[ƒh"                                      , rs.getString("»–@•i¿•\¦ƒR[ƒh"));
+				this.fdbInfoMap.put("»–@•i¿“à–óƒR[ƒh"                                      , rs.getString("»–@•i¿“à–óƒR[ƒh"));
+				this.fdbInfoMap.put("“ú–{ğ“x"                                                , rs.getString("“ú–{ğ“x"));
+				this.fdbInfoMap.put("_“x"                                                    , rs.getString("_“x"));
+				this.fdbInfoMap.put("“s“¹•{Œ§ƒR[ƒh"                                          , rs.getString("“s“¹•{Œ§ƒR[ƒh"));
+				this.fdbInfoMap.put("ğ—Ş–¡•ª—Ş"                                              , rs.getString("ğ—Ş–¡•ª—Ş"));
+				this.fdbInfoMap.put("´ğ•Ä–¼"                                              , rs.getString("´ğ•Ä–¼"));
+				this.fdbInfoMap.put("´ğ•Ä•à‡"                                            , rs.getString("´ğ•Ä•à‡"));
+				this.fdbInfoMap.put("´ğŠ|•Ä–¼"                                              , rs.getString("´ğŠ|•Ä–¼"));
+				this.fdbInfoMap.put("´ğŠ|•Ä•à‡"                                            , rs.getString("´ğŠ|•Ä•à‡"));
+				this.fdbInfoMap.put("´ğ”Z’W“x‹æ•ª"                                          , rs.getString("´ğ”Z’W“x‹æ•ª"));
+				this.fdbInfoMap.put("—mğ•ª—Ş"                                                , rs.getString("—mğ•ª—Ş"));
+				this.fdbInfoMap.put("’²—•û–@—L–³‹æ•ª"                                        , rs.getString("’²—•û–@—L–³‹æ•ª"));
+				this.fdbInfoMap.put("—g‚°‚é"                                                  , rs.getString("—g‚°‚é"));
+				this.fdbInfoMap.put("“dqƒŒƒ“ƒW"                                              , rs.getString("“dqƒŒƒ“ƒW"));
+				this.fdbInfoMap.put("ƒtƒ‰ƒCƒpƒ“"                                              , rs.getString("ƒtƒ‰ƒCƒpƒ“"));
+				this.fdbInfoMap.put("ƒRƒ“ƒxƒNƒVƒ‡ƒ“ƒI[ƒuƒ“"                                  , rs.getString("ƒRƒ“ƒxƒNƒVƒ‡ƒ“ƒI[ƒuƒ“"));
+				this.fdbInfoMap.put("“’÷"                                                    , rs.getString("“’÷"));
+				this.fdbInfoMap.put("ö‚·"                                                    , rs.getString("ö‚·"));
+				this.fdbInfoMap.put("Ï‚é"                                                    , rs.getString("Ï‚é"));
+				this.fdbInfoMap.put("ƒI[ƒuƒ“ƒg[ƒXƒ^["                                      , rs.getString("ƒI[ƒuƒ“ƒg[ƒXƒ^["));
+				this.fdbInfoMap.put("©‘R‰ğ“€"                                                , rs.getString("©‘R‰ğ“€"));
+				this.fdbInfoMap.put("—¬…‰ğ“€"                                                , rs.getString("—¬…‰ğ“€"));
+				this.fdbInfoMap.put("—â‘ ŒÉ‰ğ“€"                                              , rs.getString("—â‘ ŒÉ‰ğ“€"));
+				this.fdbInfoMap.put("Šóß"                                                    , rs.getString("Šóß"));
 			}
-			else if(tblName.equals("M_FDBå•†å“æƒ…å ±_å“è³ªä¸€èˆ¬")){
+			else if(tblName.equals("M_FDB¤•iî•ñ_•i¿ˆê”Ê")){
 				/*******************************
-				 *         å“è³ªä¸€èˆ¬
+				 *         •i¿ˆê”Ê
 				 *******************************/
-				this.fdbInfoMap.put("æ¥­ç•Œã‚«ãƒ†ã‚´ãƒªåˆ†é¡"                                        , rs.getString("æ¥­ç•Œã‚«ãƒ†ã‚´ãƒªåˆ†é¡"));
-				this.fdbInfoMap.put("åŸå‹ãƒãƒ©å˜ä½ã®é‡é‡è¦å®š"                                  , rs.getString("åŸå‹ãƒãƒ©å˜ä½ã®é‡é‡è¦å®š"));
-				this.fdbInfoMap.put("åŸå‹ãƒãƒ©é‡é‡"                                            , rs.getString("åŸå‹ãƒãƒ©é‡é‡"));
-				this.fdbInfoMap.put("åŸå‹ãƒãƒ©ã‚µã‚¤ã‚ºï¼œå¹…ï¼"                                    , rs.getString("åŸå‹ãƒãƒ©ã‚µã‚¤ã‚ºï¼œå¹…ï¼"));
-				this.fdbInfoMap.put("åŸå‹ãƒãƒ©ã‚µã‚¤ã‚ºï¼œé«˜ã•ï¼"                                  , rs.getString("åŸå‹ãƒãƒ©ã‚µã‚¤ã‚ºï¼œé«˜ã•ï¼"));
-				this.fdbInfoMap.put("åŸå‹ãƒãƒ©ã‚µã‚¤ã‚ºï¼œå¥¥è¡Œï¼"                                  , rs.getString("åŸå‹ãƒãƒ©ã‚µã‚¤ã‚ºï¼œå¥¥è¡Œï¼"));
-				this.fdbInfoMap.put("åŸå‹ãƒãƒ©ã®å˜å“å½“ãŸã‚Šå…¥æ•°ç›®å®‰"                            , rs.getString("åŸå‹ãƒãƒ©ã®å˜å“å½“ãŸã‚Šå…¥æ•°ç›®å®‰"));
-				this.fdbInfoMap.put("å¬ã—ä¸ŠãŒã‚Šæ–¹ãƒ»åˆ©ç”¨æ–¹æ³•"                                  , rs.getString("å¬ã—ä¸ŠãŒã‚Šæ–¹ãƒ»åˆ©ç”¨æ–¹æ³•"));
-				this.fdbInfoMap.put("è£½é€ è€…å"                                                , rs.getString("è£½é€ è€…å"));
-				this.fdbInfoMap.put("è£½é€ è€…ä½æ‰€"                                              , rs.getString("è£½é€ è€…ä½æ‰€"));
-				this.fdbInfoMap.put("è£½é€ è€…é›»è©±ç•ªå·"                                          , rs.getString("è£½é€ è€…é›»è©±ç•ªå·"));
-				this.fdbInfoMap.put("è²©å£²è€…å"                                                , rs.getString("è²©å£²è€…å"));
-				this.fdbInfoMap.put("è²©å£²è€…ä½æ‰€"                                              , rs.getString("è²©å£²è€…ä½æ‰€"));
-				this.fdbInfoMap.put("è²©å£²è€…é›»è©±ç•ªå·"                                          , rs.getString("è²©å£²è€…é›»è©±ç•ªå·"));
-				this.fdbInfoMap.put("è¼¸å…¥è€…å"                                                , rs.getString("è¼¸å…¥è€…å"));
-				this.fdbInfoMap.put("è¼¸å…¥è€…ä½æ‰€"                                              , rs.getString("è¼¸å…¥è€…ä½æ‰€"));
-				this.fdbInfoMap.put("è¼¸å…¥è€…é›»è©±ç•ªå·"                                          , rs.getString("è¼¸å…¥è€…é›»è©±ç•ªå·"));
-				this.fdbInfoMap.put("åŠ å·¥è€…å"                                                , rs.getString("åŠ å·¥è€…å"));
-				this.fdbInfoMap.put("åŠ å·¥è€…ä½æ‰€"                                              , rs.getString("åŠ å·¥è€…ä½æ‰€"));
-				this.fdbInfoMap.put("æ¶ˆè²»è€…å•ã„åˆã‚ã›å…ˆ"                                      , rs.getString("æ¶ˆè²»è€…å•ã„åˆã‚ã›å…ˆ"));
-				this.fdbInfoMap.put("å“è³ªæƒ…å ±ä½œæˆæ‰¿èªæ—¥"                                      , rs.getString("å“è³ªæƒ…å ±ä½œæˆæ‰¿èªæ—¥"));
-				this.fdbInfoMap.put("å“è³ªä¿æŒå‰¤ã®æœ‰ç„¡"                                        , rs.getString("å“è³ªä¿æŒå‰¤ã®æœ‰ç„¡"));
-				this.fdbInfoMap.put("æœ‰æ©Ÿãƒ»ç‰¹å®šæ ½åŸ¹è¡¨ç¤º"                                      , rs.getString("æœ‰æ©Ÿãƒ»ç‰¹å®šæ ½åŸ¹è¡¨ç¤º"));
-				this.fdbInfoMap.put("è­¦å‘Šãƒ»ï¼°ï¼¬å¯¾å¿œè¡¨ç¤º"                                      , rs.getString("è­¦å‘Šãƒ»ï¼°ï¼¬å¯¾å¿œè¡¨ç¤º"));
-				this.fdbInfoMap.put("ç—…è€…ç”¨é£Ÿå“"                                              , rs.getString("ç—…è€…ç”¨é£Ÿå“"));
-				this.fdbInfoMap.put("å¦Šç”£å©¦ã€æˆä¹³å©¦ç”¨èª¿è£½ç²‰ä¹³"                                , rs.getString("å¦Šç”£å©¦ã€æˆä¹³å©¦ç”¨èª¿è£½ç²‰ä¹³"));
-				this.fdbInfoMap.put("ä¹³å¹¼å…ç”¨èª¿è£½ç²‰ä¹³"                                        , rs.getString("ä¹³å¹¼å…ç”¨èª¿è£½ç²‰ä¹³"));
-				this.fdbInfoMap.put("ãˆã‚“ä¸‹å›°é›£è€…ç”¨é£Ÿå“ï¼ˆé«˜é½¢è€…ç”¨é£Ÿå“ï¼‰"                      , rs.getString("ãˆã‚“ä¸‹å›°é›£è€…ç”¨é£Ÿå“ï¼ˆé«˜é½¢è€…ç”¨é£Ÿå“ï¼‰"));
-				this.fdbInfoMap.put("ç‰¹å®šä¿å¥ç”¨é£Ÿå“"                                          , rs.getString("ç‰¹å®šä¿å¥ç”¨é£Ÿå“"));
-				this.fdbInfoMap.put("æ „é¤Šæ©Ÿèƒ½é£Ÿå“"                                            , rs.getString("æ „é¤Šæ©Ÿèƒ½é£Ÿå“"));
-				this.fdbInfoMap.put("ç‰¹åˆ¥ç”¨é€”é£Ÿå“ç­‰ã®å•†å“ã‚³ãƒ¡ãƒ³ãƒˆ"                            , rs.getString("ç‰¹åˆ¥ç”¨é€”é£Ÿå“ç­‰ã®å•†å“ã‚³ãƒ¡ãƒ³ãƒˆ"));
+				this.fdbInfoMap.put("‹ÆŠEƒJƒeƒSƒŠ•ª—Ş"                                        , rs.getString("‹ÆŠEƒJƒeƒSƒŠ•ª—Ş"));
+				this.fdbInfoMap.put("Œ´Œ^ƒoƒ‰’PˆÊ‚Ìd—Ê‹K’è"                                  , rs.getString("Œ´Œ^ƒoƒ‰’PˆÊ‚Ìd—Ê‹K’è"));
+				this.fdbInfoMap.put("Œ´Œ^ƒoƒ‰d—Ê"                                            , rs.getString("Œ´Œ^ƒoƒ‰d—Ê"));
+				this.fdbInfoMap.put("Œ´Œ^ƒoƒ‰ƒTƒCƒYƒ•„"                                    , rs.getString("Œ´Œ^ƒoƒ‰ƒTƒCƒYƒ•„"));
+				this.fdbInfoMap.put("Œ´Œ^ƒoƒ‰ƒTƒCƒYƒ‚‚³„"                                  , rs.getString("Œ´Œ^ƒoƒ‰ƒTƒCƒYƒ‚‚³„"));
+				this.fdbInfoMap.put("Œ´Œ^ƒoƒ‰ƒTƒCƒYƒ‰œs„"                                  , rs.getString("Œ´Œ^ƒoƒ‰ƒTƒCƒYƒ‰œs„"));
+				this.fdbInfoMap.put("Œ´Œ^ƒoƒ‰‚Ì’P•i“–‚½‚è“ü”–ÚˆÀ"                            , rs.getString("Œ´Œ^ƒoƒ‰‚Ì’P•i“–‚½‚è“ü”–ÚˆÀ"));
+				this.fdbInfoMap.put("¢‚µã‚ª‚è•ûE—˜—p•û–@"                                  , rs.getString("¢‚µã‚ª‚è•ûE—˜—p•û–@"));
+				this.fdbInfoMap.put("»‘¢Ò–¼"                                                , rs.getString("»‘¢Ò–¼"));
+				this.fdbInfoMap.put("»‘¢ÒZŠ"                                              , rs.getString("»‘¢ÒZŠ"));
+				this.fdbInfoMap.put("»‘¢Ò“d˜b”Ô†"                                          , rs.getString("»‘¢Ò“d˜b”Ô†"));
+				this.fdbInfoMap.put("”Ì”„Ò–¼"                                                , rs.getString("”Ì”„Ò–¼"));
+				this.fdbInfoMap.put("”Ì”„ÒZŠ"                                              , rs.getString("”Ì”„ÒZŠ"));
+				this.fdbInfoMap.put("”Ì”„Ò“d˜b”Ô†"                                          , rs.getString("”Ì”„Ò“d˜b”Ô†"));
+				this.fdbInfoMap.put("—A“üÒ–¼"                                                , rs.getString("—A“üÒ–¼"));
+				this.fdbInfoMap.put("—A“üÒZŠ"                                              , rs.getString("—A“üÒZŠ"));
+				this.fdbInfoMap.put("—A“üÒ“d˜b”Ô†"                                          , rs.getString("—A“üÒ“d˜b”Ô†"));
+				this.fdbInfoMap.put("‰ÁHÒ–¼"                                                , rs.getString("‰ÁHÒ–¼"));
+				this.fdbInfoMap.put("‰ÁHÒZŠ"                                              , rs.getString("‰ÁHÒZŠ"));
+				this.fdbInfoMap.put("Á”ïÒ–â‚¢‡‚í‚¹æ"                                      , rs.getString("Á”ïÒ–â‚¢‡‚í‚¹æ"));
+				this.fdbInfoMap.put("•i¿î•ñì¬³”F“ú"                                      , rs.getString("•i¿î•ñì¬³”F“ú"));
+				this.fdbInfoMap.put("•i¿•ÛÜ‚Ì—L–³"                                        , rs.getString("•i¿•ÛÜ‚Ì—L–³"));
+				this.fdbInfoMap.put("—L‹@E“Á’èÍ”|•\¦"                                      , rs.getString("—L‹@E“Á’èÍ”|•\¦"));
+				this.fdbInfoMap.put("ŒxE‚o‚k‘Î‰•\¦"                                      , rs.getString("ŒxE‚o‚k‘Î‰•\¦"));
+				this.fdbInfoMap.put("•aÒ—pH•i"                                              , rs.getString("•aÒ—pH•i"));
+				this.fdbInfoMap.put("”DY•wAö“û•w—p’²»•²“û"                                , rs.getString("”DY•wAö“û•w—p’²»•²“û"));
+				this.fdbInfoMap.put("“û—c™—p’²»•²“û"                                        , rs.getString("“û—c™—p’²»•²“û"));
+				this.fdbInfoMap.put("‚¦‚ñ‰º¢“ïÒ—pH•ii‚—îÒ—pH•ij"                      , rs.getString("‚¦‚ñ‰º¢“ïÒ—pH•ii‚—îÒ—pH•ij"));
+				this.fdbInfoMap.put("“Á’è•ÛŒ’—pH•i"                                          , rs.getString("“Á’è•ÛŒ’—pH•i"));
+				this.fdbInfoMap.put("‰h—{‹@”\H•i"                                            , rs.getString("‰h—{‹@”\H•i"));
+				this.fdbInfoMap.put("“Á•Ê—p“rH•i“™‚Ì¤•iƒRƒƒ“ƒg"                            , rs.getString("“Á•Ê—p“rH•i“™‚Ì¤•iƒRƒƒ“ƒg"));
 			}
-			else if(tblName.equals("M_FDBå•†å“æƒ…å ±_å“è³ªè©³ç´°")){
+			else if(tblName.equals("M_FDB¤•iî•ñ_•i¿Ú×")){
 				/*******************************
-				 *         å“è³ªè©³ç´°
+				 *         •i¿Ú×
 				 *******************************/
-				this.fdbInfoMap.put("è£½é€ è€…ã®ï¼°ï¼¬ä¿é™ºåŠ å…¥å†…å®¹"                                , rs.getString("è£½é€ è€…ã®ï¼°ï¼¬ä¿é™ºåŠ å…¥å†…å®¹"));
-				this.fdbInfoMap.put("è£½é€ å·¥å ´ã®ã‚¢ãƒ¬ãƒ«ã‚²ãƒ³ã‚³ãƒ³ã‚¿ãƒŸæ³¨æ„å–šèµ·"                    , rs.getString("è£½é€ å·¥å ´ã®ã‚¢ãƒ¬ãƒ«ã‚²ãƒ³ã‚³ãƒ³ã‚¿ãƒŸæ³¨æ„å–šèµ·"));
-				this.fdbInfoMap.put("è²©å£²è€…ã®ï¼°ï¼¬ä¿é™ºåŠ å…¥å†…å®¹"                                , rs.getString("è²©å£²è€…ã®ï¼°ï¼¬ä¿é™ºåŠ å…¥å†…å®¹"));
-				this.fdbInfoMap.put("å“è³ªç³»ãƒ»æ „é¤Šæƒ…å ±ã®æ›´æ–°æ—¥"                                , rs.getString("å“è³ªç³»ãƒ»æ „é¤Šæƒ…å ±ã®æ›´æ–°æ—¥"));
-				this.fdbInfoMap.put("åŸææ–™ï¼ˆå€‹åˆ¥ï¼‰"                                          , rs.getString("åŸææ–™ï¼ˆå€‹åˆ¥ï¼‰"));
-				this.fdbInfoMap.put("åŸææ–™ï¼ˆå€‹åˆ¥ï¼‰ã®é…åˆæ¯”ç‡"                                , rs.getString("åŸææ–™ï¼ˆå€‹åˆ¥ï¼‰ã®é…åˆæ¯”ç‡"));
-				this.fdbInfoMap.put("è£½é€ å·¥ç¨‹å›³"                                              , rs.getString("è£½é€ å·¥ç¨‹å›³"));
-				this.fdbInfoMap.put("è£½é€ å·¥ç¨‹å›³_æ‹¡å¼µå­"                                       , rs.getString("è£½é€ å·¥ç¨‹å›³_æ‹¡å¼µå­"));
-				this.fdbInfoMap.put("è‡ªç¤¾æ¤œæŸ»å®¤ã®æœ‰ç„¡"                                        , rs.getString("è‡ªç¤¾æ¤œæŸ»å®¤ã®æœ‰ç„¡"));
-				this.fdbInfoMap.put("å“è³ªè¦æ ¼ã¨ç®¡ç†åŸºæº–"                                      , rs.getString("å“è³ªè¦æ ¼ã¨ç®¡ç†åŸºæº–"));
-				this.fdbInfoMap.put("å“è³ªè¦æ ¼ã¨ç®¡ç†åŸºæº–_æ‹¡å¼µå­"                               , rs.getString("å“è³ªè¦æ ¼ã¨ç®¡ç†åŸºæº–_æ‹¡å¼µå­"));
+				this.fdbInfoMap.put("»‘¢Ò‚Ì‚o‚k•ÛŒ¯‰Á“ü“à—e"                                , rs.getString("»‘¢Ò‚Ì‚o‚k•ÛŒ¯‰Á“ü“à—e"));
+				this.fdbInfoMap.put("»‘¢Hê‚ÌƒAƒŒƒ‹ƒQƒ“ƒRƒ“ƒ^ƒ~’ˆÓŠ«‹N"                    , rs.getString("»‘¢Hê‚ÌƒAƒŒƒ‹ƒQƒ“ƒRƒ“ƒ^ƒ~’ˆÓŠ«‹N"));
+				this.fdbInfoMap.put("”Ì”„Ò‚Ì‚o‚k•ÛŒ¯‰Á“ü“à—e"                                , rs.getString("”Ì”„Ò‚Ì‚o‚k•ÛŒ¯‰Á“ü“à—e"));
+				this.fdbInfoMap.put("•i¿ŒnE‰h—{î•ñ‚ÌXV“ú"                                , rs.getString("•i¿ŒnE‰h—{î•ñ‚ÌXV“ú"));
+				this.fdbInfoMap.put("Œ´Ş—¿iŒÂ•Êj"                                          , rs.getString("Œ´Ş—¿iŒÂ•Êj"));
+				this.fdbInfoMap.put("Œ´Ş—¿iŒÂ•Êj‚Ì”z‡”ä—¦"                                , rs.getString("Œ´Ş—¿iŒÂ•Êj‚Ì”z‡”ä—¦"));
+				this.fdbInfoMap.put("»‘¢H’ö}"                                              , rs.getString("»‘¢H’ö}"));
+				this.fdbInfoMap.put("»‘¢H’ö}_Šg’£q"                                       , rs.getString("»‘¢H’ö}_Šg’£q"));
+				this.fdbInfoMap.put("©ĞŒŸ¸º‚Ì—L–³"                                        , rs.getString("©ĞŒŸ¸º‚Ì—L–³"));
+				this.fdbInfoMap.put("•i¿‹KŠi‚ÆŠÇ—Šî€"                                      , rs.getString("•i¿‹KŠi‚ÆŠÇ—Šî€"));
+				this.fdbInfoMap.put("•i¿‹KŠi‚ÆŠÇ—Šî€_Šg’£q"                               , rs.getString("•i¿‹KŠi‚ÆŠÇ—Šî€_Šg’£q"));
 			}
-			else if(tblName.equals("M_FDBå•†å“æƒ…å ±_ï½±ï¾šï¾™ï½¹ï¾ï¾ä»–")){
+			else if(tblName.equals("M_FDB¤•iî•ñ_±ÚÙ¹Şİ‘¼")){
 				/*******************************
-				 *         ï½±ï¾šï¾™ï½¹ï¾ï¾ä»–
+				 *         ±ÚÙ¹Şİ‘¼
 				 *******************************/
-				this.fdbInfoMap.put("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šå°éº¦"                                    , rs.getString("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šå°éº¦"));
-				this.fdbInfoMap.put("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šãã°"                                    , rs.getString("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šãã°"));
-				this.fdbInfoMap.put("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šåµ"                                      , rs.getString("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šåµ"));
-				this.fdbInfoMap.put("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šä¹³"                                      , rs.getString("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šä¹³"));
-				this.fdbInfoMap.put("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šè½èŠ±ç”Ÿ"                                  , rs.getString("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šè½èŠ±ç”Ÿ"));
-				this.fdbInfoMap.put("æ¨å¥¨ä»¥ä¸‹ã®ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªç¢ºèªå®Ÿæ–½"                        , rs.getString("æ¨å¥¨ä»¥ä¸‹ã®ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªç¢ºèªå®Ÿæ–½"));
-				this.fdbInfoMap.put("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šã‚ã‚ã³"                                  , rs.getString("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šã‚ã‚ã³"));
-				this.fdbInfoMap.put("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šã„ã‹"                                    , rs.getString("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šã„ã‹"));
-				this.fdbInfoMap.put("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šã„ãã‚‰"                                  , rs.getString("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šã„ãã‚‰"));
-				this.fdbInfoMap.put("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šãˆã³"                                    , rs.getString("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šãˆã³"));
-				this.fdbInfoMap.put("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šã‚ªãƒ¬ãƒ³ã‚¸"                                , rs.getString("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šã‚ªãƒ¬ãƒ³ã‚¸"));
-				this.fdbInfoMap.put("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šã‹ã«"                                    , rs.getString("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šã‹ã«"));
-				this.fdbInfoMap.put("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šã‚­ã‚¦ã‚¤ãƒ•ãƒ«ãƒ¼ãƒ„"                          , rs.getString("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šã‚­ã‚¦ã‚¤ãƒ•ãƒ«ãƒ¼ãƒ„"));
-				this.fdbInfoMap.put("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šç‰›è‚‰"                                    , rs.getString("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šç‰›è‚‰"));
-				this.fdbInfoMap.put("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šãã‚‹ã¿"                                  , rs.getString("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šãã‚‹ã¿"));
-				this.fdbInfoMap.put("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šã•ã‘"                                    , rs.getString("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šã•ã‘"));
-				this.fdbInfoMap.put("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šã•ã°"                                    , rs.getString("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šã•ã°"));
-				this.fdbInfoMap.put("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šå¤§è±†"                                    , rs.getString("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šå¤§è±†"));
-				this.fdbInfoMap.put("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šé¶è‚‰"                                    , rs.getString("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šé¶è‚‰"));
-				this.fdbInfoMap.put("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šè±šè‚‰"                                    , rs.getString("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šè±šè‚‰"));
-				this.fdbInfoMap.put("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šã¾ã¤ãŸã‘"                                , rs.getString("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šã¾ã¤ãŸã‘"));
-				this.fdbInfoMap.put("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šã‚‚ã‚‚"                                    , rs.getString("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šã‚‚ã‚‚"));
-				this.fdbInfoMap.put("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šã‚„ã¾ã„ã‚‚"                                , rs.getString("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šã‚„ã¾ã„ã‚‚"));
-				this.fdbInfoMap.put("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šã‚Šã‚“ã”"                                  , rs.getString("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šã‚Šã‚“ã”"));
-				this.fdbInfoMap.put("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šã‚¼ãƒ©ãƒãƒ³"                                , rs.getString("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šã‚¼ãƒ©ãƒãƒ³"));
-				this.fdbInfoMap.put("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šãƒãƒŠãƒŠ"                                  , rs.getString("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šãƒãƒŠãƒŠ"));
-				this.fdbInfoMap.put("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šé­šä»‹é¡"                                  , rs.getString("ã‚¢ãƒ¬ãƒ«ã‚®ãƒ¼ç‰©è³ªï¼šé­šä»‹é¡"));
-				this.fdbInfoMap.put("ä¸»åŸæ–™ã®éºä¼å­çµ„ã¿æ›ãˆåŒºåˆ†"                              , rs.getString("ä¸»åŸæ–™ã®éºä¼å­çµ„ã¿æ›ãˆåŒºåˆ†"));
-				this.fdbInfoMap.put("ä¸»åŸæ–™ã®éºä¼å­çµ„ã¿æ›ãˆè¡¨ç¤ºã®æœ‰ç„¡"                        , rs.getString("ä¸»åŸæ–™ã®éºä¼å­çµ„ã¿æ›ãˆè¡¨ç¤ºã®æœ‰ç„¡"));
-				this.fdbInfoMap.put("ä¸»åŸæ–™ã®éºä¼å­çµ„ã¿æ›ãˆç¾©å‹™è¡¨ç¤º"                          , rs.getString("ä¸»åŸæ–™ã®éºä¼å­çµ„ã¿æ›ãˆç¾©å‹™è¡¨ç¤º"));
+				this.fdbInfoMap.put("ƒAƒŒƒ‹ƒM[•¨¿F¬”"                                    , rs.getString("ƒAƒŒƒ‹ƒM[•¨¿F¬”"));
+				this.fdbInfoMap.put("ƒAƒŒƒ‹ƒM[•¨¿F‚»‚Î"                                    , rs.getString("ƒAƒŒƒ‹ƒM[•¨¿F‚»‚Î"));
+				this.fdbInfoMap.put("ƒAƒŒƒ‹ƒM[•¨¿F—‘"                                      , rs.getString("ƒAƒŒƒ‹ƒM[•¨¿F—‘"));
+				this.fdbInfoMap.put("ƒAƒŒƒ‹ƒM[•¨¿F“û"                                      , rs.getString("ƒAƒŒƒ‹ƒM[•¨¿F“û"));
+				this.fdbInfoMap.put("ƒAƒŒƒ‹ƒM[•¨¿F—‰Ô¶"                                  , rs.getString("ƒAƒŒƒ‹ƒM[•¨¿F—‰Ô¶"));
+				this.fdbInfoMap.put("„§ˆÈ‰º‚ÌƒAƒŒƒ‹ƒM[•¨¿Šm”FÀ{"                        , rs.getString("„§ˆÈ‰º‚ÌƒAƒŒƒ‹ƒM[•¨¿Šm”FÀ{"));
+				this.fdbInfoMap.put("ƒAƒŒƒ‹ƒM[•¨¿F‚ ‚í‚Ñ"                                  , rs.getString("ƒAƒŒƒ‹ƒM[•¨¿F‚ ‚í‚Ñ"));
+				this.fdbInfoMap.put("ƒAƒŒƒ‹ƒM[•¨¿F‚¢‚©"                                    , rs.getString("ƒAƒŒƒ‹ƒM[•¨¿F‚¢‚©"));
+				this.fdbInfoMap.put("ƒAƒŒƒ‹ƒM[•¨¿F‚¢‚­‚ç"                                  , rs.getString("ƒAƒŒƒ‹ƒM[•¨¿F‚¢‚­‚ç"));
+				this.fdbInfoMap.put("ƒAƒŒƒ‹ƒM[•¨¿F‚¦‚Ñ"                                    , rs.getString("ƒAƒŒƒ‹ƒM[•¨¿F‚¦‚Ñ"));
+				this.fdbInfoMap.put("ƒAƒŒƒ‹ƒM[•¨¿FƒIƒŒƒ“ƒW"                                , rs.getString("ƒAƒŒƒ‹ƒM[•¨¿FƒIƒŒƒ“ƒW"));
+				this.fdbInfoMap.put("ƒAƒŒƒ‹ƒM[•¨¿F‚©‚É"                                    , rs.getString("ƒAƒŒƒ‹ƒM[•¨¿F‚©‚É"));
+				this.fdbInfoMap.put("ƒAƒŒƒ‹ƒM[•¨¿FƒLƒEƒCƒtƒ‹[ƒc"                          , rs.getString("ƒAƒŒƒ‹ƒM[•¨¿FƒLƒEƒCƒtƒ‹[ƒc"));
+				this.fdbInfoMap.put("ƒAƒŒƒ‹ƒM[•¨¿F‹“÷"                                    , rs.getString("ƒAƒŒƒ‹ƒM[•¨¿F‹“÷"));
+				this.fdbInfoMap.put("ƒAƒŒƒ‹ƒM[•¨¿F‚­‚é‚İ"                                  , rs.getString("ƒAƒŒƒ‹ƒM[•¨¿F‚­‚é‚İ"));
+				this.fdbInfoMap.put("ƒAƒŒƒ‹ƒM[•¨¿F‚³‚¯"                                    , rs.getString("ƒAƒŒƒ‹ƒM[•¨¿F‚³‚¯"));
+				this.fdbInfoMap.put("ƒAƒŒƒ‹ƒM[•¨¿F‚³‚Î"                                    , rs.getString("ƒAƒŒƒ‹ƒM[•¨¿F‚³‚Î"));
+				this.fdbInfoMap.put("ƒAƒŒƒ‹ƒM[•¨¿F‘å“¤"                                    , rs.getString("ƒAƒŒƒ‹ƒM[•¨¿F‘å“¤"));
+				this.fdbInfoMap.put("ƒAƒŒƒ‹ƒM[•¨¿FŒ{“÷"                                    , rs.getString("ƒAƒŒƒ‹ƒM[•¨¿FŒ{“÷"));
+				this.fdbInfoMap.put("ƒAƒŒƒ‹ƒM[•¨¿F“Ø“÷"                                    , rs.getString("ƒAƒŒƒ‹ƒM[•¨¿F“Ø“÷"));
+				this.fdbInfoMap.put("ƒAƒŒƒ‹ƒM[•¨¿F‚Ü‚Â‚½‚¯"                                , rs.getString("ƒAƒŒƒ‹ƒM[•¨¿F‚Ü‚Â‚½‚¯"));
+				this.fdbInfoMap.put("ƒAƒŒƒ‹ƒM[•¨¿F‚à‚à"                                    , rs.getString("ƒAƒŒƒ‹ƒM[•¨¿F‚à‚à"));
+				this.fdbInfoMap.put("ƒAƒŒƒ‹ƒM[•¨¿F‚â‚Ü‚¢‚à"                                , rs.getString("ƒAƒŒƒ‹ƒM[•¨¿F‚â‚Ü‚¢‚à"));
+				this.fdbInfoMap.put("ƒAƒŒƒ‹ƒM[•¨¿F‚è‚ñ‚²"                                  , rs.getString("ƒAƒŒƒ‹ƒM[•¨¿F‚è‚ñ‚²"));
+				this.fdbInfoMap.put("ƒAƒŒƒ‹ƒM[•¨¿Fƒ[ƒ‰ƒ`ƒ“"                                , rs.getString("ƒAƒŒƒ‹ƒM[•¨¿Fƒ[ƒ‰ƒ`ƒ“"));
+				this.fdbInfoMap.put("ƒAƒŒƒ‹ƒM[•¨¿Fƒoƒiƒi"                                  , rs.getString("ƒAƒŒƒ‹ƒM[•¨¿Fƒoƒiƒi"));
+				this.fdbInfoMap.put("ƒAƒŒƒ‹ƒM[•¨¿F‹›‰î—Ş"                                  , rs.getString("ƒAƒŒƒ‹ƒM[•¨¿F‹›‰î—Ş"));
+				this.fdbInfoMap.put("åŒ´—¿‚Ìˆâ“`q‘g‚İŠ·‚¦‹æ•ª"                              , rs.getString("åŒ´—¿‚Ìˆâ“`q‘g‚İŠ·‚¦‹æ•ª"));
+				this.fdbInfoMap.put("åŒ´—¿‚Ìˆâ“`q‘g‚İŠ·‚¦•\¦‚Ì—L–³"                        , rs.getString("åŒ´—¿‚Ìˆâ“`q‘g‚İŠ·‚¦•\¦‚Ì—L–³"));
+				this.fdbInfoMap.put("åŒ´—¿‚Ìˆâ“`q‘g‚İŠ·‚¦‹`–±•\¦"                          , rs.getString("åŒ´—¿‚Ìˆâ“`q‘g‚İŠ·‚¦‹`–±•\¦"));
 			}
-			else if(tblName.equals("M_FDBå•†å“æƒ…å ±_è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†")){
+			else if(tblName.equals("M_FDB¤•iî•ñ_ŒvZ—p‰h—{¬•ª")){
 				/*******************************
-				 *        è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†
+				 *        ŒvZ—p‰h—{¬•ª
 				 *******************************/
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šåˆ†æãƒ»è¨ˆç®—å˜ä½"                          , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šåˆ†æãƒ»è¨ˆç®—å˜ä½"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šåˆ†æãƒ»è¨ˆç®—åŒºåˆ†ï¼ˆæ „é¤Šè¡¨ç¤ºåŸºæº–ï¼•é …ç›®ï¼‰"    , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šåˆ†æãƒ»è¨ˆç®—åŒºåˆ†ï¼ˆæ „é¤Šè¡¨ç¤ºåŸºæº–ï¼•é …ç›®ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šã‚¨ãƒãƒ«ã‚®ãƒ¼ï¼ˆï½‹ï½ƒï½ï½Œï¼‰"                  , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šã‚¨ãƒãƒ«ã‚®ãƒ¼ï¼ˆï½‹ï½ƒï½ï½Œï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šãŸã‚“ã±ãè³ªï¼ˆï½‡ï¼‰"                        , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šãŸã‚“ã±ãè³ªï¼ˆï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šè„‚è³ªï¼ˆï½‡ï¼‰"                              , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šè„‚è³ªï¼ˆï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šç‚­æ°´åŒ–ç‰©ï¼ˆï½‡ï¼‰"                          , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šç‚­æ°´åŒ–ç‰©ï¼ˆï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šãƒŠãƒˆãƒªã‚¦ãƒ ï¼ˆï½ï½‡ï¼‰"                      , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šãƒŠãƒˆãƒªã‚¦ãƒ ï¼ˆï½ï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šåˆ†æãƒ»è¨ˆç®—åŒºåˆ†ï¼ˆæ „é¤Šè¡¨ç¤ºåŸºæº–ï¼•é …ç›®ä»¥å¤–ï¼‰", rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šåˆ†æãƒ»è¨ˆç®—åŒºåˆ†ï¼ˆæ „é¤Šè¡¨ç¤ºåŸºæº–ï¼•é …ç›®ä»¥å¤–ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šç°åˆ†ï¼ˆï½‡ï¼‰"                              , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šç°åˆ†ï¼ˆï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šã‚«ãƒªã‚¦ãƒ ï¼ˆï½ï½‡ï¼‰"                        , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šã‚«ãƒªã‚¦ãƒ ï¼ˆï½ï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šã‚«ãƒ«ã‚·ã‚¦ãƒ ï¼ˆï½ï½‡ï¼‰"                      , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šã‚«ãƒ«ã‚·ã‚¦ãƒ ï¼ˆï½ï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šãƒã‚°ãƒã‚·ã‚¦ãƒ ï¼ˆï½ï½‡ï¼‰"                    , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šãƒã‚°ãƒã‚·ã‚¦ãƒ ï¼ˆï½ï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šãƒªãƒ³ï¼ˆï½ï½‡ï¼‰"                            , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šãƒªãƒ³ï¼ˆï½ï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šé‰„ï¼ˆï½ï½‡ï¼‰"                              , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šé‰„ï¼ˆï½ï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šäºœé‰›ï¼ˆï½ï½‡ï¼‰"                            , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šäºœé‰›ï¼ˆï½ï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šéŠ…ï¼ˆï½ï½‡ï¼‰"                              , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šéŠ…ï¼ˆï½ï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šãƒãƒ³ã‚¬ãƒ³ï¼ˆï½ï½‡ï¼‰"                        , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šãƒãƒ³ã‚¬ãƒ³ï¼ˆï½ï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šãƒ“ã‚¿ãƒŸãƒ³ï¼¡ï¼ˆÎ¼ï½‡ï¼‰"                      , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šãƒ“ã‚¿ãƒŸãƒ³ï¼¡ï¼ˆÎ¼ï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šãƒ¬ãƒãƒãƒ¼ãƒ«ï¼ˆÎ¼ï½‡ï¼‰"                      , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šãƒ¬ãƒãƒãƒ¼ãƒ«ï¼ˆÎ¼ï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šÎ±ï¼ã‚«ãƒ­ãƒ†ãƒ³ï¼ˆÎ¼ï½‡ï¼‰"                    , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šÎ±ï¼ã‚«ãƒ­ãƒ†ãƒ³ï¼ˆÎ¼ï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šÎ²ï¼ã‚«ãƒ­ãƒ†ãƒ³ï¼ˆÎ¼ï½‡ï¼‰"                    , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šÎ²ï¼ã‚«ãƒ­ãƒ†ãƒ³ï¼ˆÎ¼ï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šã‚¯ãƒªãƒ—ãƒˆã‚­ã‚µãƒ³ãƒãƒ³ï¼ˆÎ¼ï½‡ï¼‰"              , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šã‚¯ãƒªãƒ—ãƒˆã‚­ã‚µãƒ³ãƒãƒ³ï¼ˆÎ¼ï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šÎ²ï¼ã‚«ãƒ­ãƒ†ãƒ³å½“é‡ï¼ˆÎ¼ï½‡ï¼‰"                , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šÎ²ï¼ã‚«ãƒ­ãƒ†ãƒ³å½“é‡ï¼ˆÎ¼ï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šãƒ¬ãƒãƒãƒ¼ãƒ«å½“é‡ï¼ˆÎ¼ï½‡ï¼‰"                  , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šãƒ¬ãƒãƒãƒ¼ãƒ«å½“é‡ï¼ˆÎ¼ï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šãƒ“ã‚¿ãƒŸãƒ³ï¼¤ï¼ˆÎ¼ï½‡ï¼‰"                      , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šãƒ“ã‚¿ãƒŸãƒ³ï¼¤ï¼ˆÎ¼ï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šãƒ“ã‚¿ãƒŸãƒ³ï¼¥ï¼ˆï½ï½‡ï¼‰"                      , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šãƒ“ã‚¿ãƒŸãƒ³ï¼¥ï¼ˆï½ï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šÎ±ï¼ãƒˆã‚³ãƒ•ã‚§ãƒ­ãƒ¼ãƒ«ï¼ˆï½ï½‡ï¼‰"              , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šÎ±ï¼ãƒˆã‚³ãƒ•ã‚§ãƒ­ãƒ¼ãƒ«ï¼ˆï½ï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šÎ²ï¼ãƒˆã‚³ãƒ•ã‚§ãƒ­ãƒ¼ãƒ«ï¼ˆï½ï½‡ï¼‰"              , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šÎ²ï¼ãƒˆã‚³ãƒ•ã‚§ãƒ­ãƒ¼ãƒ«ï¼ˆï½ï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šÎ³ï¼ãƒˆã‚³ãƒ•ã‚§ãƒ­ãƒ¼ãƒ«ï¼ˆï½ï½‡ï¼‰"              , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šÎ³ï¼ãƒˆã‚³ãƒ•ã‚§ãƒ­ãƒ¼ãƒ«ï¼ˆï½ï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šÎ´ï¼ãƒˆã‚³ãƒ•ã‚§ãƒ­ãƒ¼ãƒ«ï¼ˆï½ï½‡ï¼‰"              , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šÎ´ï¼ãƒˆã‚³ãƒ•ã‚§ãƒ­ãƒ¼ãƒ«ï¼ˆï½ï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šãƒ“ã‚¿ãƒŸãƒ³ï¼«ï¼ˆÎ¼ï½‡ï¼‰"                      , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šãƒ“ã‚¿ãƒŸãƒ³ï¼«ï¼ˆÎ¼ï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šãƒ“ã‚¿ãƒŸãƒ³ï¼¢ï¼‘ï¼ˆï½ï½‡ï¼‰"                    , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šãƒ“ã‚¿ãƒŸãƒ³ï¼¢ï¼‘ï¼ˆï½ï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šãƒ“ã‚¿ãƒŸãƒ³ï¼¢ï¼’ï¼ˆï½ï½‡ï¼‰"                    , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šãƒ“ã‚¿ãƒŸãƒ³ï¼¢ï¼’ï¼ˆï½ï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šãƒŠã‚¤ã‚¢ã‚·ãƒ³ï¼ˆï½ï½‡ï¼‰"                      , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šãƒŠã‚¤ã‚¢ã‚·ãƒ³ï¼ˆï½ï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šãƒ“ã‚¿ãƒŸãƒ³ï¼¢ï¼–ï¼ˆï½ï½‡ï¼‰"                    , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šãƒ“ã‚¿ãƒŸãƒ³ï¼¢ï¼–ï¼ˆï½ï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šãƒ“ã‚¿ãƒŸãƒ³ï¼¢ï¼‘ï¼’ï¼ˆÎ¼ï½‡ï¼‰"                  , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šãƒ“ã‚¿ãƒŸãƒ³ï¼¢ï¼‘ï¼’ï¼ˆÎ¼ï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šè‘‰é…¸ï¼ˆÎ¼ï½‡ï¼‰"                            , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šè‘‰é…¸ï¼ˆÎ¼ï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šãƒ‘ãƒ³ãƒˆãƒ†ãƒ³é…¸ï¼ˆï½ï½‡ï¼‰"                    , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šãƒ‘ãƒ³ãƒˆãƒ†ãƒ³é…¸ï¼ˆï½ï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šãƒ“ã‚¿ãƒŸãƒ³ï¼£ï¼ˆï½ï½‡ï¼‰"                      , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šãƒ“ã‚¿ãƒŸãƒ³ï¼£ï¼ˆï½ï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šé£½å’Œè„‚è‚ªé…¸ï¼ˆï½‡ï¼‰"                        , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šé£½å’Œè„‚è‚ªé…¸ï¼ˆï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šä¸€ä¾¡ä¸é£½å’Œè„‚è‚ªé…¸ï¼ˆï½‡ï¼‰"                  , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šä¸€ä¾¡ä¸é£½å’Œè„‚è‚ªé…¸ï¼ˆï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šå¤šä¾¡ä¸é£½å’Œè„‚è‚ªé…¸ï¼ˆï½‡ï¼‰"                  , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šå¤šä¾¡ä¸é£½å’Œè„‚è‚ªé…¸ï¼ˆï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šã‚³ãƒ¬ã‚¹ãƒ†ãƒ­ãƒ¼ãƒ«ï¼ˆï½ï½‡ï¼‰"                  , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šã‚³ãƒ¬ã‚¹ãƒ†ãƒ­ãƒ¼ãƒ«ï¼ˆï½ï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šæ°´æº¶æ€§é£Ÿç‰©ç¹Šç¶­ï¼ˆï½‡ï¼‰"                    , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šæ°´æº¶æ€§é£Ÿç‰©ç¹Šç¶­ï¼ˆï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šä¸æ°´æº¶æ€§é£Ÿç‰©ç¹Šç¶­ï¼ˆï½‡ï¼‰"                  , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šä¸æ°´æº¶æ€§é£Ÿç‰©ç¹Šç¶­ï¼ˆï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šé£Ÿç‰©ç¹Šç¶­ç·é‡ï¼ˆï½‡ï¼‰"                      , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šé£Ÿç‰©ç¹Šç¶­ç·é‡ï¼ˆï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šç³–è³ªï¼ˆï½‡ï¼‰"                              , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šç³–è³ªï¼ˆï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šé£Ÿå¡©ç›¸å½“é‡ï¼ˆï½‡ï¼‰"                        , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šé£Ÿå¡©ç›¸å½“é‡ï¼ˆï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šã‚·ãƒ§ç³–ï¼ˆï½‡ï¼‰"                            , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šã‚·ãƒ§ç³–ï¼ˆï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šã‚¯ãƒ­ãƒ ï¼ˆÎ¼ï½‡ï¼‰"                          , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šã‚¯ãƒ­ãƒ ï¼ˆÎ¼ï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šã‚»ãƒ¬ãƒ³ï¼ˆÎ¼ï½‡ï¼‰"                          , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šã‚»ãƒ¬ãƒ³ï¼ˆÎ¼ï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šãƒ¨ã‚¦ç´ ï¼ˆÎ¼ï½‡ï¼‰"                          , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šãƒ¨ã‚¦ç´ ï¼ˆÎ¼ï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šãƒ“ã‚ªãƒãƒ³ï¼ˆÎ¼ï½‡ï¼‰"                        , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šãƒ“ã‚ªãƒãƒ³ï¼ˆÎ¼ï½‡ï¼‰"));
-				this.fdbInfoMap.put("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šç³–é¡ï¼ˆï½‡ï¼‰"                              , rs.getString("è¨ˆç®—ç”¨æ „é¤Šæˆåˆ†ï¼šç³–é¡ï¼ˆï½‡ï¼‰"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªF•ªÍEŒvZ’PˆÊ"                          , rs.getString("ŒvZ—p‰h—{¬•ªF•ªÍEŒvZ’PˆÊ"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªF•ªÍEŒvZ‹æ•ªi‰h—{•\¦Šî€‚T€–Új"    , rs.getString("ŒvZ—p‰h—{¬•ªF•ªÍEŒvZ‹æ•ªi‰h—{•\¦Šî€‚T€–Új"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªFƒGƒlƒ‹ƒM[i‚‹‚ƒ‚‚Œj"                  , rs.getString("ŒvZ—p‰h—{¬•ªFƒGƒlƒ‹ƒM[i‚‹‚ƒ‚‚Œj"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªF‚½‚ñ‚Ï‚­¿i‚‡j"                        , rs.getString("ŒvZ—p‰h—{¬•ªF‚½‚ñ‚Ï‚­¿i‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªF‰¿i‚‡j"                              , rs.getString("ŒvZ—p‰h—{¬•ªF‰¿i‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªF’Y…‰»•¨i‚‡j"                          , rs.getString("ŒvZ—p‰h—{¬•ªF’Y…‰»•¨i‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªFƒiƒgƒŠƒEƒ€i‚‚‡j"                      , rs.getString("ŒvZ—p‰h—{¬•ªFƒiƒgƒŠƒEƒ€i‚‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªF•ªÍEŒvZ‹æ•ªi‰h—{•\¦Šî€‚T€–ÚˆÈŠOj", rs.getString("ŒvZ—p‰h—{¬•ªF•ªÍEŒvZ‹æ•ªi‰h—{•\¦Šî€‚T€–ÚˆÈŠOj"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªFŠD•ªi‚‡j"                              , rs.getString("ŒvZ—p‰h—{¬•ªFŠD•ªi‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªFƒJƒŠƒEƒ€i‚‚‡j"                        , rs.getString("ŒvZ—p‰h—{¬•ªFƒJƒŠƒEƒ€i‚‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªFƒJƒ‹ƒVƒEƒ€i‚‚‡j"                      , rs.getString("ŒvZ—p‰h—{¬•ªFƒJƒ‹ƒVƒEƒ€i‚‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªFƒ}ƒOƒlƒVƒEƒ€i‚‚‡j"                    , rs.getString("ŒvZ—p‰h—{¬•ªFƒ}ƒOƒlƒVƒEƒ€i‚‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªFƒŠƒ“i‚‚‡j"                            , rs.getString("ŒvZ—p‰h—{¬•ªFƒŠƒ“i‚‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªF“Si‚‚‡j"                              , rs.getString("ŒvZ—p‰h—{¬•ªF“Si‚‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªFˆŸ‰”i‚‚‡j"                            , rs.getString("ŒvZ—p‰h—{¬•ªFˆŸ‰”i‚‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªF“ºi‚‚‡j"                              , rs.getString("ŒvZ—p‰h—{¬•ªF“ºi‚‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªFƒ}ƒ“ƒKƒ“i‚‚‡j"                        , rs.getString("ŒvZ—p‰h—{¬•ªFƒ}ƒ“ƒKƒ“i‚‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªFƒrƒ^ƒ~ƒ“‚`iƒÊ‚‡j"                      , rs.getString("ŒvZ—p‰h—{¬•ªFƒrƒ^ƒ~ƒ“‚`iƒÊ‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªFƒŒƒ`ƒm[ƒ‹iƒÊ‚‡j"                      , rs.getString("ŒvZ—p‰h—{¬•ªFƒŒƒ`ƒm[ƒ‹iƒÊ‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªFƒ¿|ƒJƒƒeƒ“iƒÊ‚‡j"                    , rs.getString("ŒvZ—p‰h—{¬•ªFƒ¿|ƒJƒƒeƒ“iƒÊ‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªFƒÀ|ƒJƒƒeƒ“iƒÊ‚‡j"                    , rs.getString("ŒvZ—p‰h—{¬•ªFƒÀ|ƒJƒƒeƒ“iƒÊ‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªFƒNƒŠƒvƒgƒLƒTƒ“ƒ`ƒ“iƒÊ‚‡j"              , rs.getString("ŒvZ—p‰h—{¬•ªFƒNƒŠƒvƒgƒLƒTƒ“ƒ`ƒ“iƒÊ‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªFƒÀ|ƒJƒƒeƒ““–—ÊiƒÊ‚‡j"                , rs.getString("ŒvZ—p‰h—{¬•ªFƒÀ|ƒJƒƒeƒ““–—ÊiƒÊ‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªFƒŒƒ`ƒm[ƒ‹“–—ÊiƒÊ‚‡j"                  , rs.getString("ŒvZ—p‰h—{¬•ªFƒŒƒ`ƒm[ƒ‹“–—ÊiƒÊ‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªFƒrƒ^ƒ~ƒ“‚ciƒÊ‚‡j"                      , rs.getString("ŒvZ—p‰h—{¬•ªFƒrƒ^ƒ~ƒ“‚ciƒÊ‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªFƒrƒ^ƒ~ƒ“‚di‚‚‡j"                      , rs.getString("ŒvZ—p‰h—{¬•ªFƒrƒ^ƒ~ƒ“‚di‚‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªFƒ¿|ƒgƒRƒtƒFƒ[ƒ‹i‚‚‡j"              , rs.getString("ŒvZ—p‰h—{¬•ªFƒ¿|ƒgƒRƒtƒFƒ[ƒ‹i‚‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªFƒÀ|ƒgƒRƒtƒFƒ[ƒ‹i‚‚‡j"              , rs.getString("ŒvZ—p‰h—{¬•ªFƒÀ|ƒgƒRƒtƒFƒ[ƒ‹i‚‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªFƒÁ|ƒgƒRƒtƒFƒ[ƒ‹i‚‚‡j"              , rs.getString("ŒvZ—p‰h—{¬•ªFƒÁ|ƒgƒRƒtƒFƒ[ƒ‹i‚‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªFƒÂ|ƒgƒRƒtƒFƒ[ƒ‹i‚‚‡j"              , rs.getString("ŒvZ—p‰h—{¬•ªFƒÂ|ƒgƒRƒtƒFƒ[ƒ‹i‚‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªFƒrƒ^ƒ~ƒ“‚jiƒÊ‚‡j"                      , rs.getString("ŒvZ—p‰h—{¬•ªFƒrƒ^ƒ~ƒ“‚jiƒÊ‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªFƒrƒ^ƒ~ƒ“‚a‚Pi‚‚‡j"                    , rs.getString("ŒvZ—p‰h—{¬•ªFƒrƒ^ƒ~ƒ“‚a‚Pi‚‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªFƒrƒ^ƒ~ƒ“‚a‚Qi‚‚‡j"                    , rs.getString("ŒvZ—p‰h—{¬•ªFƒrƒ^ƒ~ƒ“‚a‚Qi‚‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªFƒiƒCƒAƒVƒ“i‚‚‡j"                      , rs.getString("ŒvZ—p‰h—{¬•ªFƒiƒCƒAƒVƒ“i‚‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªFƒrƒ^ƒ~ƒ“‚a‚Ui‚‚‡j"                    , rs.getString("ŒvZ—p‰h—{¬•ªFƒrƒ^ƒ~ƒ“‚a‚Ui‚‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªFƒrƒ^ƒ~ƒ“‚a‚P‚QiƒÊ‚‡j"                  , rs.getString("ŒvZ—p‰h—{¬•ªFƒrƒ^ƒ~ƒ“‚a‚P‚QiƒÊ‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªF—t_iƒÊ‚‡j"                            , rs.getString("ŒvZ—p‰h—{¬•ªF—t_iƒÊ‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªFƒpƒ“ƒgƒeƒ“_i‚‚‡j"                    , rs.getString("ŒvZ—p‰h—{¬•ªFƒpƒ“ƒgƒeƒ“_i‚‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªFƒrƒ^ƒ~ƒ“‚bi‚‚‡j"                      , rs.getString("ŒvZ—p‰h—{¬•ªFƒrƒ^ƒ~ƒ“‚bi‚‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªF–O˜a‰–b_i‚‡j"                        , rs.getString("ŒvZ—p‰h—{¬•ªF–O˜a‰–b_i‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªFˆê‰¿•s–O˜a‰–b_i‚‡j"                  , rs.getString("ŒvZ—p‰h—{¬•ªFˆê‰¿•s–O˜a‰–b_i‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªF‘½‰¿•s–O˜a‰–b_i‚‡j"                  , rs.getString("ŒvZ—p‰h—{¬•ªF‘½‰¿•s–O˜a‰–b_i‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªFƒRƒŒƒXƒeƒ[ƒ‹i‚‚‡j"                  , rs.getString("ŒvZ—p‰h—{¬•ªFƒRƒŒƒXƒeƒ[ƒ‹i‚‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªF…—n«H•¨‘@ˆÛi‚‡j"                    , rs.getString("ŒvZ—p‰h—{¬•ªF…—n«H•¨‘@ˆÛi‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªF•s…—n«H•¨‘@ˆÛi‚‡j"                  , rs.getString("ŒvZ—p‰h—{¬•ªF•s…—n«H•¨‘@ˆÛi‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªFH•¨‘@ˆÛ‘—Êi‚‡j"                      , rs.getString("ŒvZ—p‰h—{¬•ªFH•¨‘@ˆÛ‘—Êi‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªF“œ¿i‚‡j"                              , rs.getString("ŒvZ—p‰h—{¬•ªF“œ¿i‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªFH‰–‘Š“–—Êi‚‡j"                        , rs.getString("ŒvZ—p‰h—{¬•ªFH‰–‘Š“–—Êi‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªFƒVƒ‡“œi‚‡j"                            , rs.getString("ŒvZ—p‰h—{¬•ªFƒVƒ‡“œi‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªFƒNƒƒ€iƒÊ‚‡j"                          , rs.getString("ŒvZ—p‰h—{¬•ªFƒNƒƒ€iƒÊ‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªFƒZƒŒƒ“iƒÊ‚‡j"                          , rs.getString("ŒvZ—p‰h—{¬•ªFƒZƒŒƒ“iƒÊ‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªFƒˆƒE‘fiƒÊ‚‡j"                          , rs.getString("ŒvZ—p‰h—{¬•ªFƒˆƒE‘fiƒÊ‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªFƒrƒIƒ`ƒ“iƒÊ‚‡j"                        , rs.getString("ŒvZ—p‰h—{¬•ªFƒrƒIƒ`ƒ“iƒÊ‚‡j"));
+				this.fdbInfoMap.put("ŒvZ—p‰h—{¬•ªF“œ—Şi‚‡j"                              , rs.getString("ŒvZ—p‰h—{¬•ªF“œ—Şi‚‡j"));
 			}
-			else if(tblName.equals("M_FDBå•†å“æƒ…å ±_è¡¨ç¤ºç”¨æ „é¤Šæˆåˆ†")){
+			else if(tblName.equals("M_FDB¤•iî•ñ_•\¦—p‰h—{¬•ª")){
 				/*******************************
-				 *        è¡¨ç¤ºç”¨æ „é¤Šæˆåˆ†
+				 *        •\¦—p‰h—{¬•ª
 				 *******************************/
-				this.fdbInfoMap.put("æ „é¤Šæˆåˆ†è¡¨ç¤ºã®æœ‰ç„¡"                                      , rs.getString("æ „é¤Šæˆåˆ†è¡¨ç¤ºã®æœ‰ç„¡"));
-				this.fdbInfoMap.put("æ „é¤Šæˆåˆ†å¼·èª¿è¡¨ç¤º"                                        , rs.getString("æ „é¤Šæˆåˆ†å¼·èª¿è¡¨ç¤º"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šåˆ†æãƒ»è¨ˆç®—å˜ä½"                            , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šåˆ†æãƒ»è¨ˆç®—å˜ä½"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šåˆ†æãƒ»è¨ˆç®—åŒºåˆ†"                            , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šåˆ†æãƒ»è¨ˆç®—åŒºåˆ†"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šã‚¨ãƒãƒ«ã‚®ãƒ¼"                                , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šã‚¨ãƒãƒ«ã‚®ãƒ¼"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šãŸã‚“ã±ãè³ª"                                , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šãŸã‚“ã±ãè³ª"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šè„‚è³ª"                                      , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šè„‚è³ª"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šç‚­æ°´åŒ–ç‰©"                                  , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šç‚­æ°´åŒ–ç‰©"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šãƒŠãƒˆãƒªã‚¦ãƒ "                                , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šãƒŠãƒˆãƒªã‚¦ãƒ "));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šç°åˆ†"                                      , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šç°åˆ†"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šã‚«ãƒªã‚¦ãƒ "                                  , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šã‚«ãƒªã‚¦ãƒ "));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šã‚«ãƒ«ã‚·ã‚¦ãƒ "                                , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šã‚«ãƒ«ã‚·ã‚¦ãƒ "));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šãƒã‚°ãƒã‚·ã‚¦ãƒ "                              , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šãƒã‚°ãƒã‚·ã‚¦ãƒ "));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šãƒªãƒ³"                                      , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šãƒªãƒ³"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šé‰„"                                        , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šé‰„"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šäºœé‰›"                                      , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šäºœé‰›"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šéŠ…"                                        , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šéŠ…"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šãƒãƒ³ã‚¬ãƒ³"                                  , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šãƒãƒ³ã‚¬ãƒ³"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šãƒ“ã‚¿ãƒŸãƒ³ï¼¡"                                , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šãƒ“ã‚¿ãƒŸãƒ³ï¼¡"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šãƒ¬ãƒãƒãƒ¼ãƒ«"                                , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šãƒ¬ãƒãƒãƒ¼ãƒ«"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šÎ±ï¼ã‚«ãƒ­ãƒ†ãƒ³"                              , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šÎ±ï¼ã‚«ãƒ­ãƒ†ãƒ³"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šÎ²ï¼ã‚«ãƒ­ãƒ†ãƒ³"                              , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šÎ²ï¼ã‚«ãƒ­ãƒ†ãƒ³"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šã‚¯ãƒªãƒ—ãƒˆã‚­ã‚µãƒ³ãƒãƒ³"                        , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šã‚¯ãƒªãƒ—ãƒˆã‚­ã‚µãƒ³ãƒãƒ³"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šÎ²ï¼ã‚«ãƒ­ãƒ†ãƒ³å½“é‡"                          , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šÎ²ï¼ã‚«ãƒ­ãƒ†ãƒ³å½“é‡"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šãƒ¬ãƒãƒãƒ¼ãƒ«å½“é‡"                            , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šãƒ¬ãƒãƒãƒ¼ãƒ«å½“é‡"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šãƒ“ã‚¿ãƒŸãƒ³ï¼¤"                                , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šãƒ“ã‚¿ãƒŸãƒ³ï¼¤"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šãƒ“ã‚¿ãƒŸãƒ³ï¼¥"                                , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šãƒ“ã‚¿ãƒŸãƒ³ï¼¥"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šÎ±ï¼ãƒˆã‚³ãƒ•ã‚§ãƒ­ãƒ¼ãƒ«"                        , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šÎ±ï¼ãƒˆã‚³ãƒ•ã‚§ãƒ­ãƒ¼ãƒ«"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šÎ²ï¼ãƒˆã‚³ãƒ•ã‚§ãƒ­ãƒ¼ãƒ«"                        , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šÎ²ï¼ãƒˆã‚³ãƒ•ã‚§ãƒ­ãƒ¼ãƒ«"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šÎ³ï¼ãƒˆã‚³ãƒ•ã‚§ãƒ­ãƒ¼ãƒ«"                        , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šÎ³ï¼ãƒˆã‚³ãƒ•ã‚§ãƒ­ãƒ¼ãƒ«"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šÎ´ï¼ãƒˆã‚³ãƒ•ã‚§ãƒ­ãƒ¼ãƒ«"                        , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šÎ´ï¼ãƒˆã‚³ãƒ•ã‚§ãƒ­ãƒ¼ãƒ«"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šãƒ“ã‚¿ãƒŸãƒ³ï¼«"                                , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šãƒ“ã‚¿ãƒŸãƒ³ï¼«"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šãƒ“ã‚¿ãƒŸãƒ³ï¼¢ï¼‘"                              , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šãƒ“ã‚¿ãƒŸãƒ³ï¼¢ï¼‘"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šãƒ“ã‚¿ãƒŸãƒ³ï¼¢ï¼’"                              , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šãƒ“ã‚¿ãƒŸãƒ³ï¼¢ï¼’"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šãƒŠã‚¤ã‚¢ã‚·ãƒ³"                                , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šãƒŠã‚¤ã‚¢ã‚·ãƒ³"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šãƒ“ã‚¿ãƒŸãƒ³ï¼¢ï¼–"                              , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šãƒ“ã‚¿ãƒŸãƒ³ï¼¢ï¼–"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šãƒ“ã‚¿ãƒŸãƒ³ï¼¢ï¼‘ï¼’"                            , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šãƒ“ã‚¿ãƒŸãƒ³ï¼¢ï¼‘ï¼’"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šè‘‰é…¸"                                      , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šè‘‰é…¸"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šãƒ‘ãƒ³ãƒˆãƒ†ãƒ³é…¸"                              , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šãƒ‘ãƒ³ãƒˆãƒ†ãƒ³é…¸"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šãƒ“ã‚¿ãƒŸãƒ³ï¼£"                                , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šãƒ“ã‚¿ãƒŸãƒ³ï¼£"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šé£½å’Œè„‚è‚ªé…¸"                                , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šé£½å’Œè„‚è‚ªé…¸"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šä¸€ä¾¡ä¸é£½å’Œè„‚è‚ªé…¸"                          , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šä¸€ä¾¡ä¸é£½å’Œè„‚è‚ªé…¸"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šå¤šä¾¡ä¸é£½å’Œè„‚è‚ªé…¸"                          , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šå¤šä¾¡ä¸é£½å’Œè„‚è‚ªé…¸"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šã‚³ãƒ¬ã‚¹ãƒ†ãƒ­ãƒ¼ãƒ«"                            , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šã‚³ãƒ¬ã‚¹ãƒ†ãƒ­ãƒ¼ãƒ«"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šæ°´æº¶æ€§é£Ÿç‰©ç¹Šç¶­"                            , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šæ°´æº¶æ€§é£Ÿç‰©ç¹Šç¶­"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šä¸æº¶æ€§é£Ÿç‰©ç¹Šç¶­"                            , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šä¸æº¶æ€§é£Ÿç‰©ç¹Šç¶­"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šé£Ÿç‰©ç¹Šç¶­ç·é‡"                              , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šé£Ÿç‰©ç¹Šç¶­ç·é‡"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šç³–è³ª"                                      , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šç³–è³ª"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šé£Ÿå¡©ç›¸å½“é‡"                                , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šé£Ÿå¡©ç›¸å½“é‡"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šã‚·ãƒ§ç³–"                                    , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šã‚·ãƒ§ç³–"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šã‚¯ãƒ­ãƒ "                                    , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šã‚¯ãƒ­ãƒ "));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šã‚»ãƒ¬ãƒ³"                                    , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šã‚»ãƒ¬ãƒ³"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šãƒ¨ã‚¦ç´ "                                    , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šãƒ¨ã‚¦ç´ "));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šãƒ“ã‚ªãƒãƒ³"                                  , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šãƒ“ã‚ªãƒãƒ³"));
-				this.fdbInfoMap.put("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šç³–é¡"                                      , rs.getString("è¡¨ç¤ºæ „é¤Šæˆåˆ†ï¼šç³–é¡"));
+				this.fdbInfoMap.put("‰h—{¬•ª•\¦‚Ì—L–³"                                      , rs.getString("‰h—{¬•ª•\¦‚Ì—L–³"));
+				this.fdbInfoMap.put("‰h—{¬•ª‹­’²•\¦"                                        , rs.getString("‰h—{¬•ª‹­’²•\¦"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªF•ªÍEŒvZ’PˆÊ"                            , rs.getString("•\¦‰h—{¬•ªF•ªÍEŒvZ’PˆÊ"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªF•ªÍEŒvZ‹æ•ª"                            , rs.getString("•\¦‰h—{¬•ªF•ªÍEŒvZ‹æ•ª"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªFƒGƒlƒ‹ƒM["                                , rs.getString("•\¦‰h—{¬•ªFƒGƒlƒ‹ƒM["));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªF‚½‚ñ‚Ï‚­¿"                                , rs.getString("•\¦‰h—{¬•ªF‚½‚ñ‚Ï‚­¿"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªF‰¿"                                      , rs.getString("•\¦‰h—{¬•ªF‰¿"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªF’Y…‰»•¨"                                  , rs.getString("•\¦‰h—{¬•ªF’Y…‰»•¨"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªFƒiƒgƒŠƒEƒ€"                                , rs.getString("•\¦‰h—{¬•ªFƒiƒgƒŠƒEƒ€"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªFŠD•ª"                                      , rs.getString("•\¦‰h—{¬•ªFŠD•ª"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªFƒJƒŠƒEƒ€"                                  , rs.getString("•\¦‰h—{¬•ªFƒJƒŠƒEƒ€"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªFƒJƒ‹ƒVƒEƒ€"                                , rs.getString("•\¦‰h—{¬•ªFƒJƒ‹ƒVƒEƒ€"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªFƒ}ƒOƒlƒVƒEƒ€"                              , rs.getString("•\¦‰h—{¬•ªFƒ}ƒOƒlƒVƒEƒ€"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªFƒŠƒ“"                                      , rs.getString("•\¦‰h—{¬•ªFƒŠƒ“"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªF“S"                                        , rs.getString("•\¦‰h—{¬•ªF“S"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªFˆŸ‰”"                                      , rs.getString("•\¦‰h—{¬•ªFˆŸ‰”"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªF“º"                                        , rs.getString("•\¦‰h—{¬•ªF“º"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªFƒ}ƒ“ƒKƒ“"                                  , rs.getString("•\¦‰h—{¬•ªFƒ}ƒ“ƒKƒ“"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªFƒrƒ^ƒ~ƒ“‚`"                                , rs.getString("•\¦‰h—{¬•ªFƒrƒ^ƒ~ƒ“‚`"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªFƒŒƒ`ƒm[ƒ‹"                                , rs.getString("•\¦‰h—{¬•ªFƒŒƒ`ƒm[ƒ‹"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªFƒ¿|ƒJƒƒeƒ“"                              , rs.getString("•\¦‰h—{¬•ªFƒ¿|ƒJƒƒeƒ“"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªFƒÀ|ƒJƒƒeƒ“"                              , rs.getString("•\¦‰h—{¬•ªFƒÀ|ƒJƒƒeƒ“"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªFƒNƒŠƒvƒgƒLƒTƒ“ƒ`ƒ“"                        , rs.getString("•\¦‰h—{¬•ªFƒNƒŠƒvƒgƒLƒTƒ“ƒ`ƒ“"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªFƒÀ|ƒJƒƒeƒ““–—Ê"                          , rs.getString("•\¦‰h—{¬•ªFƒÀ|ƒJƒƒeƒ““–—Ê"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªFƒŒƒ`ƒm[ƒ‹“–—Ê"                            , rs.getString("•\¦‰h—{¬•ªFƒŒƒ`ƒm[ƒ‹“–—Ê"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªFƒrƒ^ƒ~ƒ“‚c"                                , rs.getString("•\¦‰h—{¬•ªFƒrƒ^ƒ~ƒ“‚c"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªFƒrƒ^ƒ~ƒ“‚d"                                , rs.getString("•\¦‰h—{¬•ªFƒrƒ^ƒ~ƒ“‚d"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªFƒ¿|ƒgƒRƒtƒFƒ[ƒ‹"                        , rs.getString("•\¦‰h—{¬•ªFƒ¿|ƒgƒRƒtƒFƒ[ƒ‹"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªFƒÀ|ƒgƒRƒtƒFƒ[ƒ‹"                        , rs.getString("•\¦‰h—{¬•ªFƒÀ|ƒgƒRƒtƒFƒ[ƒ‹"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªFƒÁ|ƒgƒRƒtƒFƒ[ƒ‹"                        , rs.getString("•\¦‰h—{¬•ªFƒÁ|ƒgƒRƒtƒFƒ[ƒ‹"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªFƒÂ|ƒgƒRƒtƒFƒ[ƒ‹"                        , rs.getString("•\¦‰h—{¬•ªFƒÂ|ƒgƒRƒtƒFƒ[ƒ‹"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªFƒrƒ^ƒ~ƒ“‚j"                                , rs.getString("•\¦‰h—{¬•ªFƒrƒ^ƒ~ƒ“‚j"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªFƒrƒ^ƒ~ƒ“‚a‚P"                              , rs.getString("•\¦‰h—{¬•ªFƒrƒ^ƒ~ƒ“‚a‚P"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªFƒrƒ^ƒ~ƒ“‚a‚Q"                              , rs.getString("•\¦‰h—{¬•ªFƒrƒ^ƒ~ƒ“‚a‚Q"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªFƒiƒCƒAƒVƒ“"                                , rs.getString("•\¦‰h—{¬•ªFƒiƒCƒAƒVƒ“"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªFƒrƒ^ƒ~ƒ“‚a‚U"                              , rs.getString("•\¦‰h—{¬•ªFƒrƒ^ƒ~ƒ“‚a‚U"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªFƒrƒ^ƒ~ƒ“‚a‚P‚Q"                            , rs.getString("•\¦‰h—{¬•ªFƒrƒ^ƒ~ƒ“‚a‚P‚Q"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªF—t_"                                      , rs.getString("•\¦‰h—{¬•ªF—t_"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªFƒpƒ“ƒgƒeƒ“_"                              , rs.getString("•\¦‰h—{¬•ªFƒpƒ“ƒgƒeƒ“_"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªFƒrƒ^ƒ~ƒ“‚b"                                , rs.getString("•\¦‰h—{¬•ªFƒrƒ^ƒ~ƒ“‚b"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªF–O˜a‰–b_"                                , rs.getString("•\¦‰h—{¬•ªF–O˜a‰–b_"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªFˆê‰¿•s–O˜a‰–b_"                          , rs.getString("•\¦‰h—{¬•ªFˆê‰¿•s–O˜a‰–b_"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªF‘½‰¿•s–O˜a‰–b_"                          , rs.getString("•\¦‰h—{¬•ªF‘½‰¿•s–O˜a‰–b_"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªFƒRƒŒƒXƒeƒ[ƒ‹"                            , rs.getString("•\¦‰h—{¬•ªFƒRƒŒƒXƒeƒ[ƒ‹"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªF…—n«H•¨‘@ˆÛ"                            , rs.getString("•\¦‰h—{¬•ªF…—n«H•¨‘@ˆÛ"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªF•s—n«H•¨‘@ˆÛ"                            , rs.getString("•\¦‰h—{¬•ªF•s—n«H•¨‘@ˆÛ"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªFH•¨‘@ˆÛ‘—Ê"                              , rs.getString("•\¦‰h—{¬•ªFH•¨‘@ˆÛ‘—Ê"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªF“œ¿"                                      , rs.getString("•\¦‰h—{¬•ªF“œ¿"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªFH‰–‘Š“–—Ê"                                , rs.getString("•\¦‰h—{¬•ªFH‰–‘Š“–—Ê"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªFƒVƒ‡“œ"                                    , rs.getString("•\¦‰h—{¬•ªFƒVƒ‡“œ"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªFƒNƒƒ€"                                    , rs.getString("•\¦‰h—{¬•ªFƒNƒƒ€"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªFƒZƒŒƒ“"                                    , rs.getString("•\¦‰h—{¬•ªFƒZƒŒƒ“"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªFƒˆƒE‘f"                                    , rs.getString("•\¦‰h—{¬•ªFƒˆƒE‘f"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªFƒrƒIƒ`ƒ“"                                  , rs.getString("•\¦‰h—{¬•ªFƒrƒIƒ`ƒ“"));
+				this.fdbInfoMap.put("•\¦‰h—{¬•ªF“œ—Ş"                                      , rs.getString("•\¦‰h—{¬•ªF“œ—Ş"));
 			}
-			else if(tblName.equals("M_FDBå•†å“æƒ…å ±_è¡¨ç¤º1")){
+			else if(tblName.equals("M_FDB¤•iî•ñ_•\¦1")){
 				/*******************************
-				 *        è¡¨ç¤ºï¼‘
+				 *        •\¦‚P
 				 *******************************/
-				this.fdbInfoMap.put("å®¹å™¨æè³ªè¡¨ç¤ºã®æœ‰ç„¡"                                      , rs.getString("å®¹å™¨æè³ªè¡¨ç¤ºã®æœ‰ç„¡"));
-				this.fdbInfoMap.put("ä½¿ç”¨è³‡æ"                                                , rs.getString("ä½¿ç”¨è³‡æ"));
-				this.fdbInfoMap.put("ä½¿ç”¨è³‡æï¼ˆéƒ¨ä½åï¼‰"                                      , rs.getString("ä½¿ç”¨è³‡æï¼ˆéƒ¨ä½åï¼‰"));
-				this.fdbInfoMap.put("è£½é€ å¹´æœˆæ—¥ã®è¡¨ç¤ºæœ‰ç„¡"                                    , rs.getString("è£½é€ å¹´æœˆæ—¥ã®è¡¨ç¤ºæœ‰ç„¡"));
-				this.fdbInfoMap.put("è³å‘³æœŸé™ãƒ»æ¶ˆè²»æœŸé™ã®è¡¨ç¤ºæœ‰ç„¡"                            , rs.getString("è³å‘³æœŸé™ãƒ»æ¶ˆè²»æœŸé™ã®è¡¨ç¤ºæœ‰ç„¡"));
-				this.fdbInfoMap.put("åŸç”£å›½ã‚³ãƒ¼ãƒ‰"                                            , rs.getString("åŸç”£å›½ã‚³ãƒ¼ãƒ‰"));
-				this.fdbInfoMap.put("åŸç”£å›½"                                                  , rs.getString("åŸç”£å›½"));
-				this.fdbInfoMap.put("ä¸€æ‹¬è¡¨ç¤ºã®æœ‰ç„¡"                                          , rs.getString("ä¸€æ‹¬è¡¨ç¤ºã®æœ‰ç„¡"));
-				this.fdbInfoMap.put("ä¸€æ‹¬è¡¨ç¤ºï¼šåç§°åŒºåˆ†"                                      , rs.getString("ä¸€æ‹¬è¡¨ç¤ºï¼šåç§°åŒºåˆ†"));
-				this.fdbInfoMap.put("ä¸€æ‹¬è¡¨ç¤ºï¼šåç§°"                                          , rs.getString("ä¸€æ‹¬è¡¨ç¤ºï¼šåç§°"));
-				this.fdbInfoMap.put("ä¸€æ‹¬è¡¨ç¤ºï¼šåŸææ–™å"                                      , rs.getString("ä¸€æ‹¬è¡¨ç¤ºï¼šåŸææ–™å"));
-				this.fdbInfoMap.put("ä¸€æ‹¬è¡¨ç¤ºï¼šå†…å®¹é‡"                                        , rs.getString("ä¸€æ‹¬è¡¨ç¤ºï¼šå†…å®¹é‡"));
-				this.fdbInfoMap.put("å†…å®¹é‡è¡¨ç¤ºï¼ˆã‚«ãƒŠï¼‰"                                      , rs.getString("å†…å®¹é‡è¡¨ç¤ºï¼ˆã‚«ãƒŠï¼‰"));
-				this.fdbInfoMap.put("ä¸€æ‹¬è¡¨ç¤ºï¼šå›ºå½¢é‡"                                        , rs.getString("ä¸€æ‹¬è¡¨ç¤ºï¼šå›ºå½¢é‡"));
-				this.fdbInfoMap.put("ä¸€æ‹¬è¡¨ç¤ºï¼šå†…å®¹ç·é‡"                                      , rs.getString("ä¸€æ‹¬è¡¨ç¤ºï¼šå†…å®¹ç·é‡"));
-				this.fdbInfoMap.put("ä¸€æ‹¬è¡¨ç¤ºï¼šä¿å­˜æ–¹æ³•"                                      , rs.getString("ä¸€æ‹¬è¡¨ç¤ºï¼šä¿å­˜æ–¹æ³•"));
-				this.fdbInfoMap.put("ä¸€æ‹¬è¡¨ç¤ºï¼šåŸæ–™åŸç”£åœ°å"                                  , rs.getString("ä¸€æ‹¬è¡¨ç¤ºï¼šåŸæ–™åŸç”£åœ°å"));
+				this.fdbInfoMap.put("—eŠíŞ¿•\¦‚Ì—L–³"                                      , rs.getString("—eŠíŞ¿•\¦‚Ì—L–³"));
+				this.fdbInfoMap.put("g—p‘Ş"                                                , rs.getString("g—p‘Ş"));
+				this.fdbInfoMap.put("g—p‘Şi•”ˆÊ–¼j"                                      , rs.getString("g—p‘Şi•”ˆÊ–¼j"));
+				this.fdbInfoMap.put("»‘¢”NŒ“ú‚Ì•\¦—L–³"                                    , rs.getString("»‘¢”NŒ“ú‚Ì•\¦—L–³"));
+				this.fdbInfoMap.put("Ü–¡ŠúŒÀEÁ”ïŠúŒÀ‚Ì•\¦—L–³"                            , rs.getString("Ü–¡ŠúŒÀEÁ”ïŠúŒÀ‚Ì•\¦—L–³"));
+				this.fdbInfoMap.put("Œ´Y‘ƒR[ƒh"                                            , rs.getString("Œ´Y‘ƒR[ƒh"));
+				this.fdbInfoMap.put("Œ´Y‘"                                                  , rs.getString("Œ´Y‘"));
+				this.fdbInfoMap.put("ˆêŠ‡•\¦‚Ì—L–³"                                          , rs.getString("ˆêŠ‡•\¦‚Ì—L–³"));
+				this.fdbInfoMap.put("ˆêŠ‡•\¦F–¼Ì‹æ•ª"                                      , rs.getString("ˆêŠ‡•\¦F–¼Ì‹æ•ª"));
+				this.fdbInfoMap.put("ˆêŠ‡•\¦F–¼Ì"                                          , rs.getString("ˆêŠ‡•\¦F–¼Ì"));
+				this.fdbInfoMap.put("ˆêŠ‡•\¦FŒ´Ş—¿–¼"                                      , rs.getString("ˆêŠ‡•\¦FŒ´Ş—¿–¼"));
+				this.fdbInfoMap.put("ˆêŠ‡•\¦F“à—e—Ê"                                        , rs.getString("ˆêŠ‡•\¦F“à—e—Ê"));
+				this.fdbInfoMap.put("“à—e—Ê•\¦iƒJƒij"                                      , rs.getString("“à—e—Ê•\¦iƒJƒij"));
+				this.fdbInfoMap.put("ˆêŠ‡•\¦FŒÅŒ`—Ê"                                        , rs.getString("ˆêŠ‡•\¦FŒÅŒ`—Ê"));
+				this.fdbInfoMap.put("ˆêŠ‡•\¦F“à—e‘—Ê"                                      , rs.getString("ˆêŠ‡•\¦F“à—e‘—Ê"));
+				this.fdbInfoMap.put("ˆêŠ‡•\¦F•Û‘¶•û–@"                                      , rs.getString("ˆêŠ‡•\¦F•Û‘¶•û–@"));
+				this.fdbInfoMap.put("ˆêŠ‡•\¦FŒ´—¿Œ´Y’n–¼"                                  , rs.getString("ˆêŠ‡•\¦FŒ´—¿Œ´Y’n–¼"));
 			}
-			else if(tblName.equals("M_FDBå•†å“æƒ…å ±_è¡¨ç¤º2")){
+			else if(tblName.equals("M_FDB¤•iî•ñ_•\¦2")){
 				/*******************************
-				 *        è¡¨ç¤ºï¼’
+				 *        •\¦‚Q
 				 *******************************/
-				this.fdbInfoMap.put("ä¸€æ‹¬è¡¨ç¤ºï¼šä½¿ç”¨ä¸Šã®æ³¨æ„"                                  , rs.getString("ä¸€æ‹¬è¡¨ç¤ºï¼šä½¿ç”¨ä¸Šã®æ³¨æ„"));
-				this.fdbInfoMap.put("ä¸€æ‹¬è¡¨ç¤ºï¼šä½¿ç”¨æ–¹æ³•"                                      , rs.getString("ä¸€æ‹¬è¡¨ç¤ºï¼šä½¿ç”¨æ–¹æ³•"));
-				this.fdbInfoMap.put("ä¸€æ‹¬è¡¨ç¤ºï¼šæ®ºèŒæ–¹æ³•"                                      , rs.getString("ä¸€æ‹¬è¡¨ç¤ºï¼šæ®ºèŒæ–¹æ³•"));
-				this.fdbInfoMap.put("ä¸€æ‹¬è¡¨ç¤ºï¼šå‡çµå‰åŠ ç†±ã®æœ‰ç„¡"                              , rs.getString("ä¸€æ‹¬è¡¨ç¤ºï¼šå‡çµå‰åŠ ç†±ã®æœ‰ç„¡"));
-				this.fdbInfoMap.put("ä¸€æ‹¬è¡¨ç¤ºï¼šåŠ ç†±èª¿ç†ã®å¿…è¦æ€§"                              , rs.getString("ä¸€æ‹¬è¡¨ç¤ºï¼šåŠ ç†±èª¿ç†ã®å¿…è¦æ€§"));
-				this.fdbInfoMap.put("ä¸€æ‹¬è¡¨ç¤ºï¼šã§ã‚“ç²‰å«æœ‰é‡"                                  , rs.getString("ä¸€æ‹¬è¡¨ç¤ºï¼šã§ã‚“ç²‰å«æœ‰é‡"));
-				this.fdbInfoMap.put("ä¸€æ‹¬è¡¨ç¤ºï¼šç„¡è„‚ä¹³å›ºå½¢åˆ†"                                  , rs.getString("ä¸€æ‹¬è¡¨ç¤ºï¼šç„¡è„‚ä¹³å›ºå½¢åˆ†"));
-				this.fdbInfoMap.put("ä¸€æ‹¬è¡¨ç¤ºï¼šä¹³è„‚è‚ªåˆ†"                                      , rs.getString("ä¸€æ‹¬è¡¨ç¤ºï¼šä¹³è„‚è‚ªåˆ†"));
-				this.fdbInfoMap.put("ä¸€æ‹¬è¡¨ç¤ºï¼šæœŸé™"                                          , rs.getString("ä¸€æ‹¬è¡¨ç¤ºï¼šæœŸé™"));
-				this.fdbInfoMap.put("ä¸€æ‹¬è¡¨ç¤ºï¼šãã®ä»–è¡¨ç¤º"                                    , rs.getString("ä¸€æ‹¬è¡¨ç¤ºï¼šãã®ä»–è¡¨ç¤º"));
-				this.fdbInfoMap.put("ç”£åœ°è¡¨ç¤ºå¯¾è±¡åŸææ–™ã®æœ‰ç„¡"                                , rs.getString("ç”£åœ°è¡¨ç¤ºå¯¾è±¡åŸææ–™ã®æœ‰ç„¡"));
-				this.fdbInfoMap.put("ç”£åœ°è¡¨ç¤ºå¯¾è±¡åŸææ–™ã®åç§°"                                , rs.getString("ç”£åœ°è¡¨ç¤ºå¯¾è±¡åŸææ–™ã®åç§°"));
-				this.fdbInfoMap.put("ç”£åœ°è¡¨ç¤ºå¯¾è±¡åŸææ–™ã®ç”£åœ°"                                , rs.getString("ç”£åœ°è¡¨ç¤ºå¯¾è±¡åŸææ–™ã®ç”£åœ°"));
-				this.fdbInfoMap.put("å¯¾è±¡åŸææ–™ã«å ã‚ã‚‹è¡¨ç¤ºç”£åœ°åŸææ–™ã®å‰²åˆ"                  , rs.getString("å¯¾è±¡åŸææ–™ã«å ã‚ã‚‹è¡¨ç¤ºç”£åœ°åŸææ–™ã®å‰²åˆ"));
+				this.fdbInfoMap.put("ˆêŠ‡•\¦Fg—pã‚Ì’ˆÓ"                                  , rs.getString("ˆêŠ‡•\¦Fg—pã‚Ì’ˆÓ"));
+				this.fdbInfoMap.put("ˆêŠ‡•\¦Fg—p•û–@"                                      , rs.getString("ˆêŠ‡•\¦Fg—p•û–@"));
+				this.fdbInfoMap.put("ˆêŠ‡•\¦FE‹Û•û–@"                                      , rs.getString("ˆêŠ‡•\¦FE‹Û•û–@"));
+				this.fdbInfoMap.put("ˆêŠ‡•\¦F“€Œ‹‘O‰Á”M‚Ì—L–³"                              , rs.getString("ˆêŠ‡•\¦F“€Œ‹‘O‰Á”M‚Ì—L–³"));
+				this.fdbInfoMap.put("ˆêŠ‡•\¦F‰Á”M’²—‚Ì•K—v«"                              , rs.getString("ˆêŠ‡•\¦F‰Á”M’²—‚Ì•K—v«"));
+				this.fdbInfoMap.put("ˆêŠ‡•\¦F‚Å‚ñ•²ŠÜ—L—Ê"                                  , rs.getString("ˆêŠ‡•\¦F‚Å‚ñ•²ŠÜ—L—Ê"));
+				this.fdbInfoMap.put("ˆêŠ‡•\¦F–³‰“ûŒÅŒ`•ª"                                  , rs.getString("ˆêŠ‡•\¦F–³‰“ûŒÅŒ`•ª"));
+				this.fdbInfoMap.put("ˆêŠ‡•\¦F“û‰–b•ª"                                      , rs.getString("ˆêŠ‡•\¦F“û‰–b•ª"));
+				this.fdbInfoMap.put("ˆêŠ‡•\¦FŠúŒÀ"                                          , rs.getString("ˆêŠ‡•\¦FŠúŒÀ"));
+				this.fdbInfoMap.put("ˆêŠ‡•\¦F‚»‚Ì‘¼•\¦"                                    , rs.getString("ˆêŠ‡•\¦F‚»‚Ì‘¼•\¦"));
+				this.fdbInfoMap.put("Y’n•\¦‘ÎÛŒ´Ş—¿‚Ì—L–³"                                , rs.getString("Y’n•\¦‘ÎÛŒ´Ş—¿‚Ì—L–³"));
+				this.fdbInfoMap.put("Y’n•\¦‘ÎÛŒ´Ş—¿‚Ì–¼Ì"                                , rs.getString("Y’n•\¦‘ÎÛŒ´Ş—¿‚Ì–¼Ì"));
+				this.fdbInfoMap.put("Y’n•\¦‘ÎÛŒ´Ş—¿‚ÌY’n"                                , rs.getString("Y’n•\¦‘ÎÛŒ´Ş—¿‚ÌY’n"));
+				this.fdbInfoMap.put("‘ÎÛŒ´Ş—¿‚Éè‚ß‚é•\¦Y’nŒ´Ş—¿‚ÌŠ„‡"                  , rs.getString("‘ÎÛŒ´Ş—¿‚Éè‚ß‚é•\¦Y’nŒ´Ş—¿‚ÌŠ„‡"));
 			}
 		}
 	}
