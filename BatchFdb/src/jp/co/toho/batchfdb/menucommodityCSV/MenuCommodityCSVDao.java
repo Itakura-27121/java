@@ -16,7 +16,7 @@ import jp.co.toho.util.WrapedPreparedStatement;
 
 /**
  * バッチ処理のDataAccessObjectの実装クラスです。
- * 
+ *
  * @author y.ikematsu,吉村
  * @version Rev ??.??.?? 新規作成 by y.ikematsu
  * @version Rev 14.7.18 No.14_004 食の安心情報 アレルゲンにカシューナッツとごまを追加・カロリー表記を修正・登録情報を追加 by 吉村
@@ -2125,7 +2125,7 @@ public class MenuCommodityCSVDao extends BatchFdbDao {
 			wrapedStmt = new WrapedPreparedStatement(stmt, strSql);
 			// ◆◆◆SQLにパラメータセット
 			wrapedStmt.setString(parameterIndex++, menuArg.getBaseDate()); // 基準日
-			wrapedStmt.setString(parameterIndex++, menuArg.getBaseDate()); // 基準日									
+			wrapedStmt.setString(parameterIndex++, menuArg.getBaseDate()); // 基準日
 			wrapedStmt.setString(parameterIndex++, menuArg.getSessionid());  // SESSIONID
 			wrapedStmt.setString(parameterIndex++, menuArg.getCreateDate()); // 作成日時
 			// ●商品名称検索条件
@@ -2150,7 +2150,7 @@ public class MenuCommodityCSVDao extends BatchFdbDao {
 			// ●アレルゲン
 			if ((allergenSearch.equals(MenuCommodityCSVProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_ALL) == false)
 					&& (allergenSearch.equals(MenuCommodityCSVProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_NOT_CONTAIN) == false)
-				    && (allergenSearch.equals(MenuCommodityProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_NOINPUT) == false)
+				    && (allergenSearch.equals(MenuCommodityCSVProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_NOINPUT) == false)
 					&& (UtilityCompare.isEmpty(allergenCheckList) == false)) {
 				// 『全て』、『含まない』選択ではないかつ、一つ以上チェック有の場合パラメータをセット
 				for (int i = 0; i < allergenCheckList.size(); i++) {
@@ -2434,7 +2434,7 @@ public class MenuCommodityCSVDao extends BatchFdbDao {
 			wrapedStmt = new WrapedPreparedStatement(stmt, strSql);
 			// ◆◆◆SQLにパラメータセット
 			wrapedStmt.setString(parameterIndex++, menuArg.getBaseDate()); // 基準日
-			wrapedStmt.setString(parameterIndex++, menuArg.getBaseDate()); // 基準日									
+			wrapedStmt.setString(parameterIndex++, menuArg.getBaseDate()); // 基準日
 			wrapedStmt.setString(parameterIndex++, menuArg.getSessionid());  // SESSIONID
 			wrapedStmt.setString(parameterIndex++, menuArg.getCreateDate()); // 作成日時
 			// ●アレルゲン
