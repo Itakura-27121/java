@@ -2303,7 +2303,7 @@ public class MenuCommodityCSVDao extends BatchFdbDao {
 					for (int i = 0; i < menuInfoSearchParam.getAllergenCheckList().size(); i++) {
 						// •¡”Žw’èŽžAðŒ‚ð˜AŒ‹‚·‚é
 						if (i != 0) {
-							sb.append(" AND ");
+							sb.append(" OR ");
 						}
 						// ðŒ‘ÎÛ‚Ì—ñ–¼‚ðÝ’è‚·‚é
 						sb.append(SQL_WHERE_ALLERGEN_NON.replace(SQL_REPLACE_COLUMN_NAME_ALLERGEN, menuInfoSearchParam.getAllergenCheckList().get(i)
