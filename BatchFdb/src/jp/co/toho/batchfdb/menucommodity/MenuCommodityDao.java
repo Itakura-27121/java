@@ -999,6 +999,24 @@ public class MenuCommodityDao extends BatchFdbDao {
 			+ "] "
 			+ "     END "
 			+ "     <> ? "
+			+ "  OR CASE WHEN WM_FDBﾒﾆｭｰ別商品情報対象食材.企業登録フラグ = 0 THEN "
+			+ "     	M_FDB商品情報_ｱﾚﾙｹﾞﾝ他.[アレルギー物質："
+			+ SQL_REPLACE_COLUMN_NAME_ALLERGEN
+			+ "] "
+			+ "     ELSE "
+			+ "       M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_企業.[アレルギー物質：" + SQL_REPLACE_COLUMN_NAME_ALLERGEN
+			+ "] "
+			+ "     END "
+			+ "     = '' "
+			+ "  OR CASE WHEN WM_FDBﾒﾆｭｰ別商品情報対象食材.企業登録フラグ = 0 THEN "
+			+ "     	M_FDB商品情報_ｱﾚﾙｹﾞﾝ他.[アレルギー物質："
+			+ SQL_REPLACE_COLUMN_NAME_ALLERGEN
+			+ "] "
+			+ "     ELSE "
+			+ "       M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_企業.[アレルギー物質：" + SQL_REPLACE_COLUMN_NAME_ALLERGEN
+			+ "] "
+			+ "     END "
+			+ "     IS NULL) "
 			+ "";
 
 	/** アレルゲンのWhere文(未入力) */
@@ -1933,7 +1951,7 @@ public class MenuCommodityDao extends BatchFdbDao {
 					for (int i = 0; i < menuCommodityProductInfoSearchParameter.getAllergenCheckList().size(); i++) {
 						// 複数指定時、条件を連結する
 						if (i != 0) {
-							sb.append(" AND ");
+							sb.append(" OR ");
 						}
 						// 条件対象の列名を設定する
 						sb.append(SQL_WHERE_ALLERGEN_NON.replace(SQL_REPLACE_COLUMN_NAME_ALLERGEN, menuCommodityProductInfoSearchParameter
