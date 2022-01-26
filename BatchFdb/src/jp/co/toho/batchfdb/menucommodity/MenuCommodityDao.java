@@ -16,7 +16,7 @@ import jp.co.toho.util.WrapedPreparedStatement;
 
 /**
  * バッチ処理のDataAccessObjectの実装クラスです。
- * 
+ *
  * @author m.iiduka,吉村
  * @version Rev ??.??.?? 新規作成 by m.iiduk
  * @version Rev 14.7.18 No.14_004 食の安心情報 アレルゲンにカシューナッツとごまを追加・カロリー表記を修正・登録情報を追加 by 吉村
@@ -319,7 +319,7 @@ public class MenuCommodityDao extends BatchFdbDao {
 
 	/**
 	 * [WM_FDBﾒﾆｭｰ別商品情報対象食材]に企業食材に対する業者／業者食材の登録
-	 * 
+	 *
 	 * @deprecated SQL_INSERT_WORK_TABLE_FROM_TMP_RECIPE_EXPANDに統合
 	 */
 	@Deprecated
@@ -967,19 +967,6 @@ public class MenuCommodityDao extends BatchFdbDao {
 			+ " Like '%" + SQL_REPLACE_COLUMN_NAME_ALLERGEN + "%'"
 			+ "";
 
-	/** アレルゲンコンタミのWhere文(含まない) TO-DO 削除 使ってない
-	private static final String SQL_WHERE_ALLERGENCONTAMI_NON = ""
-			+ " CASE WHEN WM_FDBﾒﾆｭｰ別商品情報対象食材.企業登録フラグ = 0 THEN "
-			+ "M_FDB商品情報_品質詳細.製造工場のアレルゲンコンタミ注意喚起 "
-			+ " ELSE "
-			+ "M_FDB商品情報_品質詳細_企業.製造工場のアレルゲンコンタミ注意喚起 "
-			+ " END "
-			+ " NOT Like '%"
-			+ SQL_REPLACE_COLUMN_NAME_ALLERGEN
-			+ "%'"
-			+ "";
-	 */
-
 	/** アレルゲンのWhere文 */
 	private static final String SQL_WHERE_ALLERGEN = ""
 			+ " CASE WHEN WM_FDBﾒﾆｭｰ別商品情報対象食材.企業登録フラグ = 0 THEN "
@@ -989,38 +976,6 @@ public class MenuCommodityDao extends BatchFdbDao {
 			+ " END "
 			+ " = ? "
 			+ "";
-
-	/** アレルゲンのWhere文(含まない) TO-DO削除 使ってない
-	private static final String SQL_WHERE_ALLERGEN_NON = ""
-			+ " (   CASE WHEN WM_FDBﾒﾆｭｰ別商品情報対象食材.企業登録フラグ = 0 THEN "
-			+ " 	  	M_FDB商品情報_ｱﾚﾙｹﾞﾝ他.[アレルギー物質："
-			+ SQL_REPLACE_COLUMN_NAME_ALLERGEN
-			+ "] "
-			+ " 	  ELSE "
-			+ " 	  	M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_企業.[アレルギー物質：" + SQL_REPLACE_COLUMN_NAME_ALLERGEN
-			+ "] "
-			+ "     END "
-			+ "     <> ? "
-			+ "  OR CASE WHEN WM_FDBﾒﾆｭｰ別商品情報対象食材.企業登録フラグ = 0 THEN "
-			+ "     	M_FDB商品情報_ｱﾚﾙｹﾞﾝ他.[アレルギー物質："
-			+ SQL_REPLACE_COLUMN_NAME_ALLERGEN
-			+ "] "
-			+ "     ELSE "
-			+ "       M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_企業.[アレルギー物質：" + SQL_REPLACE_COLUMN_NAME_ALLERGEN
-			+ "] "
-			+ "     END "
-			+ "     = '' "
-			+ "  OR CASE WHEN WM_FDBﾒﾆｭｰ別商品情報対象食材.企業登録フラグ = 0 THEN "
-			+ "     	M_FDB商品情報_ｱﾚﾙｹﾞﾝ他.[アレルギー物質："
-			+ SQL_REPLACE_COLUMN_NAME_ALLERGEN
-			+ "] "
-			+ "     ELSE "
-			+ "       M_FDB商品情報_ｱﾚﾙｹﾞﾝ他_企業.[アレルギー物質：" + SQL_REPLACE_COLUMN_NAME_ALLERGEN
-			+ "] "
-			+ "     END "
-			+ "     IS NULL) "
-			+ "";
-	*/
 
 	/** アレルゲンのWhere文(未入力) */
 	private static final String SQL_WHERE_ALLERGEN_NOINPUT = ""
@@ -1594,11 +1549,6 @@ public class MenuCommodityDao extends BatchFdbDao {
 			// ●アレルゲン
 			final String allergenSearch = menuInfoSearchParam.getAllergenSearch();
 			final List<String> allergenCheckList = menuInfoSearchParam.getAllergenCheckList();
-			////TO-DO ★含まないの改修
-			//if ((allergenSearch.equals(MenuCommodityProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_ALL) == false)
-			//		&& (allergenSearch.equals(MenuCommodityProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_NOT_CONTAIN) == false)
-			//		&& (UtilityCompare.isEmpty(allergenCheckList) == false)) {
-			// 『全て』、『含まない』選択ではないかつ、アレルゲン項目のチェックが1つ以上ある場合
 			if ((allergenSearch.equals(MenuCommodityProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_ALL) == false)
 					&& (UtilityCompare.isEmpty(allergenCheckList) == false)) {
 				// 『全て』選択ではないかつ、アレルゲン項目のチェックが1つ以上ある場合
@@ -1609,12 +1559,6 @@ public class MenuCommodityDao extends BatchFdbDao {
 					sb.append(" AND (");
 				}
 				for (int i = 0; i < allergenCheckList.size(); i++) {
-					//TO-DO ★含まないの改修 ここから
-					// 複数指定時、条件を連結する
-					//if (i != 0) {
-					//	sb.append(" OR ");
-					//}
-
 					// 複数指定時、条件を連結する
 					if (i != 0) {
 						if (allergenSearch.equals(MenuCommodityProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_NOT_CONTAIN) == false) {
@@ -1624,26 +1568,7 @@ public class MenuCommodityDao extends BatchFdbDao {
 							sb.append(" AND ");
 						}
 					}
-					//TO-DO ★含まないの改修 ここまで
 
-
-					//TO-DO ★含まないの改修
-					///** 入力値：アレルゲン検索条件：未入力 */
-					//static final String INPUT_VALUE_ALLERGEN_NOINPUT = "0";
-					///** 入力値：アレルゲン検索条件：含む */
-					//static final String INPUT_VALUE_ALLERGEN_CONTAIN = "1";
-					///** 入力値：アレルゲン検索条件：含まない */
-					//static final String INPUT_VALUE_ALLERGEN_NOT_CONTAIN = "2";
-					//TO-DO ここから削除
-					// 条件対象の列名を設定する
-					//if (allergenSearch.equals(MenuCommodityProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_NOINPUT) == false) {
-					//	// 『含む』選択の場合
-					//	sb.append(SQL_WHERE_ALLERGEN.replace(SQL_REPLACE_COLUMN_NAME_ALLERGEN, allergenCheckList.get(i).trim()));
-					//} else {
-					//	// 『未入力』選択の場合
-					//	sb.append(SQL_WHERE_ALLERGEN_NOINPUT.replace(SQL_REPLACE_COLUMN_NAME_ALLERGEN, allergenCheckList.get(i).trim()));
-					//}
-					//TO-DO ここまで削除
 					// 条件対象の列名を設定する
 					switch (allergenSearch) {
 					case MenuCommodityProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_CONTAIN:
@@ -1659,7 +1584,6 @@ public class MenuCommodityDao extends BatchFdbDao {
 						sb.append(SQL_WHERE_ALLERGEN.replace(SQL_REPLACE_COLUMN_NAME_ALLERGEN, allergenCheckList.get(i).trim()));
 						break;
 					}
-					//TO-DO ★含まないの改修
 				}
 				sb.append(")");
 				strSql = strSql.replace(SQL_REPLACE_WHERE_ALLERGEN, sb.toString());
@@ -1672,11 +1596,8 @@ public class MenuCommodityDao extends BatchFdbDao {
 			if (UtilityCompare.isEmpty(allergenCheckList) == false && menuInfoSearchParam.isChkAllergenContami() == true) {
 				// ｱﾚﾙｹﾞﾝｺﾝﾀﾐ～にﾁｪｯｸがある場合、ｱﾚﾙｹﾞﾝｺﾝﾀﾐを検索条件に追加
 				StringBuilder sb = new StringBuilder();
-				//TO-DO ★含まないの改修
-				//if (allergenSearch.equals(MenuCommodityProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_CONTAIN) == true) {
 				if ((allergenSearch.equals(MenuCommodityProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_CONTAIN) == true)||
 				    (allergenSearch.equals(MenuCommodityProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_NOT_CONTAIN) == true)) {
-					//TO-DO ★含まないの改修
 					sb.append(" OR (");
 				} else {
 					sb.append(" AND (");
@@ -1687,10 +1608,6 @@ public class MenuCommodityDao extends BatchFdbDao {
 					}
 					sb.append(SQL_WHERE_ALLERGENCONTAMI.replace(SQL_REPLACE_COLUMN_NAME_ALLERGEN, allergenCheckList.get(i).trim()));
 				}
-				//TO-DO ★含まないの改修
-				//if ((allergenSearch.equals(MenuCommodityProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_ALL) == false)
-				//		&& (allergenSearch.equals(MenuCommodityProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_NOT_CONTAIN) == false)
-				//		&& (UtilityCompare.isEmpty(allergenCheckList) == false)) {
 				if ((allergenSearch.equals(MenuCommodityProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_ALL) == false)
 						&& (UtilityCompare.isEmpty(allergenCheckList) == false)) {
 					sb.append("))");
@@ -1860,16 +1777,11 @@ public class MenuCommodityDao extends BatchFdbDao {
 					wrapedStmt.setString(parameterIndex++, jifsCtgry + "%");
 				}
 			}
-			// ●アレルゲンTO-DO 未入力の場合の修正(依頼分の条件)と★含まないの改修
-			//if ((allergenSearch.equals(MenuCommodityProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_ALL) == false)
-			//		&& (allergenSearch.equals(MenuCommodityProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_NOT_CONTAIN) == false)
-			//	    && (allergenSearch.equals(MenuCommodityProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_NOINPUT) == false)
-			//		&& (UtilityCompare.isEmpty(allergenCheckList) == false)) {
-			//	// 『全て』、『含まない』選択ではないかつ、アレルゲン項目のチェックが1つ以上ある場合パラメータをセット
-				if ((allergenSearch.equals(MenuCommodityProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_ALL) == false)
-					    && (allergenSearch.equals(MenuCommodityProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_NOINPUT) == false)
-						&& (UtilityCompare.isEmpty(allergenCheckList) == false)) {
-				// 『全て』選択ではないかつ、アレルゲン項目のチェックが1つ以上ある場合パラメータをセット
+			// ●アレルゲン
+			//	『全て』、『未入力』選択ではないかつ、アレルゲン項目のチェックが1つ以上ある場合パラメータをセット
+			if ((allergenSearch.equals(MenuCommodityProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_ALL) == false)
+		     && (allergenSearch.equals(MenuCommodityProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_NOINPUT) == false)
+			 && (UtilityCompare.isEmpty(allergenCheckList) == false)) {
 				for (int i = 0; i < allergenCheckList.size(); i++) {
 					wrapedStmt.setString(parameterIndex++, allergenSearch);
 				}
@@ -1967,66 +1879,6 @@ public class MenuCommodityDao extends BatchFdbDao {
 			WrapedPreparedStatement wrapedStmt;
 			// ◆◆◆SQL作成（商品情報検索条件が設定されている項目はWhere文を追加）
 			strSql = SQL_SELECT_NOT_DISPLAY_MENU_LIST;
-			// ●アレルゲン
-			//TO-DO ★含まないの改修 削除
-			//TO-DO ここから
-			// 含まない場合でも、アレルゲンコンタミ注意喚起のチェックボックスが付いている場合、アレルゲンコンタミの有無で非表示を判定する
-			/*if ((menuCommodityProductInfoSearchParameter.getAllergenSearch().equals(
-					MenuCommodityProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_NOT_CONTAIN) == true)
-					&& (UtilityCompare.isEmpty(menuCommodityProductInfoSearchParameter.getAllergenCheckList()) == false)) {
-				if (menuCommodityProductInfoSearchParameter.isChkAllergenContami() == true) {
-					strSql = strSql.replace(SQL_REPLACE_WHERE_ALLERGEN, "");
-
-					// ●アレルゲンコンタミの検索条件作成
-					StringBuilder sb = new StringBuilder();
-					;
-					if (isNarrowed == true) {
-						sb.append(" OR ( ");
-						//sb.append(" AND ( ");
-					} else {
-						sb.append(" ( ");
-					}
-					for (int i = 0; i < menuCommodityProductInfoSearchParameter.getAllergenCheckList().size(); i++) {
-						// 複数指定時、条件を連結する
-						if (i != 0) {
-							sb.append(" AND ");
-						}
-						// 条件対象の列名を設定する
-						sb.append(SQL_WHERE_ALLERGENCONTAMI_NON.replace(SQL_REPLACE_COLUMN_NAME_ALLERGEN, menuCommodityProductInfoSearchParameter
-								.getAllergenCheckList().get(i).trim()));
-					}
-					sb.append(" ) ");
-					strSql = strSql.replace(SQL_REPLACE_WHERE_ALLERGENCONTAMI, sb.toString());
-				} else {
-					// 『含まない』が選択されているかつ、アレルゲン項目が1つ以上チェックされている場合
-					StringBuilder sb = new StringBuilder();
-					;
-					if (isNarrowed == true) {
-						sb.append(" OR ( ");
-					} else {
-						sb.append(" ( ");
-					}
-					isNarrowed = true;
-					for (int i = 0; i < menuCommodityProductInfoSearchParameter.getAllergenCheckList().size(); i++) {
-						// 複数指定時、条件を連結する
-						if (i != 0) {
-							sb.append(" AND ");
-						}
-						// 条件対象の列名を設定する
-						sb.append(SQL_WHERE_ALLERGEN_NON.replace(SQL_REPLACE_COLUMN_NAME_ALLERGEN, menuCommodityProductInfoSearchParameter
-								.getAllergenCheckList().get(i).trim()));
-					}
-					sb.append(" ) ");
-					strSql = strSql.replace(SQL_REPLACE_WHERE_ALLERGEN, sb.toString());
-					strSql = strSql.replace(SQL_REPLACE_WHERE_ALLERGENCONTAMI, "");
-				}
-			} else {
-				strSql = strSql.replace(SQL_REPLACE_WHERE_ALLERGEN, "");
-				strSql = strSql.replace(SQL_REPLACE_WHERE_ALLERGENCONTAMI, "");
-			}
-			*/
-
-			//TO-DO ここまで
 			// ●原産国検索
 			if (menuCommodityProductInfoSearchParameter.isCountryIsContain() == false) {
 				// 含まない条件の場合のみ実行
