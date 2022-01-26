@@ -1778,10 +1778,10 @@ public class MenuCommodityDao extends BatchFdbDao {
 				}
 			}
 			// ●アレルゲン
-			//	『全て』、『未入力』選択ではないかつ、アレルゲン項目のチェックが1つ以上ある場合パラメータをセット
 			if ((allergenSearch.equals(MenuCommodityProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_ALL) == false)
-		     && (allergenSearch.equals(MenuCommodityProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_NOINPUT) == false)
+			 && (allergenSearch.equals(MenuCommodityProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_NOINPUT) == false)
 			 && (UtilityCompare.isEmpty(allergenCheckList) == false)) {
+			//	『全て』、『未入力』選択ではないかつ、アレルゲン項目のチェックが1つ以上ある場合パラメータをセット
 				for (int i = 0; i < allergenCheckList.size(); i++) {
 					wrapedStmt.setString(parameterIndex++, allergenSearch);
 				}
