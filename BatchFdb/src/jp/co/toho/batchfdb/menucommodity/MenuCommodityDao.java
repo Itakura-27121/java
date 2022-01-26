@@ -1606,10 +1606,23 @@ public class MenuCommodityDao extends BatchFdbDao {
 					sb.append(" AND (");
 				}
 				for (int i = 0; i < allergenCheckList.size(); i++) {
+					//TO-DO ★含まないの改修 ここから
+					// 複数指定時、条件を連結する
+					//if (i != 0) {
+					//	sb.append(" OR ");
+					//}
+
 					// 複数指定時、条件を連結する
 					if (i != 0) {
-						sb.append(" OR ");
+						if (allergenSearch.equals(MenuCommodityProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_NOT_CONTAIN) == false) {
+							sb.append(" OR ");
+						}else {
+							//含まないの場合
+							sb.append(" AND ");
+						}
 					}
+					//TO-DO ★含まないの改修 ここまで
+
 
 					//TO-DO ★含まないの改修
 					///** 入力値：アレルゲン検索条件：未入力 */
@@ -1656,7 +1669,11 @@ public class MenuCommodityDao extends BatchFdbDao {
 			if (UtilityCompare.isEmpty(allergenCheckList) == false && menuInfoSearchParam.isChkAllergenContami() == true) {
 				// ｱﾚﾙｹﾞﾝｺﾝﾀﾐ～にﾁｪｯｸがある場合、ｱﾚﾙｹﾞﾝｺﾝﾀﾐを検索条件に追加
 				StringBuilder sb = new StringBuilder();
-				if (allergenSearch.equals(MenuCommodityProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_CONTAIN) == true) {
+				//TO-DO ★含まないの改修
+				//if (allergenSearch.equals(MenuCommodityProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_CONTAIN) == true) {
+				if ((allergenSearch.equals(MenuCommodityProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_CONTAIN) == true)||
+				    (allergenSearch.equals(MenuCommodityProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_NOT_CONTAIN) == true)) {
+					//TO-DO ★含まないの改修
 					sb.append(" OR (");
 				} else {
 					sb.append(" AND (");
@@ -2145,7 +2162,7 @@ public class MenuCommodityDao extends BatchFdbDao {
 
 			stmt = this.conn.prepareStatement(strSql);
 			wrapedStmt = new WrapedPreparedStatement(stmt, strSql);
-			// ◆◆◆SQLにパラメータセット 
+			// ◆◆◆SQLにパラメータセット
 			wrapedStmt.setString(parameterIndex++, menuCommodityArguments.getBaseDate()); // 基準日
 			wrapedStmt.setString(parameterIndex++, menuCommodityArguments.getBaseDate()); // 基準日
 			wrapedStmt.setString(parameterIndex++, menuCommodityArguments.getSessionid()); // SESSIONID
@@ -2507,7 +2524,7 @@ public class MenuCommodityDao extends BatchFdbDao {
 
 	/**
 	 * 取得した企業食材への非公開商品フラグの設定
-	 * 
+	 *
 	 * @param menuCommodityArguments 引数情報
 	 * @author y.ikematsu
 	 */
@@ -2546,7 +2563,7 @@ public class MenuCommodityDao extends BatchFdbDao {
 
 	/**
 	 * ﾚｼﾋﾟ展開食材を業者食材、FDB食材情報と結びつけて更新の更新
-	 * 
+	 *
 	 * @param menuCommodityArguments 引数情報
 	 * @Deprecated insertWorkTableFromTmpRecipeExpandに統合
 	 */
@@ -2587,7 +2604,7 @@ public class MenuCommodityDao extends BatchFdbDao {
 
 	/**
 	 * 食材ごとの使用カロリーを登録
-	 * 
+	 *
 	 * @param menuCommodityArguments 引数情報
 	 */
 	public void updateRecipeDataCalorie(MenuCommodityArguments menuCommodityArguments) {
