@@ -893,8 +893,9 @@ public class MenuCommodityDao extends BatchFdbDao {
 			+ " WHERE WM_FDBﾒﾆｭｰ別商品情報対象食材.SESSIONID = ?"
 			+ "   AND WM_FDBﾒﾆｭｰ別商品情報対象食材.作成日時 = ?"
 			+ "   AND WM_FDBﾒﾆｭｰ別商品情報対象食材.半製品区分 Is Not Null"
-			+ "   AND (" + SQL_REPLACE_WHERE_ALLERGEN
-			+ SQL_REPLACE_WHERE_COUNTRY + SQL_REPLACE_WHERE_SOURCE_COUNTRY + SQL_REPLACE_WHERE_ALLERGENCONTAMI
+			+ "   AND ("
+			+ SQL_REPLACE_WHERE_COUNTRY
+			+ SQL_REPLACE_WHERE_SOURCE_COUNTRY
 			+ "       )"
 			+ "";
 
@@ -966,7 +967,7 @@ public class MenuCommodityDao extends BatchFdbDao {
 			+ " Like '%" + SQL_REPLACE_COLUMN_NAME_ALLERGEN + "%'"
 			+ "";
 
-	/** アレルゲンコンタミのWhere文(含まない) */
+	/** アレルゲンコンタミのWhere文(含まない) TO-DO 削除 使ってない
 	private static final String SQL_WHERE_ALLERGENCONTAMI_NON = ""
 			+ " CASE WHEN WM_FDBﾒﾆｭｰ別商品情報対象食材.企業登録フラグ = 0 THEN "
 			+ "M_FDB商品情報_品質詳細.製造工場のアレルゲンコンタミ注意喚起 "
@@ -977,6 +978,7 @@ public class MenuCommodityDao extends BatchFdbDao {
 			+ SQL_REPLACE_COLUMN_NAME_ALLERGEN
 			+ "%'"
 			+ "";
+	 */
 
 	/** アレルゲンのWhere文 */
 	private static final String SQL_WHERE_ALLERGEN = ""
@@ -988,7 +990,7 @@ public class MenuCommodityDao extends BatchFdbDao {
 			+ " = ? "
 			+ "";
 
-	/** アレルゲンのWhere文(含まない) */
+	/** アレルゲンのWhere文(含まない) TO-DO削除 使ってない
 	private static final String SQL_WHERE_ALLERGEN_NON = ""
 			+ " (   CASE WHEN WM_FDBﾒﾆｭｰ別商品情報対象食材.企業登録フラグ = 0 THEN "
 			+ " 	  	M_FDB商品情報_ｱﾚﾙｹﾞﾝ他.[アレルギー物質："
@@ -1018,6 +1020,7 @@ public class MenuCommodityDao extends BatchFdbDao {
 			+ "     END "
 			+ "     IS NULL) "
 			+ "";
+	*/
 
 	/** アレルゲンのWhere文(未入力) */
 	private static final String SQL_WHERE_ALLERGEN_NOINPUT = ""
@@ -2022,11 +2025,8 @@ public class MenuCommodityDao extends BatchFdbDao {
 				strSql = strSql.replace(SQL_REPLACE_WHERE_ALLERGENCONTAMI, "");
 			}
 			*/
-			//TO-DO ここまで
-			//TO-DO これだけ残す
-			strSql = strSql.replace(SQL_REPLACE_WHERE_ALLERGEN, "");
-			strSql = strSql.replace(SQL_REPLACE_WHERE_ALLERGENCONTAMI, "");
 
+			//TO-DO ここまで
 			// ●原産国検索
 			if (menuCommodityProductInfoSearchParameter.isCountryIsContain() == false) {
 				// 含まない条件の場合のみ実行
