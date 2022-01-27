@@ -2296,11 +2296,7 @@ public class MenuCommodityCSVDao extends BatchFdbDao {
 				//アレルゲンコンタミ注意喚起のチェックボックスが付いている場合
 				if (menuInfoSearchParam.isChkAllergenContami() ==true) {
 					// ●アレルゲンコンタミの検索条件作成
-					if (isNarrowed == true) {
-						sb.append(" OR ( ");
-					} else {
-						sb.append(" ( ");
-					}
+					sb.append(" OR ( ");
 					for (int i = 0; i < menuInfoSearchParam.getAllergenCheckList().size(); i++) {
 						// 複数指定時、条件を連結する
 						if (i != 0) {
