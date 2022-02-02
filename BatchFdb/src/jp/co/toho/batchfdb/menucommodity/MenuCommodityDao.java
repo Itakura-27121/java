@@ -1612,18 +1612,13 @@ public class MenuCommodityDao extends BatchFdbDao {
 					}
 
 					// 条件対象の列名を設定する
-					switch (allergenSearch) {
-					case MenuCommodityProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_CONTAIN:
-						//『含む』選択の場合
+					if (allergenSearch.equals(MenuCommodityProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_NOINPUT)==false) {
+						//『含む』『含まない』『後日登録』選択の場合
 						sb.append(SQL_WHERE_ALLERGEN.replace(SQL_REPLACE_COLUMN_NAME_ALLERGEN, allergenCheckList.get(i).trim()));
 						break;
-					case MenuCommodityProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_NOINPUT:
-						// 『未入力』選択の場合
+					}else{
+						//『未入力』選択の場合
 						sb.append(SQL_WHERE_ALLERGEN_NOINPUT.replace(SQL_REPLACE_COLUMN_NAME_ALLERGEN, allergenCheckList.get(i).trim()));
-						break;
-					case MenuCommodityProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_NOT_CONTAIN:
-						// 『含まない』選択の場合
-						sb.append(SQL_WHERE_ALLERGEN.replace(SQL_REPLACE_COLUMN_NAME_ALLERGEN, allergenCheckList.get(i).trim()));
 						break;
 					}
 				}
