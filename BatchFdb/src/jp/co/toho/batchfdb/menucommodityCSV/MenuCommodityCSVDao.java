@@ -11,7 +11,6 @@ import java.util.Map;
 import jp.co.toho.BaseLogging;
 import jp.co.toho.DataAccessException;
 import jp.co.toho.batchfdb.BatchFdbDao;
-import jp.co.toho.batchfdb.menucommodity.MenuCommodityProductInfoSearchParameter;
 import jp.co.toho.util.UtilityCompare;
 import jp.co.toho.util.WrapedPreparedStatement;
 
@@ -1943,7 +1942,7 @@ public class MenuCommodityCSVDao extends BatchFdbDao {
 			// ●アレルゲン
 			final String allergenSearch = menuInfoSearchParam.getAllergenSearch();
 			final List<String> allergenCheckList = menuInfoSearchParam.getAllergenCheckList();
-			if ((allergenSearch.equals(MenuCommodityProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_ALL) == false)
+			if ((allergenSearch.equals(MenuCommodityCSVProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_ALL) == false)
 					&& (UtilityCompare.isEmpty(allergenCheckList) == false)) {
 				// 『全て』選択ではないかつ、アレルゲン項目のチェックが1つ以上ある場合
 				StringBuilder sb = new StringBuilder();
@@ -1955,7 +1954,7 @@ public class MenuCommodityCSVDao extends BatchFdbDao {
 				for (int i = 0; i < allergenCheckList.size(); i++) {
 					// 複数指定時、条件を連結する
 					if (i != 0) {
-						if (allergenSearch.equals(MenuCommodityProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_NOT_CONTAIN) == false) {
+						if (allergenSearch.equals(MenuCommodityCSVProductInfoSearchParameter.INPUT_VALUE_ALLERGEN_NOT_CONTAIN) == false) {
 							sb.append(" OR ");
 						}else {
 							//含まないの場合
