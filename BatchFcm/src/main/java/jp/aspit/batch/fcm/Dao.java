@@ -27,6 +27,8 @@ public class Dao implements AutoCloseable {
 	private String user;
 	/** 接続用パスワード */
 	private String password;
+	/** タイムアウト秒数 */
+	private int timeout;
 	/** コネクションオブジェクト */
 	private Connection conn;
 
@@ -36,13 +38,15 @@ public class Dao implements AutoCloseable {
 	 * @param url 接続用URL
 	 * @param user 接続用ユーザ
 	 * @param password 接続用パスワード
+	 * @param timeout タイムアウト秒数
 	 * @throws SQLException
 	 * @throws ClassNotFoundException
 	 */
-	public Dao(String url, String user, String password) throws ClassNotFoundException, SQLException {
+	public Dao(String url, String user, String password, int timeout) throws ClassNotFoundException, SQLException {
 		this.url = url;
 		this.user = user;
 		this.password = password;
+		this.timeout = timeout;
 		this.open();
 	}
 
@@ -54,6 +58,7 @@ public class Dao implements AutoCloseable {
 	 */
 	private void open() throws ClassNotFoundException, SQLException {
 		Class.forName("com.microsoft.sqlserver.jdbc.SQLServerDriver");
+		DriverManager.setLoginTimeout(this.timeout);
 		this.conn = DriverManager.getConnection(this.url, this.user, this.password);
 
 	}
@@ -97,6 +102,7 @@ public class Dao implements AutoCloseable {
 		String sql = builder.toString();
 		List<Message> list = new ArrayList<Message>();
 		try (PreparedStatement stmt = this.conn.prepareStatement(sql)) {
+			stmt.setQueryTimeout(this.timeout);
 			stmt.setString(1, key);
 			stmt.setString(2, beginTime);
 			logger.debug("selectMessageList() : {} [{}, {}]", sql, key, beginTime);
@@ -129,6 +135,7 @@ public class Dao implements AutoCloseable {
 		builder.append(" AND [メッセージ取得日時] IS NULL");
 		String sql = builder.toString();
 		try (PreparedStatement stmt = this.conn.prepareStatement(sql)) {
+			stmt.setQueryTimeout(this.timeout);
 			stmt.setString(1, beginTime);
 			stmt.setString(2, key);
 			logger.debug("updateZFcmSendMessageForLock() : {} [{}, {}]", sql, beginTime, key);
@@ -145,6 +152,7 @@ public class Dao implements AutoCloseable {
 	public void deleteZFcmSendMessage(long id) throws SQLException {
 		String sql = "DELETE FROM [Z_FCM送信メッセージ] WHERE [通知処理ID] = ?";
 		try (PreparedStatement stmt = this.conn.prepareStatement(sql)) {
+			stmt.setQueryTimeout(this.timeout);
 			stmt.setLong(1, id);
 			logger.debug("deleteZFcmSendMessage() : {} [{}]", sql, id);
 			stmt.execute();
@@ -168,6 +176,7 @@ public class Dao implements AutoCloseable {
 		builder.append("WHERE [通知処理ID] = ?");
 		String sql = builder.toString();
 		try (PreparedStatement stmt = this.conn.prepareStatement(sql)) {
+			stmt.setQueryTimeout(this.timeout);
 			stmt.setString(1, errorMessage);
 			stmt.setLong(2, id);
 			logger.debug("updateZFcmSendMessageForLock() : {} [{}, {}]", sql, errorMessage, id);
