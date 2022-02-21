@@ -90,9 +90,15 @@ public class Main {
 		String url = prop.getProperty("database.url");
 		String user = prop.getProperty("database.user");
 		String password = prop.getProperty("database.pass");
-		try (Dao dao = new Dao(url, user, password)) {
+		int timeout;
+		try {
+			timeout = Integer.parseInt(prop.getProperty("database.timeout"));
+		} catch (Exception e) {
+			timeout = 180;
+		}
+		try (Dao dao = new Dao(url, user, password, timeout)) {
 			// 送信メッセージリスト取得
-			List<Message> list = dao.selectMessageList(this.key, beginTime);
+			List<Message> list = selectMessageList(dao, beginTime);
 
 			String projectId = prop.getProperty("firebase.project.name");
 			String accessToken = this.getAccessToken();
@@ -116,6 +122,34 @@ public class Main {
 		} finally {
 			logger.debug("execute() : END");
 		}
+	}
+
+	/**
+	 * 送信メッセージリスト取得処理。
+	 *
+	 * @param dao       DAOクラス
+	 * @param beginTime 処理開始日時
+	 * @return 送信対象メッセージリスト
+	 * @throws SQLException
+	 */
+	private List<Message> selectMessageList(Dao dao, String beginTime) throws SQLException {
+		for (int i = 0; i <= 3; i++) {
+			if (i > 0) {
+				logger.debug("selectMessageList() : retry {}", i);
+			}
+			try {
+				return dao.selectMessageList(this.key, beginTime);
+			} catch (SQLException e) {
+				if (i == 3) {
+					throw e;
+				}
+			}
+			try {
+				Thread.sleep(5000);
+			} catch (InterruptedException ignore) {
+			}
+		}
+		return null;
 	}
 
 	/**
