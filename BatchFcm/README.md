@@ -23,5 +23,7 @@
 - jp.aspit.batch.fcm.Main に引数を渡してJavaアプリケーションとして実行すると実行出来ます。
 - GradleタスクのdistZipを実行すると、実行のためのファイルが`build\distributions\BatchFcm.zip`に作成されます。
 - Gradleタスクがうまく初期化できていない場合以下を確認してください
-	- Gradleバージョン : 実績があるのは6.3です
-	- Gradle実行時のJava ホーム : 実績があるのはJava11です
+
+- Gradleバージョン : 実績があるのは6.3です。
+- Gradle実行時のJava ホーム : 実績があるのはJava11です
+- 「プロジェクトと外部の依存関係」がプロジェクト配下にない場合は、「Gradle」-「Gradleプロジェクトのリフレッシュ」を実行してください
