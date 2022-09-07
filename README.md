@@ -4,7 +4,7 @@
 
 # Java開発用のリポジトリです
 
+- BatchFcm         : c:\src\BatchFcm\に配置する、勤怠シフトアプリ向けにFCM通知するためのプログラムの開発用です。
 - BatchFdb         : c:\src\FDB\BatchFdb\batchfdb.jar の開発用です。
-- src_FDB_BatchFdb : c:\src\FDB\BatchFdb\ 配下の非バイナリファイルのバージョン管理用です。
 - SVFApplication   : c:\src\SVF\CreateReport.jar の開発用です。
 
