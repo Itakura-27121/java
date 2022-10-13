@@ -13,6 +13,7 @@ import jp.co.fit.vfreport.SvfrClient;
  * レポート出力処理実装クラスSvrfClientのラッパークラス。
  *
  * @author R.Suzuki
+ * @version Rev 22.10.13 V2A9-81 請求システム開発支援（s-1115） 吉村
  */
 public class WrappedSvfrClient{
 	
@@ -72,10 +73,37 @@ public class WrappedSvfrClient{
 				result = svfr.VrSetSpoolFileName2(SvfPropertiesLoader.getReportFolder() + args.getOutputPDFFileName());
 			}
 			
+			// エラー時例外スロー
+			if (result < 0)
+			{
+				throw new SvfException(result);
+			}
+			
+		}
+		catch (Exception e)
+		{
+			throw new SvfException(e);
+		}
+		
+	}
+	
+	/**
+	 * 帳票レイアウトの設定を行う
+	 * 
+	 * @param args 　　
+	 * @param index
+	 * 
+	 * @throws SvfException 
+	 */
+	public void setLayoutForm(SvfArguments args, int index) throws SvfException {
+		
+		int result = 0;
+		try
+		{
 			// 帳票レイアウトファイルパスの設定
 			if (result == 0)
 			{
-				result = svfr.VrSetForm(SvfPropertiesLoader.getReportServerLayoutFolder() + args.getFormFileName(), 4);
+				result = svfr.VrSetForm(SvfPropertiesLoader.getReportServerLayoutFolder() + args.getFormFileName(index), 4);
 			}
 			
 			// エラー時例外スロー
@@ -177,24 +205,25 @@ public class WrappedSvfrClient{
 	 * 改行項目の設定を行う
 	 * 
 	 * @param args 　　
+	 * @param index 
 	 * 
 	 * @throws SvfException 
 	 */
-	public void setBreakItem(SvfArguments args) throws SvfException {
+	public void setBreakItem(SvfArguments args, int index) throws SvfException {
 		
 		SvfLogging.eventlog("改行項目の設定開始");
 		
 		int result = 0;
 		
 		// 設定項目がない場合、処理を抜ける
-		if (args.getLstItemBreak().size() == 0)
+		if (args.getLstItemBreak(index).size() == 0)
 		{
 			return;
 		}
 		
 		// 指定項目を改行設定する
 		try {
-			for (String item : args.getLstItemBreak())
+			for (String item : args.getLstItemBreak(index))
 			{
 				if ("".equals(item.trim()) == false)
 				{
@@ -215,24 +244,25 @@ public class WrappedSvfrClient{
 	 * 印字フィールドへ値の設定を行う
 	 * 
 	 * @param args 
+	 * @param index 
 	 * 
 	 * @throws SvfException 
 	 */
-	public void setFieldValue(SvfArguments args) throws SvfException {
+	public void setFieldValue(SvfArguments args, int index) throws SvfException {
 		
 		SvfLogging.eventlog("印字フィールドへ値の設定開始");
 		
 		int result = 0;
 		
 		// 設定項目がない場合、処理を抜ける
-		if (args.getMapItemAssign().size() == 0)
+		if (args.getMapItemAssign(index).size() == 0)
 		{
 			return;
 		}
 		
 		// 指定項目に値をセットする
 		try {
-			for (Entry<String, String> e : args.getMapItemAssign().entrySet())
+			for (Entry<String, String> e : args.getMapItemAssign(index).entrySet())
 			{
 				if ("".equals(e.getKey().trim()) == false)
 				{
@@ -250,15 +280,14 @@ public class WrappedSvfrClient{
 	}
 	
 	/**
-	 * PDFファイルの作成を行う
+	 * SQLクエリの設定を行う
 	 * 
-	 * @param args 
+	 * @param args
+	 * @param index 
 	 * 
 	 * @throws SvfException 
 	 */
-	public void createPDFFile(SvfArguments args) throws SvfException {
-		
-		SvfLogging.eventlog("PDFファイル作成開始");
+	public void setSqlQuery(SvfArguments args, int index) throws SvfException {
 		
 		int result = 0;
 
@@ -280,7 +309,7 @@ public class WrappedSvfrClient{
 			sb.append(SvfPropertiesLoader.getDbName());
 			
 			// DB接続・SQLセット
-			result = svfr.VrSetQuery(sb.toString(), args.getSql(), 1);
+			result = svfr.VrSetQuery(sb.toString(), args.getSql(index), 1);
 			
 			// SQL実行
 			if (result == 0)
@@ -288,6 +317,33 @@ public class WrappedSvfrClient{
 				result = svfr.VrReport();
 			}
 			
+			// エラー時例外スロー
+			if (result < 0)
+			{
+				throw new SvfException(result);
+			}
+		}
+		catch (IOException e)
+		{
+			throw new SvfException(e);
+		}		
+	}
+	
+	/**
+	 * PDFファイルの作成を行う
+	 * 
+	 * @param args 
+	 * 
+	 * @throws SvfException 
+	 */
+	public void createPDFFile(SvfArguments args) throws SvfException {
+		
+		SvfLogging.eventlog("PDFファイル作成開始");
+		
+		int result = 0;
+
+		try
+		{	
 			// PDF出力・処理終了
 			if (result == 0)
 			{

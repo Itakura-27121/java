@@ -16,6 +16,7 @@ import jp.co.aspit.report.logging.SvfLogging;
  * バッチ処理の引数オブジェクト。
  *
  * @author R.Suzuki
+ * @version Rev 22.10.13 V2A9-81 請求システム開発支援（s-1115） 吉村
  */
 public class SvfArguments {
 	
@@ -68,7 +69,16 @@ public class SvfArguments {
 	private HashMap<String,String> mapItemAssign = new HashMap<String,String>();
 	/** 指定出力日時 */
 	private Date pageOutputDateTime;
-	
+
+	/** 帳票レイアウトファイル名のリスト */
+	private List<String> layoutFileList = new ArrayList<String>();
+	/** SQLのリスト */
+	private List<String> sqlList = new ArrayList<String>();
+	/** 改行項目リスト */
+	private List<List<String>> lstItemBreakList = new ArrayList<List<String>>();
+	/** 代入項目・値マップ */
+	private List<HashMap<String,String>> mapItemAssignList = new ArrayList<HashMap<String,String>>();
+
 	/**
 	 * コンストラクタ。
 	 *
@@ -144,17 +154,62 @@ public class SvfArguments {
 			SvfLogging.errorlog(e.getMessage());
 			throw new SvfException(MessageFormat.format("Argument Error at Index({0})", i), e);
 		}
+		//帳票レイアウトファイルとSQLのリスト化対応
+		StringBuilder layoutFileListBuf = new StringBuilder();
+		StringBuilder sqlListBuf = new StringBuilder();
+		StringBuilder itemBreakListBuf = new StringBuilder();
+		StringBuilder itemAssignListBuf = new StringBuilder();
+		this.layoutFileList.add(this.formFileName);
+		this.sqlList.add(this.sql);
+		this.lstItemBreakList.add(this.lstItemBreak);
+		this.mapItemAssignList.add(this.mapItemAssign);
+		layoutFileListBuf.append(args[3]);
+		sqlListBuf.append(args[4]);
+		itemBreakListBuf.append(args[8]);
+		itemAssignListBuf.append(args[9]);
+		i++;
+		while (i < args.length) {
+			String layoutFile = args[i];
+			if (++i >= args.length) {
+				throw new SvfException("Arguments count is wrong.");
+			}
+			String sql = args[i];
+			if (++i >= args.length) {
+				throw new SvfException("Arguments count is wrong.");
+			}
+			String itemBreak = args[i];
+			List<String> lstItemBreak = java.util.Arrays.asList(itemBreak.split(cARG_SEPARATOR));
+			if (++i >= args.length) {
+				throw new SvfException("Arguments count is wrong.");
+			}
+			String itemAssign = args[i];
+			HashMap<String,String> mapItemAssign = new HashMap<String,String>();
+			if (!itemAssign.isEmpty()) {
+				for (String temp : itemAssign.split(cARG_SEPARATOR)) {
+					mapItemAssign.put(temp.split(cARG_ASSIGN)[0], temp.split(cARG_ASSIGN)[1]);
+				}
+			}
+			this.layoutFileList.add(layoutFile);
+			this.sqlList.add(sql);
+			this.lstItemBreakList.add(lstItemBreak);
+			this.mapItemAssignList.add(mapItemAssign);
+			layoutFileListBuf.append(" | ").append(layoutFile);
+			sqlListBuf.append(" | ").append(sql);
+			itemBreakListBuf.append(" | ").append(itemBreak);
+			itemAssignListBuf.append(" | ").append(itemAssign);
+			i++;
+		}
 		
 		SvfLogging.eventlog("  操作ﾕｰｻﾞID               :" + args[0]);
 		SvfLogging.eventlog("  ﾌﾟﾛｸﾞﾗﾑID                :" + args[1]);
 		SvfLogging.eventlog("  出力PDFファイル名        :" + args[2]);
-		SvfLogging.eventlog("  帳票レイアウトファイル名 :" + args[3]);
-		SvfLogging.eventlog("  SQL文字列                :" + args[4]);
+		SvfLogging.eventlog("  帳票レイアウトファイル名 :" + layoutFileListBuf.toString());
+		SvfLogging.eventlog("  SQL文字列                :" + sqlListBuf.toString());
 		SvfLogging.eventlog("  出力形式(ページ数)       :" + args[5]);
 		SvfLogging.eventlog("  出力形式(日付)           :" + args[6]);
 		SvfLogging.eventlog("  出力形式(時間)           :" + args[7]);
-		SvfLogging.eventlog("  改行項目リスト           :" + args[8]);
-		SvfLogging.eventlog("  代入項目・値リスト       :" + args[9]);
+		SvfLogging.eventlog("  改行項目リスト           :" + itemBreakListBuf.toString());
+		SvfLogging.eventlog("  代入項目・値リスト       :" + itemAssignListBuf.toString());
 		SvfLogging.eventlog("  指定出力日時             :" + args[10]);
 	}
 
@@ -195,10 +250,17 @@ public class SvfArguments {
 		this.outputPDFFileName = outputPDFFileName;
 	}
 	/**
+	 * @return リストの件数
+	 */
+	public int getListCount() {
+		return this.layoutFileList.size();
+	}
+	/**
+	 * @param index
 	 * @return 帳票レイアウトファイル名
 	 */
-	public String getFormFileName() {
-		return formFileName;
+	public String getFormFileName(int index) {
+		return this.layoutFileList.get(index);
 	}
 	/**
 	 * @param formFileName セットする帳票レイアウトファイル名
@@ -207,10 +269,11 @@ public class SvfArguments {
 		this.formFileName = formFileName;
 	}
 	/**
+	 * @param index
 	 * @return SQL文字列
 	 */
-	public String getSql() {
-		return sql;
+	public String getSql(int index) {
+		return this.sqlList.get(index);
 	}
 	/**
 	 * @param sql セットするSQL文字列
@@ -255,10 +318,11 @@ public class SvfArguments {
 		this.pageTime = pageTime;
 	}
 	/**
+	 * @param index
 	 * @return 改行項目リスト
 	 */
-	public List<String> getLstItemBreak() {
-		return lstItemBreak;
+	public List<String> getLstItemBreak(int index) {
+		return lstItemBreakList.get(index);
 	}
 	/**
 	 * @param listBreakItem セットする改行項目リスト
@@ -268,10 +332,11 @@ public class SvfArguments {
 	}
 
 	/**
+	 * @param index
 	 * @return 代入項目・値マップ
 	 */
-	public HashMap<String, String> getMapItemAssign() {
-		return mapItemAssign;
+	public HashMap<String, String> getMapItemAssign(int index) {
+		return mapItemAssignList.get(index);
 	}
 
 	/**

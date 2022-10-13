@@ -9,6 +9,7 @@ import jp.co.aspit.report.utility.SvfPropertiesLoader;
  * 帳票出力処理のサンプル処理クラス
  * 
  * @author Suzuki
+ * @version Rev 22.10.13 V2A9-81 請求システム開発支援（s-1115） 吉村
  */
 public class CreateReport{
 	
@@ -80,17 +81,26 @@ public class CreateReport{
 			// 設定初期化
 			svf.initialize(baseArgs);
 			
-			// 共通書式項目の設定
-			svf.setCommonFormat(baseArgs);
-			
-			// 出力形式の設定
-			svf.setOutputFormat(baseArgs);
-			
-			// 改行項目の設定
-			svf.setBreakItem(baseArgs);
-			
-			// 項目の直接操作
-			svf.setFieldValue(baseArgs);
+			int count = baseArgs.getListCount();
+			for (int index = 0; index < count; index++) {
+				// 帳票レイアウトの設定
+				svf.setLayoutForm(baseArgs, index);
+				
+				// 共通書式項目の設定
+				svf.setCommonFormat(baseArgs);
+				
+				// 出力形式の設定
+				svf.setOutputFormat(baseArgs);
+				
+				// 改行項目の設定
+				svf.setBreakItem(baseArgs, index);
+				
+				// 項目の直接操作
+				svf.setFieldValue(baseArgs, index);
+				
+				// SQLクエリの設定
+				svf.setSqlQuery(baseArgs, index);
+			}
 			
 			// PDFファイル生成
 			svf.createPDFFile(baseArgs);
