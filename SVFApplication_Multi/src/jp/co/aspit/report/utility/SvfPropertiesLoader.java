@@ -8,6 +8,7 @@ import java.util.Properties;
 * 設定ファイル読込みクラス
 *
 * @author R.Suzuki
+ * @version Rev 22.10.13 V2A9-81 請求システム開発支援（s-1115） 吉村
 */
 public class SvfPropertiesLoader {
 
@@ -27,7 +28,7 @@ public class SvfPropertiesLoader {
 		for (int i = 0; i < arrClassPath.length; i++){
 			if (arrClassPath[i].contains(SvfConst.FILENAME_EXEC_JAR) == true) {
 				// 実行JARファイルと同じ場所にプロパティファイルがあるかをチェック
-				propertiresFilePath = arrClassPath[i].replace("jar", "properties");
+				propertiresFilePath = arrClassPath[i].replace(SvfConst.FILENAME_EXEC_JAR, SvfConst.FILENAME_PROPERTIES);
 				if ((new File(propertiresFilePath)).exists() == true) {
 					break;
 				} else {
@@ -38,7 +39,7 @@ public class SvfPropertiesLoader {
 		
 		// JARと同じ場所にないまたはデバック実行の場合、カレントフォルダのファイルを利用
 		if (propertiresFilePath == null) {
-			propertiresFilePath = SvfConst.FILENAME_EXEC_JAR.replace("jar", "properties");
+			propertiresFilePath = SvfConst.FILENAME_EXEC_JAR.replace(SvfConst.FILENAME_EXEC_JAR, SvfConst.FILENAME_PROPERTIES);
 		}
 		
 		configuration = new Properties();

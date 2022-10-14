@@ -10,6 +10,7 @@ import java.util.Locale;
  * 定数クラス
  * 
  * @author R.Suzuki
+ * @version Rev 22.10.13 V2A9-81 請求システム開発支援（s-1115） 吉村
  */
 public class SvfConst {
 	
@@ -31,7 +32,9 @@ public class SvfConst {
 	 * ファイル名
 	 */
 	/** ファイル名 - 実行JARファイル名 */
-	public static final String FILENAME_EXEC_JAR = "CreateReport.jar";
+	public static final String FILENAME_EXEC_JAR = "CreateReport_Multi.jar";
+	/** ファイル名 - propertiesファイル名 */
+	public static final String FILENAME_PROPERTIES = "CreateReport.properties";
 	
 	/*
 	 * 日付フォーマット
