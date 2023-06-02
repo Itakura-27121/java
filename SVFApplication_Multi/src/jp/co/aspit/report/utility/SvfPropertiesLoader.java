@@ -5,11 +5,12 @@ import java.io.FileInputStream;
 import java.util.Properties;
 
 /**
-* 設定ファイル読込みクラス
-*
-* @author R.Suzuki
+ * 設定ファイル読込みクラス
+ *
+ * @author R.Suzuki
  * @version Rev 22.10.13 V2A9-81 請求システム開発支援（s-1115） 吉村
-*/
+ * @version Rev 23.6.2   V2A9-397 ASPITシステム　次期システムへの移行（s-1177） 吉村
+ */
 public class SvfPropertiesLoader {
 
 	/** プロパティオブジェクト */
@@ -110,56 +111,20 @@ public class SvfPropertiesLoader {
 	}
 	
 	/**
-	 * DB種別名を取得する。
+	 * DB接続文字列を取得する。
 	 *
-	 * @return DB種別名
+	 * @return DB接続文字列
 	 */
-	public static String getDbKind() {
-		return configuration.getProperty("dbKind");
-	}
-	
-	/**
-	 * DBサーバーホスト名(IP)を取得する。
-	 *
-	 * @return ホスト名(IP)
-	 */
-	public static String getDbServerHost() {
-		return configuration.getProperty("dbServerHost");
-	}
-	
-	/**
-	 * DBサーバーポート番号を取得する。
-	 *
-	 * @return ポート番号
-	 */
-	public static String getDbServerPort() {
-		return configuration.getProperty("dbServerPort");
-	}
-	
-	/**
-	 * DB名を取得する。
-	 *
-	 * @return DB名
-	 */
-	public static String getDbName() {
-		return configuration.getProperty("dbName");
-	}
-	
-	/**
-	 * DBユーザーを取得する。
-	 *
-	 * @return DBユーザー
-	 */
-	public static String getDbUser() {
-		return configuration.getProperty("dbUser");
-	}
-	
-	/**
-	 * DBパスワードを取得する。
-	 *
-	 * @return DBパスワード
-	 */
-	public static String getDbPass() {
-		return configuration.getProperty("dbPass");
+	public static String getConnectStr() {
+		// DB接続設定
+		StringBuilder sb = new StringBuilder();
+		sb.append("$KIND=").append(configuration.getProperty("dbKind"));
+		sb.append(";UID=").append(configuration.getProperty("dbUser"));
+		sb.append(";PWD=").append(configuration.getProperty("dbPass"));
+		sb.append(";HOST=").append(configuration.getProperty("dbServerHost"));
+		sb.append(";PORT=").append(configuration.getProperty("dbServerPort"));
+		sb.append(";DATABASE=").append(configuration.getProperty("dbName"));
+		sb.append(";encrypt=").append(configuration.getProperty("dbEncrypt"));
+		return sb.toString();
 	}
 }

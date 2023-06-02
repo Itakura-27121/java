@@ -14,6 +14,7 @@ import jp.co.fit.vfreport.SvfrClient;
  *
  * @author R.Suzuki
  * @version Rev 22.10.13 V2A9-81 請求システム開発支援（s-1115） 吉村
+ * @version Rev 23.6.2   V2A9-397 ASPITシステム　次期システムへの移行（s-1177） 吉村
  */
 public class WrappedSvfrClient{
 	
@@ -292,24 +293,9 @@ public class WrappedSvfrClient{
 		int result = 0;
 
 		try
-		{	
-			// DB接続設定
-			StringBuffer sb = new StringBuffer();
-			sb.append("$KIND=");
-			sb.append(SvfPropertiesLoader.getDbKind());
-			sb.append(";UID=");
-			sb.append(SvfPropertiesLoader.getDbUser());
-			sb.append(";PWD=");
-			sb.append(SvfPropertiesLoader.getDbPass());
-			sb.append(";HOST=");
-			sb.append(SvfPropertiesLoader.getDbServerHost());
-			sb.append(";PORT=");
-			sb.append(SvfPropertiesLoader.getDbServerPort());
-			sb.append(";DATABASE=");
-			sb.append(SvfPropertiesLoader.getDbName());
-			
+		{
 			// DB接続・SQLセット
-			result = svfr.VrSetQuery(sb.toString(), args.getSql(index), 1);
+			result = svfr.VrSetQuery(SvfPropertiesLoader.getConnectStr(), args.getSql(index), 1);
 			
 			// SQL実行
 			if (result == 0)
