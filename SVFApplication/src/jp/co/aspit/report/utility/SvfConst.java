@@ -10,6 +10,7 @@ import java.util.Locale;
  * 定数クラス
  * 
  * @author R.Suzuki
+ * @version Rev 23.6.2   V2A9-397 ASPITシステム　次期システムへの移行（s-1177） 吉村
  */
 public class SvfConst {
 	
@@ -32,6 +33,8 @@ public class SvfConst {
 	 */
 	/** ファイル名 - 実行JARファイル名 */
 	public static final String FILENAME_EXEC_JAR = "CreateReport.jar";
+	/** ファイル名 - propertiesファイル名 */
+	public static final String FILENAME_PROPERTIES = "CreateReport.properties";
 	
 	/*
 	 * 日付フォーマット
