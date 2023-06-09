@@ -15,6 +15,7 @@ import jp.co.toho.util.UtilityCompare;
  * @author ？？,吉村
  * @version Rev ??.??.?? 新規作成 by ？？
  * @version Rev 14.7.18 No.14_004 食の安心情報 アレルゲンにカシューナッツとごまを追加・カロリー表記を修正・登録情報を追加 by 吉村
+ * @varsion Rev 23.6.9 警告対応 by 吉村
  */
 public class MenuCommodityCSVMain {
 
@@ -165,7 +166,7 @@ public class MenuCommodityCSVMain {
 			this.setProcessStatus(75);
 
 			// ○表示データ抽出後の件数チェック、企業・店舗名称の取得
-			if ("0".equals(m_Dao.selectRecipeDataCount(m_Argument))) {
+			if (0 == m_Dao.selectRecipeDataCount(m_Argument)) {
 				// ***ERROR***(食材データが0件)
 				this.setProcessStatus(MenuCommodityCSVDao.STATUS_NUM_ERR_NONEXIST_FOOD);
 				System.exit(1);

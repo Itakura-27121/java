@@ -1,40 +1,36 @@
 package jp.co.toho.batchrep.definedata;
 
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.io.InputStreamReader;
-import java.io.Reader;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 
-import jp.co.toho.batchrep.FileFormatException;
+import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.parsers.ParserConfigurationException;
+import javax.xml.xpath.XPath;
+import javax.xml.xpath.XPathConstants;
+import javax.xml.xpath.XPathExpressionException;
+import javax.xml.xpath.XPathFactory;
 
-import org.w3c.dom.DOMImplementation;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
-import org.w3c.dom.bootstrap.DOMImplementationRegistry;
-import org.w3c.dom.ls.DOMImplementationLS;
-import org.w3c.dom.ls.LSInput;
-import org.w3c.dom.ls.LSParser;
-import org.w3c.dom.xpath.XPathEvaluator;
-import org.w3c.dom.xpath.XPathExpression;
-import org.w3c.dom.xpath.XPathResult;
+import org.w3c.dom.NodeList;
+import org.xml.sax.SAXException;
+
+import jp.co.toho.batchrep.FileFormatException;
 
 /**
  * 項目定義情報ロードクラス。<br>
  * 項目定義ファイル（XML）をDOMを使用して読み込む。<br>
  *
+ * @author t.yoshimura
  * @version Rev 11.9.20 新規作成 by 吉村
  * @version Rev 13.9.10 ブロック横ループ対応(国分見積作成支援対応） by tamura
- */
-/**
- * @author t.yoshimura
- *
+ * @varsion Rev 23.6.9  V2A9-397 ASPITシステム　次期システムへの移行（s-1177）・XPathの新APIに対応 by 吉村
  */
 public class CatalogDefineDataLoader {
 
@@ -56,45 +52,26 @@ public class CatalogDefineDataLoader {
 		if (!defineFile.isFile()) {
 			throw new FileNotFoundException("項目定義ファイルが見つかりません");
 		}
-		Reader reader = null;
-		DOMImplementation domImplementation;
-		Document document;
 		try {
-			reader = new InputStreamReader(new FileInputStream(defineFile), "UTF-8");
-			// ===== Load and Save に関する実装取得 =====
-			DOMImplementationRegistry dir = DOMImplementationRegistry.newInstance();
-			domImplementation = dir.getDOMImplementation("+LS 3.0 +XPath 3.0");
-			// ===== XML 文書のパース =====
-			DOMImplementationLS impLS = (DOMImplementationLS) domImplementation.getFeature("+LS", "3.0");
-			LSInput input = impLS.createLSInput();
-			input.setCharacterStream(reader);
-			LSParser parser = impLS.createLSParser(DOMImplementationLS.MODE_SYNCHRONOUS, null);
-			document = parser.parse(input);
-		} catch (Exception e) {
+			Document document = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(defineFile);
+			final XPath xpath = XPathFactory.newInstance().newXPath();
+			return new CatalogWriteFacade(createSheet(document, xpath));
+		} catch (SAXException | IOException | ParserConfigurationException | XPathExpressionException e) {
 			throw new FileFormatException("項目定義ファイルのロードに失敗しました", e);
-		} finally {
-			try {
-				reader.close();
-			} catch (Exception ignore) {
-			}
 		}
-		// ===== XPath 式を実行 =====
-		XPathEvaluator evaluator = (XPathEvaluator) domImplementation.getFeature("+XPath", "3.0");
-		return new CatalogWriteFacade(createSheet(document, evaluator));
 	}
 
 	/**
 	 * Sheetオブジェクトの作成。
 	 *
 	 * @param document Documentインスタンス
-	 * @param evaluator XPathEvaluatorインスタンス
+	 * @param xpath XPathインスタンス
 	 * @return Sheetオブジェクト
 	 * @throws FileFormatException ファイルに設定された値が不正な場合
+	 * @throws XPathExpressionException 
 	 */
-	private static Sheet createSheet(Document document, XPathEvaluator evaluator) throws FileFormatException {
-		XPathExpression exp = evaluator.createExpression("/reportItemDefine/sheet", null);
-		XPathResult res = (XPathResult) exp.evaluate(document, XPathResult.FIRST_ORDERED_NODE_TYPE, null);
-		Element element = (Element) res.getSingleNodeValue();
+	private static Sheet createSheet(Document document, XPath xpath) throws FileFormatException, XPathExpressionException {
+		Element element = (Element) xpath.evaluate("/reportItemDefine/sheet", document, XPathConstants.NODE);
 		String key = element.getAttribute("key");
 		String sheetName = element.getAttribute("sheetName");
 		int repeatMax = getIntAttribute(element, "repeatMax", 1);
@@ -106,7 +83,7 @@ public class CatalogDefineDataLoader {
 		if (repeatMax <= 0) {
 			repeatMax = Integer.MAX_VALUE;
 		}
-		return new Sheet(key, sheetName, repeatMax, createPage(document, evaluator), createPrintTitle(document, evaluator), printRepeatingRowIndex,
+		return new Sheet(key, sheetName, repeatMax, createPage(document, xpath), createPrintTitle(document, xpath), printRepeatingRowIndex,
 				printRepeatingRowCount);
 	}
 
@@ -114,20 +91,18 @@ public class CatalogDefineDataLoader {
 	 * PrintTitleオブジェクトの作成。
 	 *
 	 * @param document Documentインスタンス
-	 * @param evaluator XPathEvaluatorインスタンス
+	 * @param xpath XPathインスタンス
 	 * @return PrintTitleオブジェクト
 	 * @throws FileFormatException ファイルに設定された値が不正な場合
+	 * @throws XPathExpressionException 
 	 */
-	private static PrintTitle createPrintTitle(Document document, XPathEvaluator evaluator) throws FileFormatException {
+	private static PrintTitle createPrintTitle(Document document, XPath xpath) throws FileFormatException, XPathExpressionException {
 		PrintTitle printTitle = new PrintTitle();
 		List<Item> items = new ArrayList<Item>();
-		XPathExpression exp = evaluator.createExpression("/reportItemDefine/sheet/printTitle/items/item", null);
-		XPathResult res = (XPathResult) exp.evaluate(document, XPathResult.ORDERED_NODE_ITERATOR_TYPE, null);
-		while (!res.getInvalidIteratorState()) {
-			Element element = (Element) res.iterateNext();
-			if (element == null) {
-				break;
-			}
+		NodeList nodeList = (NodeList)xpath.evaluate("/reportItemDefine/sheet/printTitle/items/item", document, XPathConstants.NODESET);
+		int num = nodeList.getLength();
+		for (int i = 0; i < num; i++) {
+			Element element = (Element)nodeList.item(i);
 			Item item = createItem(element);
 			items.add(item);
 		}
@@ -142,11 +117,10 @@ public class CatalogDefineDataLoader {
 	 * @param evaluator XPathEvaluatorインスタンス
 	 * @return Pageオブジェクト
 	 * @throws FileFormatException ファイルに設定された値が不正な場合
+	 * @throws XPathExpressionException 
 	 */
-	private static Page createPage(Document document, XPathEvaluator evaluator) throws FileFormatException {
-		XPathExpression exp = evaluator.createExpression("/reportItemDefine/sheet/page", null);
-		XPathResult res = (XPathResult) exp.evaluate(document, XPathResult.FIRST_ORDERED_NODE_TYPE, null);
-		Element element = (Element) res.getSingleNodeValue();
+	private static Page createPage(Document document, XPath xpath) throws FileFormatException, XPathExpressionException {
+		Element element = (Element) xpath.evaluate("/reportItemDefine/sheet/page", document, XPathConstants.NODE);
 		String key = element.getAttribute("key");
 		int rowIndex = getIntAttribute(element, "rowIndex", 1, 1);
 		int colIndex = getIntAttribute(element, "colIndex", 1, 1);
@@ -161,8 +135,8 @@ public class CatalogDefineDataLoader {
 			repeatMax = 65536 / rowCount;
 		}
 		Page page = new Page(key, rowIndex, colIndex, rowCount, colCount, repeatMax, rowBreak);
-		page.setFixedItems(createFixedItems(document, evaluator));
-		page.setBlockItemsMap(createBlockItemsMap(document, evaluator, rowCount));
+		page.setFixedItems(createFixedItems(document, xpath));
+		page.setBlockItemsMap(createBlockItemsMap(document, xpath, rowCount));
 		return page;
 	}
 
@@ -173,13 +147,14 @@ public class CatalogDefineDataLoader {
 	 * @param evaluator XPathEvaluatorインスタンス
 	 * @return fixedItems配下のItemオブジェクトのリスト
 	 * @throws FileFormatException ファイルに設定された値が不正な場合
+	 * @throws XPathExpressionException 
 	 */
-	private static List<Item> createFixedItems(Document document, XPathEvaluator evaluator) throws FileFormatException {
+	private static List<Item> createFixedItems(Document document, XPath xpath) throws FileFormatException, XPathExpressionException {
 		List<Item> fixedItems = new ArrayList<Item>();
-		XPathExpression exp = evaluator.createExpression("/reportItemDefine/sheet/page/fixedItems/item", null);
-		XPathResult res = (XPathResult) exp.evaluate(document, XPathResult.ORDERED_NODE_ITERATOR_TYPE, null);
-		while (!res.getInvalidIteratorState()) {
-			Element element = (Element) res.iterateNext();
+		NodeList nodeList = (NodeList)xpath.evaluate("/reportItemDefine/sheet/page/fixedItems/item", document, XPathConstants.NODESET);
+		int num = nodeList.getLength();
+		for (int i = 0; i < num; i++) {
+			Element element = (Element)nodeList.item(i);
 			if (element == null) {
 				break;
 			}
@@ -197,14 +172,15 @@ public class CatalogDefineDataLoader {
 	 * @param pageRowCount pageの行数
 	 * @return BlockItemsのMap
 	 * @throws FileFormatException ファイルに設定された値が不正な場合
+	 * @throws XPathExpressionException 
 	 */
-	private static Map<String, BlockItems> createBlockItemsMap(Document document, XPathEvaluator evaluator, int pageRowCount)
-			throws FileFormatException {
+	private static Map<String, BlockItems> createBlockItemsMap(Document document, XPath xpath, int pageRowCount)
+			throws FileFormatException, XPathExpressionException {
 		Map<String, BlockItems> blockItemsMap = new LinkedHashMap<String, BlockItems>();
-		XPathExpression exp = evaluator.createExpression("/reportItemDefine/sheet/page/blockItems", null);
-		XPathResult res = (XPathResult) exp.evaluate(document, XPathResult.ORDERED_NODE_ITERATOR_TYPE, null);
-		while (!res.getInvalidIteratorState()) {
-			Element element = (Element) res.iterateNext();
+		NodeList nodeList = (NodeList)xpath.evaluate("/reportItemDefine/sheet/page/blockItems", document, XPathConstants.NODESET);
+		int num = nodeList.getLength();
+		for (int i = 0; i < num; i++) {
+			Element element = (Element)nodeList.item(i);
 			if (element == null) {
 				break;
 			}
@@ -226,10 +202,10 @@ public class CatalogDefineDataLoader {
 				repeatMax = pageRowCount / rowCount;
 			}
 			BlockItems blockItems = new BlockItems(id, key, rowIndex, colIndex, rowCount, colCount, repeatMax, repeatHorizonMax);
-			XPathExpression expItem = evaluator.createExpression("item", null);
-			XPathResult resItem = (XPathResult) expItem.evaluate(element, XPathResult.ORDERED_NODE_ITERATOR_TYPE, null);
-			while (!resItem.getInvalidIteratorState()) {
-				Element elementItem = (Element) resItem.iterateNext();
+			NodeList itemNodeList = (NodeList)xpath.evaluate("/reportItemDefine/sheet/page/blockItems/item", document, XPathConstants.NODESET);
+			int itemNum = itemNodeList.getLength();
+			for (int itemIdx = 0; itemIdx < itemNum; itemIdx++) {
+				Element elementItem = (Element)itemNodeList.item(itemIdx);
 				if (elementItem == null) {
 					break;
 				}
