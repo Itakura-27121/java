@@ -7,6 +7,7 @@ import java.util.Map;
  * 帳票出力用ファクトリの基底クラス。
  * 
  * @version Rev 11.7.8 新規作成 by 吉村
+ * @varsion Rev 23.6.9 警告対応 by 吉村
  */
 public abstract class ReportFactory {
 
@@ -24,7 +25,7 @@ public abstract class ReportFactory {
 		if (reportFactory == null) {
 			try {
 				Class<?> factoryClass = Class.forName(classKeyword + "Factory");
-				reportFactory = (ReportFactory) factoryClass.newInstance();
+				reportFactory = (ReportFactory) factoryClass.getDeclaredConstructor().newInstance();
 				reportFactoryMap.put(classKeyword, reportFactory);
 			} catch (ClassNotFoundException e) {
 				throw new IllegalArgumentException("Wrong classKeyword", e);
