@@ -202,7 +202,7 @@ public class CatalogDefineDataLoader {
 				repeatMax = pageRowCount / rowCount;
 			}
 			BlockItems blockItems = new BlockItems(id, key, rowIndex, colIndex, rowCount, colCount, repeatMax, repeatHorizonMax);
-			NodeList itemNodeList = (NodeList)xpath.evaluate("/reportItemDefine/sheet/page/blockItems/item", document, XPathConstants.NODESET);
+			NodeList itemNodeList = (NodeList)xpath.evaluate("item", element, XPathConstants.NODESET);
 			int itemNum = itemNodeList.getLength();
 			for (int itemIdx = 0; itemIdx < itemNum; itemIdx++) {
 				Element elementItem = (Element)itemNodeList.item(itemIdx);
