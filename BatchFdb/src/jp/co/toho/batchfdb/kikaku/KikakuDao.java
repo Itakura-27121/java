@@ -24,6 +24,7 @@ import jp.co.toho.util.WrapedPreparedStatement;
  * @version Rev 10.8.24 食の安心改善対応 By 土井
  * @version Rev 14.7.23 No.14_004 食の安心情報 M_FDB食品標準成分表登録ﾒｰｶｰのレコード有無判定処理の追加 by 吉村
  * @version Rev 21.5.10 No.244 食の安心で規格書のDLができない by tamura
+ * @version Rev 23.12.14 V2A9-98 食の安心情報サービス リニューアル by 村山
  */
 public class KikakuDao extends BatchFdbDao {
 	/**
@@ -228,6 +229,7 @@ public class KikakuDao extends BatchFdbDao {
 					+ ",[原材料（個別）の配合比率]"
 					+ ",[製造工程図]"
 					+ ",[自社検査室の有無]"
+					+ ",[栄養成分：備考]"
 					+ ",[品質規格と管理基準]"
 					+ " "
 					+  "FROM"
@@ -875,6 +877,7 @@ public class KikakuDao extends BatchFdbDao {
 					+ ",[M_アレルギー物質：乳].コード名称 AS [アレルギー物質：乳]"
 					+ ",[M_アレルギー物質：落花生].コード名称 AS [アレルギー物質：落花生]"
 					+ ",[M_推奨以下のアレルギー物質確認実施].コード名称"
+					+ ",[M_アレルギー物質：アーモンド].コード名称 AS [アレルギー物質：アーモンド]"
 					+ ",[M_アレルギー物質：あわび].コード名称 AS [アレルギー物質：あわび]"
 					+ ",[M_アレルギー物質：いか].コード名称 AS [アレルギー物質：いか]"
 					+ ",[M_アレルギー物質：いくら].コード名称 AS [アレルギー物質：いくら]"
@@ -1361,6 +1364,17 @@ public class KikakuDao extends BatchFdbDao {
 					+ ") AS [M_アレルギー物質：ごま] "
 					+ " ON [M_アレルギー物質：ごま].コード値 = M_FDB商品情報_ｱﾚﾙｹﾞﾝ他___KIGYO___.[アレルギー物質：ごま]"
 					+
+					"LEFT JOIN " // アレルギー物質：アーモンド
+					+ "(SELECT コード値,コード名称"
+					+ " FROM M_FDBマスタ項目名管理"
+					+ " INNER JOIN M_FDBマスタコードリスト "
+					+ " ON M_FDBマスタコードリスト.マスタ識別CD = M_FDBマスタ項目名管理.マスタ識別CD"
+					+ " AND M_FDBマスタコードリスト.項目連番 = M_FDBマスタ項目名管理.項目連番"
+					+ " WHERE M_FDBマスタ項目名管理.マスタ識別CD = 0"
+					+ " AND M_FDBマスタ項目名管理.項目名 = 'アレルギー物質：アーモンド'"
+					+ ") AS [M_アレルギー物質：アーモンド] "
+					+ " ON [M_アレルギー物質：アーモンド].コード値 = M_FDB商品情報_ｱﾚﾙｹﾞﾝ他___KIGYO___.[アレルギー物質：アーモンド] "
+					+
 		"LEFT JOIN" + //主原料の遺伝子組み換え区分
 		" (SELECT コード値,コード名称" +
 		" FROM M_FDBマスタ項目名管理 INNER JOIN M_FDBマスタコードリスト " +
@@ -1800,8 +1814,8 @@ public class KikakuDao extends BatchFdbDao {
 	 * @return FDB商品情報のデータ
 	 */
 	public FdbShohinData selectKikakuData(KikakuArguments kikakuArguments) {
-		final int COLUMN_NUM = 189;		// FDB商品情報取得SQLのSELECT項目数(231-42)
-		final int COLUMN_NUM2 = 188;	// FDB商品情報2取得SQLのSELECT項目数
+		final int COLUMN_NUM = 190;		// FDB商品情報取得SQLのSELECT項目数(231-42)
+		final int COLUMN_NUM2 = 189;	// FDB商品情報2取得SQLのSELECT項目数
 
 		// 変数初期化
 		boolean autoConnect = false;
