@@ -25,6 +25,7 @@ import jp.co.toho.util.WrapedPreparedStatement;
  * @version Rev 14.7.23 No.14_004 食の安心情報 M_FDB食品標準成分表登録ﾒｰｶｰのレコード有無判定処理の追加 by 吉村
  * @version Rev 21.5.10 No.244 食の安心で規格書のDLができない by tamura
  * @version Rev 23.12.14 V2A9-98 食の安心情報サービス リニューアル by 村山
+ * @version Rev 24.2.13 V2A9-98 食の安心情報サービス リニューアル by 川村
  */
 public class KikakuDao extends BatchFdbDao {
 	/**
@@ -176,7 +177,7 @@ public class KikakuDao extends BatchFdbDao {
 					+ ",[清酒掛米歩合]"
 					+ ",[M_清酒濃淡度区分].コード名称"
 					+ ",[M_洋酒分類].コード名称"
-					+ ",[M_調理方法有無区分].コード名称"
+					+ ",CONCAT_WS('、',IIF([M_揚げる].コード値=1,'揚げる',NULL),IIF([M_電子レンジ].コード値=1,'電子レンジ',NULL),IIF([M_フライパン].コード値=1,'フライパン',NULL),IIF([M_コンベクションオーブン].コード値=1,'コンベクションオーブン',NULL),IIF([M_湯煎].コード値=1,'湯煎',NULL),IIF([M_蒸す].コード値=1,'蒸す',NULL),IIF([M_煮る].コード値=1,'煮る',NULL),IIF([M_オーブントースター].コード値=1,'オーブントースター',NULL),IIF([M_自然解凍].コード値=1,'自然解凍',NULL),IIF([M_流水解凍].コード値=1,'流水解凍',NULL),IIF([M_冷蔵庫解凍].コード値=1,'冷蔵庫解凍',NULL),IIF([M_希釈].コード値=1,'希釈',NULL))"
 					+ ",[M_揚げる].コード名称"
 					+ ",[M_電子レンジ].コード名称"
 					+ ",[M_フライパン].コード名称"
