@@ -1,6 +1,8 @@
 package jp.co.toho.batchfdb.kikaku;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
@@ -220,7 +222,110 @@ public class KikakuReportCreator {
 				}
 				data = sb.toString();
 				break;
-
+			// 調理方法有無区分の場合
+			case KikakuReportConst.cSHN_SEQ_USE_COOKING:
+				ArrayList<String> xCookingList = new ArrayList<String>(Arrays.asList(data.split("、")));
+				String xCookingMasterCd = "";
+				String xCookingItemSeqNo = "";
+				// 「揚げる」の公開フラグを取得
+				xCookingMasterCd = String.valueOf((int) this.m_StrategyReport.getCellNumeric(Const.KIKAKU_SHEET_INDEX_SETTING, 
+						KikakuReportConst.cSHN_SEQ_USE_COOKING_AGERU + 2, "D"));
+				xCookingItemSeqNo = String.valueOf((int) this.m_StrategyReport.getCellNumeric(Const.KIKAKU_SHEET_INDEX_SETTING, 
+						KikakuReportConst.cSHN_SEQ_USE_COOKING_AGERU + 2, "E"));
+				if (this.m_SecretItemList.contains(xCookingMasterCd + "," + xCookingItemSeqNo)) {
+					xCookingList.remove("揚げる");
+				}
+				// 「電子レンジ」の公開フラグを取得
+				xCookingMasterCd = String.valueOf((int) this.m_StrategyReport.getCellNumeric(Const.KIKAKU_SHEET_INDEX_SETTING, 
+						KikakuReportConst.cSHN_SEQ_USE_COOKING_DENSHIRENJI + 2, "D"));
+				xCookingItemSeqNo = String.valueOf((int) this.m_StrategyReport.getCellNumeric(Const.KIKAKU_SHEET_INDEX_SETTING, 
+						KikakuReportConst.cSHN_SEQ_USE_COOKING_DENSHIRENJI + 2, "E"));
+				if (this.m_SecretItemList.contains(xCookingMasterCd + "," + xCookingItemSeqNo)) {
+					xCookingList.remove("電子レンジ");
+				}
+				// 「フライパン」の公開フラグを取得
+				xCookingMasterCd = String.valueOf((int) this.m_StrategyReport.getCellNumeric(Const.KIKAKU_SHEET_INDEX_SETTING, 
+						KikakuReportConst.cSHN_SEQ_USE_COOKING_FURAIPAN + 2, "D"));
+				xCookingItemSeqNo = String.valueOf((int) this.m_StrategyReport.getCellNumeric(Const.KIKAKU_SHEET_INDEX_SETTING, 
+						KikakuReportConst.cSHN_SEQ_USE_COOKING_FURAIPAN + 2, "E"));
+				if (this.m_SecretItemList.contains(xCookingMasterCd + "," + xCookingItemSeqNo)) {
+					xCookingList.remove("フライパン");
+				}
+				// 「コンベクションオーブン」の公開フラグを取得
+				xCookingMasterCd = String.valueOf((int) this.m_StrategyReport.getCellNumeric(Const.KIKAKU_SHEET_INDEX_SETTING, 
+						KikakuReportConst.cSHN_SEQ_USE_COOKING_CONVECTIONOVEN + 2, "D"));
+				xCookingItemSeqNo = String.valueOf((int) this.m_StrategyReport.getCellNumeric(Const.KIKAKU_SHEET_INDEX_SETTING, 
+						KikakuReportConst.cSHN_SEQ_USE_COOKING_CONVECTIONOVEN + 2, "E"));
+				if (this.m_SecretItemList.contains(xCookingMasterCd + "," + xCookingItemSeqNo)) {
+					xCookingList.remove("コンベクションオーブン");
+				}
+				// 「湯煎」の公開フラグを取得
+				xCookingMasterCd = String.valueOf((int) this.m_StrategyReport.getCellNumeric(Const.KIKAKU_SHEET_INDEX_SETTING, 
+						KikakuReportConst.cSHN_SEQ_USE_COOKING_YUSEN + 2, "D"));
+				xCookingItemSeqNo = String.valueOf((int) this.m_StrategyReport.getCellNumeric(Const.KIKAKU_SHEET_INDEX_SETTING, 
+						KikakuReportConst.cSHN_SEQ_USE_COOKING_YUSEN + 2, "E"));
+				if (this.m_SecretItemList.contains(xCookingMasterCd + "," + xCookingItemSeqNo)) {
+					xCookingList.remove("湯煎");
+				}
+				// 「蒸す」の公開フラグを取得
+				xCookingMasterCd = String.valueOf((int) this.m_StrategyReport.getCellNumeric(Const.KIKAKU_SHEET_INDEX_SETTING, 
+						KikakuReportConst.cSHN_SEQ_USE_COOKING_MUSU + 2, "D"));
+				xCookingItemSeqNo = String.valueOf((int) this.m_StrategyReport.getCellNumeric(Const.KIKAKU_SHEET_INDEX_SETTING, 
+						KikakuReportConst.cSHN_SEQ_USE_COOKING_MUSU + 2, "E"));
+				if (this.m_SecretItemList.contains(xCookingMasterCd + "," + xCookingItemSeqNo)) {
+					xCookingList.remove("蒸す");
+				}
+				// 「煮る」の公開フラグを取得
+				xCookingMasterCd = String.valueOf((int) this.m_StrategyReport.getCellNumeric(Const.KIKAKU_SHEET_INDEX_SETTING, 
+						KikakuReportConst.cSHN_SEQ_USE_COOKING_NIRU + 2, "D"));
+				xCookingItemSeqNo = String.valueOf((int) this.m_StrategyReport.getCellNumeric(Const.KIKAKU_SHEET_INDEX_SETTING, 
+						KikakuReportConst.cSHN_SEQ_USE_COOKING_NIRU + 2, "E"));
+				if (this.m_SecretItemList.contains(xCookingMasterCd + "," + xCookingItemSeqNo)) {
+					xCookingList.remove("煮る");
+				}
+				// 「オーブントースター」の公開フラグを取得
+				xCookingMasterCd = String.valueOf((int) this.m_StrategyReport.getCellNumeric(Const.KIKAKU_SHEET_INDEX_SETTING, 
+						KikakuReportConst.cSHN_SEQ_USE_COOKING_OVENTOASTER + 2, "D"));
+				xCookingItemSeqNo = String.valueOf((int) this.m_StrategyReport.getCellNumeric(Const.KIKAKU_SHEET_INDEX_SETTING, 
+						KikakuReportConst.cSHN_SEQ_USE_COOKING_OVENTOASTER + 2, "E"));
+				if (this.m_SecretItemList.contains(xCookingMasterCd + "," + xCookingItemSeqNo)) {
+					xCookingList.remove("オーブントースター");
+				}
+				// 「自然解凍」の公開フラグを取得
+				xCookingMasterCd = String.valueOf((int) this.m_StrategyReport.getCellNumeric(Const.KIKAKU_SHEET_INDEX_SETTING, 
+						KikakuReportConst.cSHN_SEQ_USE_COOKING_SHIZENKAITOU + 2, "D"));
+				xCookingItemSeqNo = String.valueOf((int) this.m_StrategyReport.getCellNumeric(Const.KIKAKU_SHEET_INDEX_SETTING, 
+						KikakuReportConst.cSHN_SEQ_USE_COOKING_SHIZENKAITOU + 2, "E"));
+				if (this.m_SecretItemList.contains(xCookingMasterCd + "," + xCookingItemSeqNo)) {
+					xCookingList.remove("自然解凍");
+				}
+				// 「流水解凍」の公開フラグを取得
+				xCookingMasterCd = String.valueOf((int) this.m_StrategyReport.getCellNumeric(Const.KIKAKU_SHEET_INDEX_SETTING, 
+						KikakuReportConst.cSHN_SEQ_USE_COOKING_RYUSUIKAITOU + 2, "D"));
+				xCookingItemSeqNo = String.valueOf((int) this.m_StrategyReport.getCellNumeric(Const.KIKAKU_SHEET_INDEX_SETTING, 
+						KikakuReportConst.cSHN_SEQ_USE_COOKING_RYUSUIKAITOU + 2, "E"));
+				if (this.m_SecretItemList.contains(xCookingMasterCd + "," + xCookingItemSeqNo)) {
+					xCookingList.remove("流水解凍");
+				}
+				// 「冷蔵庫解凍」の公開フラグを取得
+				xCookingMasterCd = String.valueOf((int) this.m_StrategyReport.getCellNumeric(Const.KIKAKU_SHEET_INDEX_SETTING, 
+						KikakuReportConst.cSHN_SEQ_USE_COOKING_REIZOUKOKAITOU + 2, "D"));
+				xCookingItemSeqNo = String.valueOf((int) this.m_StrategyReport.getCellNumeric(Const.KIKAKU_SHEET_INDEX_SETTING, 
+						KikakuReportConst.cSHN_SEQ_USE_COOKING_REIZOUKOKAITOU + 2, "E"));
+				if (this.m_SecretItemList.contains(xCookingMasterCd + "," + xCookingItemSeqNo)) {
+					xCookingList.remove("冷蔵庫解凍");
+				}
+				// 「希釈」の公開フラグを取得
+				xCookingMasterCd = String.valueOf((int) this.m_StrategyReport.getCellNumeric(Const.KIKAKU_SHEET_INDEX_SETTING, 
+						KikakuReportConst.cSHN_SEQ_USE_COOKING_KISYAKU + 2, "D"));
+				xCookingItemSeqNo = String.valueOf((int) this.m_StrategyReport.getCellNumeric(Const.KIKAKU_SHEET_INDEX_SETTING, 
+						KikakuReportConst.cSHN_SEQ_USE_COOKING_KISYAKU + 2, "E"));
+				if (this.m_SecretItemList.contains(xCookingMasterCd + "," + xCookingItemSeqNo)) {
+					xCookingList.remove("希釈");
+				}
+				// 非公開フラグが立っている項目を除外した結果で上書き
+				data = String.join("、", xCookingList);
+				break;
 			// その他の項目の場合
 			default:
 				// 各種非公開フラグを取得する
