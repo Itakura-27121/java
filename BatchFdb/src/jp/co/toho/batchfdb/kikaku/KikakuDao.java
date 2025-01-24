@@ -26,6 +26,7 @@ import jp.co.toho.util.WrapedPreparedStatement;
  * @version Rev 21.5.10 No.244 食の安心で規格書のDLができない by tamura
  * @version Rev 23.12.14 V2A9-98 食の安心情報サービス リニューアル by 村山
  * @version Rev 24.2.13 V2A9-98 食の安心情報サービス リニューアル by 川村
+ * @version Rev 25.1.20  V2A9-1156 食の安心情報サービス機能拡張の件（s-1371） by 川村
  */
 public class KikakuDao extends BatchFdbDao {
 	/**
@@ -39,8 +40,10 @@ public class KikakuDao extends BatchFdbDao {
 		super(url, user, password);
 	}
 
-	/** FDB商品情報マスタより情報を取得するSQL	 */
-	private static final String SQL_SELECT_FDB_ITEM =
+	/** FDB商品情報マスタより情報を取得するSQL①（項目数） */
+	private static final int COUNT_SELECT_FDB_ITEM1 = 190;
+	/** FDB商品情報マスタより情報を取得するSQL① */
+	private static final String SQL_SELECT_FDB_ITEM1 =
 			"SELECT"
 					+ " M_FDB商品情報_商品基本他___KIGYO___.メーカーコード"
 					+ ",M_FDB商品情報_商品基本他___KIGYO___.メーカープライベートコード"
@@ -868,6 +871,9 @@ public class KikakuDao extends BatchFdbDao {
 					+  " M_FDB商品情報_商品基本他___KIGYO___.メーカープライベートコード = ? AND"
 					+  " M_FDB商品情報_商品基本他___KIGYO___.共通商品コード = ? ";
 
+	/** FDB商品情報マスタより情報を取得するSQL②（項目数） */
+	private static final int COUNT_SELECT_FDB_ITEM2 = 190;
+	/** FDB商品情報マスタより情報を取得するSQL② */
 	private static final String SQL_SELECT_FDB_ITEM2 =
 			"SELECT"
 					+ " [M_アレルギー物質：えび].コード名称 AS [アレルギー物質：えび]"
@@ -894,6 +900,7 @@ public class KikakuDao extends BatchFdbDao {
 					+ ",[M_アレルギー物質：鶏肉].コード名称 AS [アレルギー物質：鶏肉]"
 					+ ",[M_アレルギー物質：バナナ].コード名称 AS [アレルギー物質：バナナ]"
 					+ ",[M_アレルギー物質：豚肉].コード名称 AS [アレルギー物質：豚肉]"
+					+ ",[M_アレルギー物質：マカダミアナッツ].コード名称 AS [アレルギー物質：マカダミアナッツ]"
 					+ ",[M_アレルギー物質：まつたけ].コード名称 AS [アレルギー物質：まつたけ]"
 					+ ",[M_アレルギー物質：もも].コード名称 AS [アレルギー物質：もも]"
 					+ ",[M_アレルギー物質：やまいも].コード名称 AS [アレルギー物質：やまいも]"
@@ -1286,6 +1293,14 @@ public class KikakuDao extends BatchFdbDao {
 		" WHERE M_FDBマスタ項目名管理.項目名='アレルギー物質：豚肉' " +
 		" AND M_FDBマスタ項目名管理.マスタ識別CD=0) [M_アレルギー物質：豚肉] " +
 		" ON M_FDB商品情報_ｱﾚﾙｹﾞﾝ他___KIGYO___.[アレルギー物質：豚肉]=[M_アレルギー物質：豚肉].コード値 " +
+		"LEFT JOIN" + //アレルギー物質：マカダミアナッツ
+		" (SELECT コード値,コード名称" +
+		" FROM M_FDBマスタ項目名管理 INNER JOIN M_FDBマスタコードリスト " +
+		" ON M_FDBマスタ項目名管理.マスタ識別CD=M_FDBマスタコードリスト.マスタ識別CD " +
+		" AND M_FDBマスタ項目名管理.項目連番=M_FDBマスタコードリスト.項目連番 " +
+		" WHERE M_FDBマスタ項目名管理.項目名='アレルギー物質：マカダミアナッツ' " +
+		" AND M_FDBマスタ項目名管理.マスタ識別CD=0) [M_アレルギー物質：マカダミアナッツ] " +
+		" ON M_FDB商品情報_ｱﾚﾙｹﾞﾝ他___KIGYO___.[アレルギー物質：マカダミアナッツ]=[M_アレルギー物質：マカダミアナッツ].コード値 " +
 		"LEFT JOIN" + //アレルギー物質：まつたけ
 		" (SELECT コード値,コード名称" +
 		" FROM M_FDBマスタ項目名管理 INNER JOIN M_FDBマスタコードリスト " +
@@ -1815,8 +1830,6 @@ public class KikakuDao extends BatchFdbDao {
 	 * @return FDB商品情報のデータ
 	 */
 	public FdbShohinData selectKikakuData(KikakuArguments kikakuArguments) {
-		final int COLUMN_NUM = 190;		// FDB商品情報取得SQLのSELECT項目数(231-42)
-		final int COLUMN_NUM2 = 189;	// FDB商品情報2取得SQLのSELECT項目数
 
 		// 変数初期化
 		boolean autoConnect = false;
@@ -1840,10 +1853,10 @@ public class KikakuDao extends BatchFdbDao {
 			//----------------------------------------------
 			if (kikakuArguments.isKigyouRegistFlg()) {
 				// 企業登録の場合
-				sql = SQL_SELECT_FDB_ITEM.replace("___KIGYO___", "_企業").replace("業者CD", "企業CD");
+				sql = SQL_SELECT_FDB_ITEM1.replace("___KIGYO___", "_企業").replace("業者CD", "企業CD");
 			} else {
 				// 企業登録以外の場合
-				sql = SQL_SELECT_FDB_ITEM.replace("___KIGYO___", "");
+				sql = SQL_SELECT_FDB_ITEM1.replace("___KIGYO___", "");
 			}
 			try (PreparedStatement stmt = this.conn.prepareStatement(sql)) {
 				wrapedStmt = new WrapedPreparedStatement(stmt, sql);
@@ -1861,7 +1874,7 @@ public class KikakuDao extends BatchFdbDao {
 				try (ResultSet rs = stmt.executeQuery()) {
 					// 取得データを変数に保持
 					while (rs.next()) {
-						for (int i = 0; i < COLUMN_NUM; i++) {
+						for (int i = 0; i < COUNT_SELECT_FDB_ITEM1; i++) {
 							shohinData.add(rs.getString(i + 1));
 						}
 					}
@@ -1895,7 +1908,7 @@ public class KikakuDao extends BatchFdbDao {
 				try (ResultSet rs = stmt.executeQuery()) {
 					// 取得データを変数に保持
 					while (rs.next()) {
-						for (int i = 0; i < COLUMN_NUM2; i++) {
+						for (int i = 0; i < COUNT_SELECT_FDB_ITEM2; i++) {
 							shohinData.add(rs.getString(i + 1));
 						}
 					}
